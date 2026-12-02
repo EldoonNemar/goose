@@ -73,8 +73,8 @@ describe("TaskTargetPanel", () => {
 	it("shows sign-in onboarding when Cloud is selected while signed out", async () => {
 		render(<TaskTargetPanel />)
 
-		expect(await screen.findByText("Run Cline in the cloud")).toBeInTheDocument()
-		expect(screen.getByRole("button", { name: /Sign in to Cline/i })).toBeInTheDocument()
+		expect(await screen.findByText("Run Goose in the cloud")).toBeInTheDocument()
+		expect(screen.getByRole("button", { name: /Sign in to Goose/i })).toBeInTheDocument()
 	})
 
 	it("names the host editor in the onboarding copy", async () => {
@@ -91,7 +91,7 @@ describe("TaskTargetPanel", () => {
 
 		render(<TaskTargetPanel />)
 
-		expect(await screen.findByText("Give Cline access to a repository")).toBeInTheDocument()
+		expect(await screen.findByText("Give Goose access to a repository")).toBeInTheDocument()
 		expect(screen.getByRole("button", { name: /Manage repository access/i })).toBeInTheDocument()
 	})
 

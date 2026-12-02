@@ -3,7 +3,7 @@ export type CloudExecutionTarget = "local" | "cloud"
 export const CLOUD_CREATION_UNCONFIRMED_ERROR_CODE = "cloud_creation_unconfirmed"
 
 /**
- * Lifecycle of a Cline Cloud session as shown in the extension.
+ * Lifecycle of a Goose Cloud session as shown in the extension.
  * - provisioning: the sandbox is being created
  * - running: the agent is working (known from a live hub connection)
  * - idle: the sandbox is up but the agent is not running a turn
@@ -103,7 +103,7 @@ export function isPersistedCloudSessionId(id: string | undefined): boolean {
 	return typeof id === "string" && id.trim().startsWith("ses-")
 }
 
-/** Outer Cline Cloud session ids (`ses-…`), plus the placeholder id used while a sandbox is provisioning. */
+/** Outer Goose Cloud session ids (`ses-…`), plus the placeholder id used while a sandbox is provisioning. */
 export function isCloudSessionId(id: string | undefined): boolean {
 	if (typeof id !== "string") {
 		return false

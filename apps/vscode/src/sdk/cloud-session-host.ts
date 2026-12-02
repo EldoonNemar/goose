@@ -1,4 +1,4 @@
-// CloudSessionHost — an SdkSessionHost backed by a Cline Cloud sandbox.
+// CloudSessionHost — an SdkSessionHost backed by a Goose Cloud sandbox.
 //
 // A cloud session has two ids: the outer `ses-…` record owned by the Cline
 // Cloud control plane (what extension history and the task view use as their
@@ -150,7 +150,7 @@ export class CloudSessionHost implements SdkSessionHost {
 			resolveConnectionHeaders: async () => {
 				const token = (await options.getAuthToken())?.trim()
 				if (!token) {
-					throw new Error("Sign in to Cline to connect to this cloud session.")
+					throw new Error("Sign in to Goose to connect to this cloud session.")
 				}
 				return { Authorization: `Bearer ${token}` }
 			},

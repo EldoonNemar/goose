@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Package the local Maverick fork .vsix (no Marketplace publish).
+// Package the local Goose fork .vsix (no Marketplace publish).
 //
 // Mirrors the build step of .github/workflows/ext-vscode-publish.yml minus the
 // secrets (telemetry env vars are optional — the build succeeds without them
@@ -13,7 +13,7 @@ import { fileURLToPath } from "node:url"
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..")
 const pkg = JSON.parse(fs.readFileSync(path.join(root, "package.json"), "utf8"))
-const out = path.join(root, `maverick-${pkg.version}.vsix`)
+const out = path.join(root, `goose-${pkg.version}.vsix`)
 
 // --no-dependencies: the extension is fully esbuild-bundled; without this, vsce
 // would follow the workspace symlinks (@cline/*) and pull the whole monorepo

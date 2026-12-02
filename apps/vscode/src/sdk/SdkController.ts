@@ -175,7 +175,7 @@ function historyItemToTaskResponse(item: HistoryItem): TaskResponse {
 /**
  * A task start that failed before it had a session, kept so the footer's
  * Retry (or a prompt typed into the composer) can run it again: a local start
- * refused with "Sign in to Cline", or a cloud start whose sandbox never came
+ * refused with "Sign in to Goose", or a cloud start whose sandbox never came
  * up. `task` is the task view that shows the error.
  */
 interface StartRetry {
@@ -1407,7 +1407,7 @@ export class Controller {
 	/**
 	 * Emit a proper auth error for the 'cline' provider when the user is not
 	 * logged in. The message sequence drives ErrorRow to render the
-	 * "Sign in to Cline" button.
+	 * "Sign in to Goose" button.
 	 *
 	 * Message sequence:
 	 *   1. say:'task'           – the user's message text

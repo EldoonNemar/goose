@@ -16,7 +16,7 @@ const mocks = vi.hoisted(() => ({
 			{
 				id: "cline-next",
 				name: "Cline Next",
-				description: "Next Cline model",
+				description: "Next Goose model",
 				tags: ["recommended"],
 			},
 		],

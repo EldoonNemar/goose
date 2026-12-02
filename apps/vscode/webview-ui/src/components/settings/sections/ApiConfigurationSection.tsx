@@ -161,7 +161,7 @@ const CloudModelSettings = () => {
 	return (
 		<>
 			<p className="text-xs m-0 text-(--vscode-descriptionForeground)">
-				Cloud tasks run in an isolated sandbox on a Cline model. Usage-Billing models use Cline credits
+				Cloud tasks run in an isolated sandbox on a Goose model. Usage-Billing models use Goose credits
 				{includeClinePass ? ", ClinePass models use your subscription," : ""} and ClineFree models are free with limited
 				usage. This model is separate from your local Plan and Act models.
 			</p>

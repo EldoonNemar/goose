@@ -44,7 +44,7 @@ export interface SdkTaskHistoryOptions {
 	getMinter?: () => MessageIdMinter
 	telemetry?: TelemetryService
 	/**
-	 * Cline Cloud sessions live in the cloud control plane, not the local SDK
+	 * Goose Cloud sessions live in the cloud control plane, not the local SDK
 	 * store. When provided, they are merged into history listings and lookups
 	 * (identified by their `ses-…` ids) so History is the one place for every task.
 	 */

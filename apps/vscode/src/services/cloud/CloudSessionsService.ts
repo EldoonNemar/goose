@@ -102,7 +102,7 @@ export class CloudSessionsService {
 	private async requireToken(): Promise<string> {
 		const token = (await this.options.getAuthToken())?.trim()
 		if (!token) {
-			throw new CloudSessionError("authentication_required", "Sign in to Cline to use cloud sessions.")
+			throw new CloudSessionError("authentication_required", "Sign in to Goose to use cloud sessions.")
 		}
 		return token
 	}

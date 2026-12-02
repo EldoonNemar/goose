@@ -1,6 +1,6 @@
 name: build-vsix
 
-# Build the Maverick fork .vsix and upload it as a workflow artifact.
+# Build the Goose fork .vsix and upload it as a workflow artifact.
 #
 # Fork-local successor to ext-vscode-publish.yml: same build shape (bun
 # install -> build:sdk -> vsce package, which runs the vscode:prepublish
@@ -10,20 +10,20 @@ name: build-vsix
 #
 # Distribution:
 #   - Every push to main / PR against main / manual dispatch: the .vsix is
-#     uploaded as the `maverick-vsix` artifact (Actions tab -> run ->
-#     maverick-vsix).
-#   - Tag pushes matching `maverick-*`, or dispatch with release=true: a
+#     uploaded as the `goose-vsix` artifact (Actions tab -> run ->
+#     goose-vsix).
+#   - Tag pushes matching `goose-*`, or dispatch with release=true: a
 #     GitHub Release is created with the .vsix attached (permanent download
 #     link). Re-releasing an already-used version fails on the existing tag —
 #     bump apps/vscode/package.json first.
 #
 # Install what it produces:
-#   code --install-extension maverick-<version>.vsix
+#   code --install-extension goose-<version>.vsix
 
 on:
     push:
         branches: [main]
-        tags: ["maverick-*"]
+        tags: ["goose-*"]
     pull_request:
         branches: [main]
     workflow_dispatch:
@@ -76,7 +76,7 @@ jobs:
 
             # `bun run build:vsix` runs vsce package, which runs the
             # vscode:prepublish script (`bun run package`: check-types + lint
-            # + build:production) and packs apps/vscode/maverick-<version>.vsix.
+            # + build:production) and packs apps/vscode/goose-<version>.vsix.
             # --no-dependencies (inside scripts/package-vsix.mjs) keeps the
             # workspace symlinks from dragging the whole monorepo into the
             # .vsix. No telemetry env vars are supplied on purpose: the fork
@@ -90,7 +90,7 @@ jobs:
             - name: Assert packaged identity
               working-directory: apps/vscode
               run: |
-                  VSIX=$(ls maverick-*.vsix | head -1)
+                  VSIX=$(ls goose-*.vsix | head -1)
                   export EXPECTED_VERSION=$(node -p "require('./package.json').version")
                   unzip -p "$VSIX" extension/package.json > /tmp/packaged-package.json
                   node -e '
@@ -105,15 +105,15 @@ jobs:
             - name: Upload VSIX artifact
               uses: actions/upload-artifact@v4
               with:
-                  name: maverick-vsix
-                  path: apps/vscode/maverick-*.vsix
+                  name: goose-vsix
+                  path: apps/vscode/goose-*.vsix
                   if-no-files-found: error
 
     release:
         name: GitHub Release
         needs: build
         if: >-
-            startsWith(github.ref, 'refs/tags/maverick-') ||
+            startsWith(github.ref, 'refs/tags/goose-') ||
             (github.event_name == 'workflow_dispatch' && inputs.release == 'true')
         runs-on: ubuntu-latest
         # contents: write is required to create the release + tag.
@@ -123,7 +123,7 @@ jobs:
             - name: Download VSIX artifact
               uses: actions/download-artifact@v4
               with:
-                  name: maverick-vsix
+                  name: goose-vsix
                   path: dist
 
             # The version comes from the packaged manifest (the bytes that
@@ -136,18 +136,18 @@ jobs:
                   echo "version=$VERSION" >> "$GITHUB_OUTPUT"
                   echo "Releasing $VERSION"
 
-            # Tag pushes reuse the pushed tag; dispatches mint maverick-<version>.
+            # Tag pushes reuse the pushed tag; dispatches mint goose-<version>.
             - name: Create GitHub Release
               uses: softprops/action-gh-release@v1
               with:
-                  tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('maverick-{0}', steps.version.outputs.version) }}
-                  name: Maverick Cline ${{ steps.version.outputs.version }}
+                  tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('goose-{0}', steps.version.outputs.version) }}
+                  name: Goose ${{ steps.version.outputs.version }}
                   body: |
                       Forked Cline VS Code extension (command timeout + auto-compaction settings).
 
                       Install:
                       ```
-                      code --install-extension maverick-${{ steps.version.outputs.version }}.vsix
+                      code --install-extension goose-${{ steps.version.outputs.version }}.vsix
                       ```
                   files: dist/*.vsix
                   fail_on_unmatched_files: true

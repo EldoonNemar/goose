@@ -38,8 +38,8 @@ const ClinePassLimitError = ({ message }: ClinePassLimitErrorProps) => {
 			)
 			setDidSwitch(true)
 		} catch (error) {
-			console.error("Failed to switch to Cline usage-based billing:", error)
-			setError("Failed to switch provider. Select Cline Usage-Billing in API Configuration settings.")
+			console.error("Failed to switch to Goose usage-based billing:", error)
+			setError("Failed to switch provider. Select Goose Usage-Billing in API Configuration settings.")
 		} finally {
 			setIsSwitching(false)
 		}

@@ -149,13 +149,13 @@ export interface ExtensionState {
 	showFeatureTips?: boolean
 	banners?: BannerCardData[]
 	welcomeBanners?: BannerCardData[]
-	/** Cline Cloud sessions rollout flag; shows the Settings toggle. */
+	/** Goose Cloud sessions rollout flag; shows the Settings toggle. */
 	cloudSessionsAvailable?: boolean
-	/** Cline Cloud sessions are available and turned on in Settings. */
+	/** Goose Cloud sessions are available and turned on in Settings. */
 	cloudSessionsEnabled?: boolean
 	/** Where a new task runs, resolved from the user's choice, the account's repositories and the workspace. */
 	cloudTaskTarget?: CloudTaskTargetView
-	/** Present while the displayed task runs in Cline Cloud. */
+	/** Present while the displayed task runs in Goose Cloud. */
 	currentCloudTask?: CurrentCloudTaskInfo
 	/** Cline model the displayed cloud task runs on, else the one a new cloud task would use. */
 	cloudModelId?: string

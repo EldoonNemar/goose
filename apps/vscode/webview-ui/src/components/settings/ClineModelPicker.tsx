@@ -203,7 +203,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 			)
 			return true
 		} catch (error) {
-			console.error("Failed to refresh Cline recommended models:", error)
+			console.error("Failed to refresh Goose recommended models:", error)
 			return false
 		}
 	}, [])
