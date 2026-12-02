@@ -1,0 +1,153 @@
+name: build-vsix
+
+# Build the Maverick fork .vsix and upload it as a workflow artifact.
+#
+# Fork-local successor to ext-vscode-publish.yml: same build shape (bun
+# install -> build:sdk -> vsce package, which runs the vscode:prepublish
+# build: check-types + lint + build:production), but no Marketplace/Open VSX
+# publish, no secrets (the build succeeds without the telemetry env vars and
+# telemetry simply stays off), no test gate, no environment approval.
+#
+# Distribution:
+#   - Every push to main / PR against main / manual dispatch: the .vsix is
+#     uploaded as the `maverick-vsix` artifact (Actions tab -> run ->
+#     maverick-vsix).
+#   - Tag pushes matching `maverick-*`, or dispatch with release=true: a
+#     GitHub Release is created with the .vsix attached (permanent download
+#     link). Re-releasing an already-used version fails on the existing tag —
+#     bump apps/vscode/package.json first.
+#
+# Install what it produces:
+#   code --install-extension maverick-<version>.vsix
+
+on:
+    push:
+        branches: [main]
+        tags: ["maverick-*"]
+    pull_request:
+        branches: [main]
+    workflow_dispatch:
+        inputs:
+            release:
+                description: "Also create a GitHub Release with the .vsix attached"
+                required: false
+                default: false
+                type: boolean
+
+permissions:
+    contents: read
+
+concurrency:
+    group: build-vsix-${{ github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    build:
+        name: Build VSIX
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v4
+              with:
+                  lfs: true
+
+            - uses: oven-sh/setup-bun@v2
+              with:
+                  bun-version: "1.4.2"
+
+            # setup-bun provides no Node runtime; vsce runs vscode:prepublish
+            # via `npm run`, and scripts/package-vsix.mjs is a node script.
+            # Pinned to Node 22 because newer LTS (Node 24 / npm 11) can make
+            # vsce's `npm list` detection fail with ELSPROBLEMS during
+            # packaging (same pin as ext-vscode-publish.yml).
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: 22
+
+            # --frozen-lockfile so the build resolves the exact dependency set
+            # in bun.lock (a bare install could silently re-resolve).
+            - name: Install workspace dependencies
+              run: bun install --frozen-lockfile
+
+            # @cline/* are local workspace symlinks to source packages; the
+            # extension build consumes their dist/ output, so they must be
+            # built first (fresh checkouts have none).
+            - name: Build SDK packages
+              run: bun run build:sdk
+
+            # `bun run build:vsix` runs vsce package, which runs the
+            # vscode:prepublish script (`bun run package`: check-types + lint
+            # + build:production) and packs apps/vscode/maverick-<version>.vsix.
+            # --no-dependencies (inside scripts/package-vsix.mjs) keeps the
+            # workspace symlinks from dragging the whole monorepo into the
+            # .vsix. No telemetry env vars are supplied on purpose: the fork
+            # ships with telemetry inert.
+            - name: Build and package VSIX
+              working-directory: apps/vscode
+              run: bun run build:vsix
+
+            # Check the bytes that will ship rather than the source tree:
+            # identity of the packaged manifest.
+            - name: Assert packaged identity
+              working-directory: apps/vscode
+              run: |
+                  VSIX=$(ls maverick-*.vsix | head -1)
+                  export EXPECTED_VERSION=$(node -p "require('./package.json').version")
+                  unzip -p "$VSIX" extension/package.json > /tmp/packaged-package.json
+                  node -e '
+                    const assert = require("node:assert");
+                    const pkg = require("/tmp/packaged-package.json");
+                    assert.equal(pkg.name, "claude-dev", `unexpected name ${pkg.name}`);
+                    assert.equal(pkg.publisher, "saoudrizwan", `unexpected publisher ${pkg.publisher}`);
+                    assert.equal(pkg.version, process.env.EXPECTED_VERSION, `unexpected version ${pkg.version}`);
+                    console.log(`identity ok: ${pkg.publisher}.${pkg.name}@${pkg.version}`);
+                  '
+
+            - name: Upload VSIX artifact
+              uses: actions/upload-artifact@v4
+              with:
+                  name: maverick-vsix
+                  path: apps/vscode/maverick-*.vsix
+                  if-no-files-found: error
+
+    release:
+        name: GitHub Release
+        needs: build
+        if: >-
+            startsWith(github.ref, 'refs/tags/maverick-') ||
+            (github.event_name == 'workflow_dispatch' && inputs.release == 'true')
+        runs-on: ubuntu-latest
+        # contents: write is required to create the release + tag.
+        permissions:
+            contents: write
+        steps:
+            - name: Download VSIX artifact
+              uses: actions/download-artifact@v4
+              with:
+                  name: maverick-vsix
+                  path: dist
+
+            # The version comes from the packaged manifest (the bytes that
+            # ship), not the source tree.
+            - name: Resolve version from packaged manifest
+              id: version
+              run: |
+                  VSIX=$(ls dist/*.vsix | head -1)
+                  VERSION=$(unzip -p "$VSIX" extension/package.json | node -e 'let d="";process.stdin.on("data",c=>d+=c);process.stdin.on("end",()=>process.stdout.write(JSON.parse(d).version))')
+                  echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+                  echo "Releasing $VERSION"
+
+            # Tag pushes reuse the pushed tag; dispatches mint maverick-<version>.
+            - name: Create GitHub Release
+              uses: softprops/action-gh-release@v1
+              with:
+                  tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('maverick-{0}', steps.version.outputs.version) }}
+                  name: Maverick Cline ${{ steps.version.outputs.version }}
+                  body: |
+                      Forked Cline VS Code extension (command timeout + auto-compaction settings).
+
+                      Install:
+                      ```
+                      code --install-extension maverick-${{ steps.version.outputs.version }}.vsix
+                      ```
+                  files: dist/*.vsix
+                  fail_on_unmatched_files: true
