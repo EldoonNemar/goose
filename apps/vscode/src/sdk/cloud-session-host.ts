@@ -454,6 +454,7 @@ export class CloudSessionHost implements SdkSessionHost {
 	pendingPrompts(action: "list", input: PendingPromptsListInput): Promise<SessionPendingPrompt[]>
 	pendingPrompts(action: "update", input: PendingPromptsUpdateInput): Promise<PendingPromptMutationResult>
 	pendingPrompts(action: "delete", input: PendingPromptsDeleteInput): Promise<PendingPromptMutationResult>
+	pendingPrompts(action: "merge", input: PendingPromptsListInput): Promise<PendingPromptMutationResult>
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	async pendingPrompts(action: any, input: any): Promise<any> {
 		const mapped = { ...input, sessionId: this.toInner(input.sessionId) }
@@ -464,6 +465,8 @@ export class CloudSessionHost implements SdkSessionHost {
 				return { ...(await this.host.pendingPrompts.update(mapped)), sessionId: this.outerSessionId }
 			case "delete":
 				return { ...(await this.host.pendingPrompts.delete(mapped)), sessionId: this.outerSessionId }
+			case "merge":
+				return { ...(await this.host.pendingPrompts.mergeAll(mapped)), sessionId: this.outerSessionId }
 			default:
 				throw new Error(`Unsupported pending prompt action: ${String(action)}`)
 		}

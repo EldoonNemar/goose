@@ -1401,3 +1401,25 @@ export async function handleSessionRemovePendingPrompt(
 		result as unknown as Record<string, JsonValue | undefined>,
 	);
 }
+
+export async function handleSessionMergePendingPrompts(
+	ctx: HubTransportContext,
+	envelope: HubCommandEnvelope,
+): Promise<HubReplyEnvelope> {
+	const sessionId = extractSessionId(envelope);
+	const service = ctx.sessionHost.pendingPrompts;
+	if (!service) {
+		return errorReply(
+			envelope,
+			"pending_prompts_unavailable",
+			"Pending prompt service is not available.",
+		);
+	}
+	const result = await service.mergeAll({
+		sessionId,
+	});
+	return okReply(
+		envelope,
+		result as unknown as Record<string, JsonValue | undefined>,
+	);
+}

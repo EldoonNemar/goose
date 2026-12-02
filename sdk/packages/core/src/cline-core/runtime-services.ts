@@ -82,6 +82,9 @@ export function createClineCorePendingPromptsApi(
 		delete(input) {
 			return getService().delete(input);
 		},
+		mergeAll(input) {
+			return getService().mergeAll(input);
+		},
 	};
 }
 

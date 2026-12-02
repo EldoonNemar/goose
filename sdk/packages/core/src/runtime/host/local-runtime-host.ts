@@ -429,6 +429,8 @@ export class LocalRuntimeHost implements RuntimeHost {
 				this.pendingPromptsController.list(input.sessionId),
 			update: async (input) => this.pendingPromptsController.update(input),
 			delete: async (input) => this.pendingPromptsController.delete(input),
+			mergeAll: async (input) =>
+				this.pendingPromptsController.mergeAll(input.sessionId),
 		};
 		this.eventBridge = new AgentEventBridge({
 			getSession: (sid) => this.sessions.get(sid),

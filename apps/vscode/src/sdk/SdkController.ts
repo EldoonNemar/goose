@@ -1644,6 +1644,29 @@ export class Controller {
 	}
 
 	/**
+	 * Merges every queued prompt of the active session into a single queued
+	 * prompt (numbered sections, attachments concatenated). Triggered by the
+	 * "Merge" button on the queued-prompts panel, so a backlog of messages —
+	 * including contradictory ones — reaches the model as one instruction set.
+	 */
+	async mergeQueuedPrompts(): Promise<void> {
+		const activeSession = this.sessions.getActiveSession()
+		if (!activeSession) {
+			Logger.warn("[SdkController] mergeQueuedPrompts: No active session")
+			return
+		}
+
+		const result = await activeSession.sdkHost.pendingPrompts("merge", {
+			sessionId: activeSession.sessionId,
+		})
+		if (!result.updated) {
+			Logger.warn("[SdkController] mergeQueuedPrompts: Fewer than 2 queued prompts, nothing merged")
+			return
+		}
+		await this.postStateToWebview()
+	}
+
+	/**
 	 * Manually compact (condense) the active task's conversation. Triggered by
 	 * the compact button and the `/compact` (alias `/smol`) slash command.
 	 * Mirrors the CLI's `/compact` local command: runs an SDK manual compaction

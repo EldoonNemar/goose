@@ -778,6 +778,7 @@ export type HubCommandName =
 	| "session.steer_first_pending_prompt"
 	| "session.update_pending_prompt"
 	| "session.remove_pending_prompt"
+	| "session.merge_pending_prompts"
 	| "session.fork"
 	| "session.hook"
 	| "run.start"

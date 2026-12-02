@@ -1,5 +1,5 @@
 import type { QueuedPrompt } from "@shared/ExtensionMessage"
-import { StringRequest } from "@shared/proto/cline/common"
+import { EmptyRequest, StringRequest } from "@shared/proto/cline/common"
 import { useState } from "react"
 import { TaskServiceClient } from "@/services/grpc-client"
 
@@ -33,6 +33,7 @@ interface QueuedPromptsProps {
 
 export function QueuedPrompts({ items = [] }: QueuedPromptsProps) {
 	const [cancellingIds, setCancellingIds] = useState<Set<string>>(() => new Set())
+	const [merging, setMerging] = useState(false)
 
 	if (items.length === 0) {
 		return null
@@ -53,11 +54,33 @@ export function QueuedPrompts({ items = [] }: QueuedPromptsProps) {
 			})
 	}
 
+	const mergeAll = () => {
+		setMerging(true)
+		TaskServiceClient.mergeQueuedPrompts(EmptyRequest.create({}))
+			.catch((error) => {
+				console.error("Failed to merge queued prompts:", error)
+			})
+			.finally(() => {
+				setMerging(false)
+			})
+	}
+
 	return (
 		<div className="mx-3 mt-2.5 mb-2.5 rounded-xs border border-editor-group-border bg-code/70 px-2.5 py-2 shadow-xs">
 			<div className="mb-1.5 flex items-center gap-1.5 text-xs font-medium text-description">
 				<span aria-hidden="true" className="codicon codicon-clock text-[12px]" />
 				<span>{queueSummary(items)}</span>
+				{items.length >= 2 && (
+					<button
+						aria-label="Merge queued messages"
+						className="ml-auto flex size-5 shrink-0 items-center justify-center rounded-[3px] text-description hover:bg-toolbar-hover-background hover:text-foreground disabled:pointer-events-none disabled:opacity-50"
+						disabled={merging}
+						onClick={mergeAll}
+						title="Merge all queued messages into one"
+						type="button">
+						<span aria-hidden="true" className="codicon codicon-merge text-[12px]" />
+					</button>
+				)}
 			</div>
 			<div className="flex max-h-28 flex-col gap-1.5 overflow-y-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 				{items.map((item) => {

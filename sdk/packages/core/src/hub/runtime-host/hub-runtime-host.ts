@@ -795,6 +795,7 @@ export class HubRuntimeHost implements RuntimeHost {
 			list: (input) => this.requestPendingPromptsList(input),
 			update: (input) => this.requestPendingPromptUpdate(input),
 			delete: (input) => this.requestPendingPromptDelete(input),
+			mergeAll: (input) => this.requestPendingPromptMerge(input),
 		};
 		this.client = this.createClient(options.url);
 		this.pluginCommands = createHubPluginCommandsApi({
@@ -1267,6 +1268,24 @@ export class HubRuntimeHost implements RuntimeHost {
 				: [],
 			prompt: reply.payload?.prompt as SessionPendingPrompt | undefined,
 			removed: reply.payload?.removed === true,
+		};
+	}
+
+	private async requestPendingPromptMerge(
+		input: Parameters<PendingPromptsServiceApi["mergeAll"]>[0],
+	): Promise<PendingPromptMutationResult> {
+		this.ensureSessionSubscription(input.sessionId);
+		const reply = await this.client.command(
+			"session.merge_pending_prompts",
+			{ ...input },
+			input.sessionId,
+		);
+		return {
+			sessionId: input.sessionId,
+			prompts: Array.isArray(reply.payload?.prompts)
+				? (reply.payload.prompts as SessionPendingPrompt[])
+				: [],
+			updated: reply.payload?.updated === true,
 		};
 	}
 

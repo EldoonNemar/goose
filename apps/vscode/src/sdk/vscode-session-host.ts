@@ -301,6 +301,7 @@ export class VscodeSessionHost implements SdkSessionHost {
 	pendingPrompts(action: "list", input: PendingPromptsListInput): Promise<SessionPendingPrompt[]>
 	pendingPrompts(action: "update", input: PendingPromptsUpdateInput): Promise<PendingPromptMutationResult>
 	pendingPrompts(action: "delete", input: PendingPromptsDeleteInput): Promise<PendingPromptMutationResult>
+	pendingPrompts(action: "merge", input: PendingPromptsListInput): Promise<PendingPromptMutationResult>
 	// eslint-disable-next-line @typescript-eslint/no-explicit-any
 	pendingPrompts(action: any, input: any): any {
 		switch (action) {
@@ -310,6 +311,8 @@ export class VscodeSessionHost implements SdkSessionHost {
 				return this.inner.pendingPrompts.update(input)
 			case "delete":
 				return this.inner.pendingPrompts.delete(input)
+			case "merge":
+				return this.inner.pendingPrompts.mergeAll(input)
 			default:
 				throw new Error(`Unsupported pending prompt action: ${String(action)}`)
 		}

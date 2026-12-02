@@ -289,4 +289,96 @@ describe("PendingPromptService", () => {
 			),
 		).toBe(true);
 	});
+
+	it("merges every queued prompt into one numbered entry", () => {
+		const service = new PendingPromptService();
+		const state = createState();
+
+		service.enqueue(state, {
+			prompt: "first",
+			delivery: "queue",
+			mode: "act",
+			userImages: ["img-1"],
+		});
+		service.enqueue(state, {
+			prompt: "second",
+			delivery: "queue",
+			userFiles: ["file-1.txt"],
+		});
+		service.enqueue(state, {
+			prompt: "third",
+			delivery: "steer",
+			mode: "plan",
+			userImages: ["img-2"],
+		});
+
+		const merged = service.mergeAll(state);
+
+		// The steer entry sits at the queue head, so the merge preserves the
+		// execution order, not the enqueue order.
+		expect(merged).toHaveLength(1);
+		expect(merged[0]?.prompt).toBe(
+			"[Merged from 3 queued messages; if parts conflict, reconcile them without dropping details]\n\n1. third\n\n2. first\n\n3. second",
+		);
+		expect(merged[0]?.delivery).toBe("steer");
+		expect(merged[0]?.attachmentCount).toBe(3);
+		// The mode comes from the entry that would have run first.
+		expect(state.pendingPrompts[0]?.mode).toBe("plan");
+	});
+
+	it("leaves queues with fewer than two entries unchanged when merging", () => {
+		const service = new PendingPromptService();
+		const state = createState();
+
+		expect(service.mergeAll(state)).toEqual([]);
+		service.enqueue(state, { prompt: "only", delivery: "queue" });
+		const before = service.list(state);
+		expect(service.mergeAll(state)).toEqual(before);
+		expect(state.pendingPrompts).toHaveLength(1);
+	});
+
+	it("emits the merged queue and wakes the model when the merged entry steers", () => {
+		const notifyPendingUserMessage = vi.fn();
+		const session = {
+			sessionId: "session",
+			pendingPrompts: [],
+			aborting: false,
+			agent: { canStartRun: () => false, notifyPendingUserMessage },
+		} as unknown as ActiveSession;
+		const events: CoreSessionEvent[] = [];
+		const controller = new PendingPromptsController({
+			getSession: () => session,
+			emit: (event) => events.push(event),
+			send: vi.fn(),
+		});
+		controller.enqueue("session", { prompt: "first", delivery: "queue" });
+		controller.enqueue("session", { prompt: "second", delivery: "queue" });
+
+		const result = controller.mergeAll("session");
+
+		expect(result.updated).toBe(true);
+		expect(result.prompts).toHaveLength(1);
+		expect(result.prompts[0]?.delivery).toBe("queue");
+		expect(notifyPendingUserMessage).not.toHaveBeenCalled();
+		expect(
+			events.some(
+				(event) =>
+					event.type === "pending_prompts" &&
+					event.payload.prompts.length === 1,
+			),
+		).toBe(true);
+	});
+
+	it("does nothing when merging a missing session queue", () => {
+		const controller = new PendingPromptsController({
+			getSession: () => undefined,
+			emit: vi.fn(),
+			send: vi.fn(),
+		});
+		expect(controller.mergeAll("missing")).toEqual({
+			sessionId: "missing",
+			prompts: [],
+			updated: false,
+		});
+	});
 });

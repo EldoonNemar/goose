@@ -116,6 +116,7 @@ import {
 	handleSessionMessages,
 	handleSessionPendingPrompts,
 	handleSessionRemovePendingPrompt,
+	handleSessionMergePendingPrompts,
 	handleSessionRestore,
 	handleSessionResume,
 	handleSessionSearch,
@@ -1100,6 +1101,8 @@ export class HubServerTransport implements NativeHubTransport {
 				return await handleSessionUpdatePendingPrompt(this.ctx, envelope);
 			case "session.remove_pending_prompt":
 				return await handleSessionRemovePendingPrompt(this.ctx, envelope);
+			case "session.merge_pending_prompts":
+				return await handleSessionMergePendingPrompts(this.ctx, envelope);
 			case "session.delete":
 				return await handleSessionDelete(this.ctx, envelope);
 			case "session.hook":

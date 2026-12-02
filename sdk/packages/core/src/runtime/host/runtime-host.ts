@@ -325,6 +325,10 @@ export interface PendingPromptsServiceApi {
 	delete(
 		input: PendingPromptsDeleteInput,
 	): Promise<PendingPromptMutationResult>;
+	/** Merge every queued prompt into a single queued prompt. */
+	mergeAll(
+		input: PendingPromptsListInput,
+	): Promise<PendingPromptMutationResult>;
 }
 
 export interface PendingPromptsRuntimeService {

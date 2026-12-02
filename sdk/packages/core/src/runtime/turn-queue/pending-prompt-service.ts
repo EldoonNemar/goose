@@ -190,6 +190,38 @@ export class PendingPromptService {
 		return { entry, prompts: snapshotPrompts(state) };
 	}
 
+	/**
+	 * Collapses every queued prompt into a single entry at the front of the
+	 * queue. Returns the snapshot unchanged when there is nothing to merge
+	 * (fewer than two entries). The merged prompt keeps the first entry's
+	 * mode, concatenates all attachments, and steers if any entry was
+	 * steering — the user asked for the whole queue to go in at once.
+	 */
+	mergeAll(state: PendingPromptQueueState): SessionPendingPrompt[] {
+		if (state.pendingPrompts.length < 2) {
+			return snapshotPrompts(state);
+		}
+		const entries = [...state.pendingPrompts];
+		const mergedPrompt = entries
+			.map((entry, index) => `${index + 1}. ${entry.prompt}`)
+			.join("\n\n");
+		const userImages = entries.flatMap((entry) => entry.userImages ?? []);
+		const userFiles = entries.flatMap((entry) => entry.userFiles ?? []);
+		const merged: PendingPromptEntry = {
+			id: `pending_${Date.now()}_${nanoid(5)}`,
+			prompt: `[Merged from ${entries.length} queued messages; if parts conflict, reconcile them without dropping details]\n\n${mergedPrompt}`,
+			mode: entries[0]?.mode,
+			delivery: entries.some((entry) => entry.delivery === "steer")
+				? "steer"
+				: "queue",
+			userImages: userImages.length > 0 ? userImages : undefined,
+			userFiles: userFiles.length > 0 ? userFiles : undefined,
+		};
+		state.pendingPrompts.length = 0;
+		state.pendingPrompts.push(merged);
+		return snapshotPrompts(state);
+	}
+
 	requeueFront(
 		state: PendingPromptQueueState,
 		entry: PendingPromptEntry,
@@ -251,6 +283,29 @@ export class PendingPromptsController {
 		this.emitPrompts(session);
 		this.scheduleDrain(input.sessionId, session);
 		return result;
+	}
+
+	/**
+	 * Merges every queued prompt into a single queued prompt. No-op (updated:
+	 * false) when the queue holds fewer than two entries.
+	 */
+	mergeAll(sessionId: string): PendingPromptMutationResult {
+		const session = this.deps.getSession(sessionId);
+		if (!session) {
+			return { sessionId, prompts: [], updated: false };
+		}
+		const before = session.pendingPrompts.length;
+		const prompts = this.service.mergeAll(session);
+		if (prompts.length >= before) {
+			return { sessionId, prompts, updated: false };
+		}
+		this.emitPrompts(session);
+		const head = session.pendingPrompts[0];
+		if (head?.delivery === "steer" && !session.aborting) {
+			session.agent.notifyPendingUserMessage();
+		}
+		this.scheduleDrain(sessionId, session);
+		return { sessionId, prompts, updated: true };
 	}
 
 	enqueue(
