@@ -11,7 +11,12 @@ vi.mock("@cline/core", async () => {
 })
 vi.mock("@/services/logging/distinctId", () => ({ getDistinctId: () => "distinct-id" }))
 vi.mock("@/core/storage/StateManager", () => ({
-	StateManager: { get: () => ({ getGlobalStateKey: () => undefined }) },
+	StateManager: {
+		get: () => ({
+			getGlobalStateKey: () => undefined,
+			getGlobalSettingsKey: () => undefined,
+		}),
+	},
 }))
 vi.mock("./vscode-runtime-builder", () => ({ createVscodeExtraTools: mockCreateVscodeExtraTools }))
 

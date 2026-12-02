@@ -90,6 +90,10 @@ export interface ExtensionState {
 	taskHistory: HistoryItem[]
 	telemetrySetting: TelemetrySetting
 	shellIntegrationTimeout: number
+	/** Per-command execution timeout for run_commands, in milliseconds. */
+	commandTimeoutMs?: number
+	/** Percentage of the model's context window that triggers auto-compaction (5-95). */
+	compactionTriggerPercent?: number
 	terminalReuseEnabled?: boolean
 	defaultTerminalProfile?: string
 	vscodeTerminalExecutionMode: string

@@ -1,5 +1,6 @@
 import { UpdateSettingsRequest } from "@shared/proto/cline/state"
-import { memo, type ReactNode } from "react"
+import { memo, type ReactNode, useState } from "react"
+import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Switch } from "@/components/ui/switch"
@@ -149,6 +150,7 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		mcpDisplayMode,
 		useAutoCondense,
 		compactionStrategy,
+		compactionTriggerPercent,
 		webSearchEnabled,
 		subagentsEnabled,
 		worktreesEnabled,
@@ -157,6 +159,30 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		cloudSessionsAvailable,
 		cloudSessionsEnabled,
 	} = useExtensionState()
+
+	const [thresholdInput, setThresholdInput] = useState((compactionTriggerPercent ?? 90).toString())
+	const [thresholdError, setThresholdError] = useState<string | null>(null)
+
+	const handleThresholdChange = (event: React.ChangeEvent<HTMLInputElement>) => {
+		const value = event.target.value
+		setThresholdInput(value)
+
+		const percent = Number.parseFloat(value)
+		if (Number.isNaN(percent) || percent < 5 || percent > 95) {
+			setThresholdError("Enter a value between 5 and 95")
+			return
+		}
+
+		setThresholdError(null)
+		updateSetting("compactionTriggerPercent", Math.round(percent))
+	}
+
+	const handleThresholdBlur = () => {
+		if (thresholdError) {
+			setThresholdInput((compactionTriggerPercent ?? 90).toString())
+			setThresholdError(null)
+		}
+	}
 
 	// State lookup for mapped features
 	const featureState: Record<string, boolean | undefined> = {
@@ -211,6 +237,24 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 										<SelectItem value="agentic">Agentic</SelectItem>
 									</SelectContent>
 								</Select>
+							</div>
+							<div className="space-y-2 py-3">
+								<Label className="text-sm font-medium text-foreground">Auto Compact Threshold</Label>
+								<p className="text-xs text-muted-foreground">
+									Compacts the conversation when it reaches this percentage of the model's context window
+									(5–95%). Lower values compact earlier and keep more headroom. Applies to new tasks.
+								</p>
+								<Input
+									className="w-full"
+									disabled={!useAutoCondense}
+									max={95}
+									min={5}
+									onBlur={handleThresholdBlur}
+									onChange={handleThresholdChange}
+									type="number"
+									value={thresholdInput}
+								/>
+								{thresholdError && <p className="text-xs text-red-500">{thresholdError}</p>}
 							</div>
 							<FeatureRow
 								checked={webSearchEnabled}

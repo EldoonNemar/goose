@@ -100,6 +100,20 @@ export interface ContextCompactionPrepareTurnOptions {
 
 const LONG_CONVERSATION_TARGET_RATIO = 0.5;
 
+/**
+ * Resolve the user's auto-compaction trigger ratio to a safe 0-1 fraction.
+ * Out-of-range values are clamped into the 0.05-0.99 window and non-numeric
+ * or non-finite values fall back to the built-in default, so a bad config
+ * value can never disable the compaction guard or trigger on an empty
+ * context.
+ */
+function resolveCompactionTriggerRatio(ratio: number | undefined): number {
+	if (typeof ratio !== "number" || !Number.isFinite(ratio)) {
+		return COMPACTION_TRIGGER_RATIO;
+	}
+	return Math.min(0.99, Math.max(0.05, ratio));
+}
+
 function isCompactionCancellation(
 	error: unknown,
 	abortSignal: AbortSignal,
@@ -295,6 +309,10 @@ export function createContextCompactionPrepareTurn(
 
 	const estimateMessageTokens = createTokenEstimator();
 	const strategy = userCompaction?.strategy ?? "agentic";
+	// Configurable compact limit: fraction of the model's max input tokens at
+	// which the pending model request is held, the conversation is compacted,
+	// and the run resumes (cancel -> compact -> resume).
+	const triggerRatio = resolveCompactionTriggerRatio(userCompaction?.triggerRatio);
 	const runBuiltinStrategy = BUILTIN_COMPACTION_STRATEGIES[strategy];
 	const mode = options.mode ?? "auto";
 	const telemetryStrategy: TelemetryCompactionStrategy = userCompaction?.compact
@@ -361,7 +379,7 @@ export function createContextCompactionPrepareTurn(
 					)
 				: 1;
 		const maxInputTokens = rawMaxInputTokens / underestimateFactor;
-		const requestTriggerTokens = maxInputTokens * COMPACTION_TRIGGER_RATIO;
+		const requestTriggerTokens = maxInputTokens * triggerRatio;
 		const messageTriggerTokens = translateRequestBudgetToMessages(
 			requestTriggerTokens,
 			requestOverheadTokens,
@@ -385,7 +403,7 @@ export function createContextCompactionPrepareTurn(
 			underestimateFactor,
 			requestTriggerTokens,
 			messageTriggerTokens,
-			thresholdRatio: COMPACTION_TRIGGER_RATIO,
+			thresholdRatio: triggerRatio,
 			shouldCompact,
 			messageCount: context.messages.length,
 			apiMessageCount: context.apiMessages.length,
@@ -433,7 +451,7 @@ export function createContextCompactionPrepareTurn(
 					triggerTokens: requestTriggerTokens,
 					targetTokens: requestTargetTokens,
 					overheadTokens: requestOverheadTokens,
-					thresholdRatio: COMPACTION_TRIGGER_RATIO,
+					thresholdRatio: triggerRatio,
 					utilizationRatio:
 						maxInputTokens > 0 ? requestInputTokens / maxInputTokens : 0,
 				},
@@ -619,7 +637,7 @@ export function createContextCompactionPrepareTurn(
 				tokensSaved: requestInputTokens - afterRequestTokens,
 				utilizationBefore: `${((requestInputTokens / maxInputTokens) * 100).toFixed(1)}%`,
 				utilizationAfter: `${((afterRequestTokens / maxInputTokens) * 100).toFixed(1)}%`,
-				thresholdTrigger: `${(COMPACTION_TRIGGER_RATIO * 100).toFixed(1)}%`,
+				thresholdTrigger: `${(triggerRatio * 100).toFixed(1)}%`,
 				messagesBefore: beforeMessageCount,
 				messagesAfter: result.messages.length,
 				messagesRemoved: beforeMessageCount - result.messages.length,
@@ -647,7 +665,7 @@ export function createContextCompactionPrepareTurn(
 				tokensSaved: requestInputTokens - afterRequestTokens,
 				triggerTokens: requestTriggerTokens,
 				maxInputTokens,
-				thresholdRatio: COMPACTION_TRIGGER_RATIO,
+				thresholdRatio: triggerRatio,
 				durationMs,
 				// Matches the field name used by other TASK telemetry helpers
 				// (e.g. captureTaskCompleted, captureToolUsage).
@@ -696,7 +714,7 @@ export function createContextCompactionPrepareTurn(
 				tokensBefore: requestInputTokens,
 				triggerTokens: requestTriggerTokens,
 				maxInputTokens,
-				thresholdRatio: COMPACTION_TRIGGER_RATIO,
+				thresholdRatio: triggerRatio,
 				durationMs,
 				provider: config.providerId,
 				modelId: config.modelId,

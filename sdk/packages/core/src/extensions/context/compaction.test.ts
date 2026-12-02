@@ -496,6 +496,83 @@ describe("createContextCompactionPrepareTurn", () => {
 		expect(result?.messages).toEqual([{ role: "user", content: "Compacted" }]);
 	});
 
+	describe("configurable compaction trigger ratio", () => {
+		// A 10k-token budget with an ~8k-token transcript (3 chars per token)
+		// sits below the default 0.9 trigger and above a strict 0.5 trigger,
+		// so the two configs produce opposite outcomes on the same input.
+		const runPrepareTurn = async (
+			triggerRatio?: number,
+			contentLength = 24_000,
+		): Promise<{ compact: ReturnType<typeof vi.fn>; result: Awaited<ReturnType<NonNullable<ReturnType<typeof createContextCompactionPrepareTurn>>>> }> => {
+			const compact = vi.fn((_context: CoreCompactionContext) => ({
+				messages: [{ role: "user" as const, content: "Compacted" }],
+			}));
+			const prepareTurn = createContextCompactionPrepareTurn({
+				providerId: "openai-compatible",
+				modelId: "custom-model",
+				compaction: {
+					enabled: true,
+					compact,
+					...(triggerRatio !== undefined ? { triggerRatio } : {}),
+				},
+			});
+			const messages: MessageWithMetadata[] = [
+				{ role: "user", content: "x".repeat(contentLength) },
+			];
+			const result = await prepareTurn?.({
+				agentId: "agent-1",
+				conversationId: "conv-1",
+				parentAgentId: null,
+				iteration: 1,
+				abortSignal: new AbortController().signal,
+				systemPrompt: "You are helpful.",
+				tools: [],
+				messages,
+				apiMessages: messages,
+				model: {
+					id: "custom-model",
+					provider: "openai-compatible",
+					info: { id: "custom-model", maxInputTokens: 10_000 },
+				},
+			});
+			return { compact, result };
+		};
+
+		it("does not compact an 80% full context at the default trigger ratio", async () => {
+			const { compact, result } = await runPrepareTurn();
+			expect(compact).not.toHaveBeenCalled();
+			expect(result).toBeUndefined();
+		});
+
+		it("compacts the same context when a stricter trigger ratio is configured", async () => {
+			const { compact, result } = await runPrepareTurn(0.5);
+			expect(compact).toHaveBeenCalledTimes(1);
+			expect(result?.messages).toEqual([{ role: "user", content: "Compacted" }]);
+		});
+
+		it("clamps a zero trigger ratio to the safe minimum instead of disabling compaction", async () => {
+			// 0 would be meaningless (or dangerous) if honored; clamped to
+			// 0.05 it must trigger on this well-over-budget context.
+			const { compact } = await runPrepareTurn(0);
+			expect(compact).toHaveBeenCalledTimes(1);
+		});
+
+		it("clamps an oversized trigger ratio to 0.99 instead of falling back to the default", async () => {
+			// ~9.4k tokens (3 chars per token): above the 0.9 default trigger
+			// (9000) but below the clamped 0.99 trigger (9900), so clamping
+			// must keep it untriggered.
+			const { compact } = await runPrepareTurn(2, 28_200);
+			expect(compact).not.toHaveBeenCalled();
+		});
+
+		it("falls back to the default trigger ratio for non-finite values", async () => {
+			// ~9.4k tokens clears the 0.9 default trigger, so a NaN ratio that
+			// fell through to 0.99 instead of 0.9 would leave this untriggered.
+			const { compact } = await runPrepareTurn(Number.NaN, 28_200);
+			expect(compact).toHaveBeenCalledTimes(1);
+		});
+	});
+
 	it("truncates text-block tool results when serializing compaction input", () => {
 		const longToolOutput = "x".repeat(TOOL_RESULT_CHAR_LIMIT + 100);
 

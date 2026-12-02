@@ -15,6 +15,7 @@ interface TerminalSettingsSectionProps {
 const TerminalSettingsSection: React.FC<TerminalSettingsSectionProps> = ({ renderSectionHeader }) => {
 	const {
 		shellIntegrationTimeout,
+		commandTimeoutMs,
 		terminalReuseEnabled,
 		defaultTerminalProfile,
 		availableTerminalProfiles,
@@ -27,6 +28,8 @@ const TerminalSettingsSection: React.FC<TerminalSettingsSectionProps> = ({ rende
 
 	const [inputValue, setInputValue] = useState((shellIntegrationTimeout / 1000).toString())
 	const [inputError, setInputError] = useState<string | null>(null)
+	const [commandTimeoutMinutes, setCommandTimeoutMinutes] = useState(((commandTimeoutMs ?? 1800000) / 60000).toString())
+	const [commandTimeoutError, setCommandTimeoutError] = useState<string | null>(null)
 
 	const handleTimeoutChange = (event: Event) => {
 		const target = event.target as HTMLInputElement
@@ -61,6 +64,28 @@ const TerminalSettingsSection: React.FC<TerminalSettingsSectionProps> = ({ rende
 		if (inputError) {
 			setInputValue((shellIntegrationTimeout / 1000).toString())
 			setInputError(null)
+		}
+	}
+
+	const handleCommandTimeoutChange = (event: Event) => {
+		const target = event.target as HTMLInputElement
+		const value = target.value
+		setCommandTimeoutMinutes(value)
+
+		const minutes = Number.parseFloat(value)
+		if (Number.isNaN(minutes) || minutes < 10000 / 60000 || minutes > 24 * 60) {
+			setCommandTimeoutError("Please enter a number between 0.2 and 1440 minutes")
+			return
+		}
+
+		setCommandTimeoutError(null)
+		updateSetting("commandTimeoutMs", Math.round(minutes * 60000))
+	}
+
+	const handleCommandTimeoutBlur = () => {
+		if (commandTimeoutError) {
+			setCommandTimeoutMinutes(((commandTimeoutMs ?? 1800000) / 60000).toString())
+			setCommandTimeoutError(null)
 		}
 	}
 
@@ -171,6 +196,31 @@ const TerminalSettingsSection: React.FC<TerminalSettingsSectionProps> = ({ rende
 							Select the default terminal Cline will use. 'Default' uses your VSCode global setting.
 						</p>
 					</div>
+
+					{/* Command execution timeout applies to both foreground and background execution. */}
+					<div className="mb-4">
+						<div className="mb-2">
+							<label className="font-medium block mb-1" htmlFor="command-execution-timeout">
+								Command execution timeout (minutes)
+							</label>
+							<VSCodeTextField
+								className="w-full"
+								id="command-execution-timeout"
+								onBlur={handleCommandTimeoutBlur}
+								onChange={(event) => handleCommandTimeoutChange(event as Event)}
+								placeholder="Enter timeout in minutes"
+								value={commandTimeoutMinutes}
+							/>
+						</div>
+						{commandTimeoutError && (
+							<div className="text-(--vscode-errorForeground) text-xs mt-1">{commandTimeoutError}</div>
+						)}
+						<p className="text-xs text-(--vscode-descriptionForeground)">
+							Commands that run longer than this are stopped. Lower values surface stuck commands faster; raise this
+							for long builds or test suites. Applies to new tasks.
+						</p>
+					</div>
+
 					<div className="mt-5 p-3 bg-(--vscode-textBlockQuote-background) rounded border border-(--vscode-textBlockQuote-border)">
 						<p className="text-[13px] m-0">
 							<strong>Having terminal issues?</strong> Check our{" "}

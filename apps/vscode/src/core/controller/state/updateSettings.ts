@@ -122,6 +122,30 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 			controller.terminalManager?.setShellIntegrationTimeout(Number(request.shellIntegrationTimeout))
 		}
 
+		// Update command execution timeout (applies to new sessions; the run_commands
+		// tool reads it when the session's tool set is built).
+		if (request.commandTimeoutMs !== undefined) {
+			const timeoutMs = Math.round(Number(request.commandTimeoutMs))
+			if (!Number.isFinite(timeoutMs) || timeoutMs < 10_000 || timeoutMs > 24 * 60 * 60 * 1000) {
+				throw new Error(
+					`Invalid command timeout value: ${request.commandTimeoutMs}. Must be between 10 seconds and 24 hours (in milliseconds).`,
+				)
+			}
+			controller.stateManager.setGlobalState("commandTimeoutMs", timeoutMs)
+		}
+
+		// Update the auto-compaction trigger limit (percent of the model's
+		// context window; applies to new sessions).
+		if (request.compactionTriggerPercent !== undefined) {
+			const percent = Math.round(Number(request.compactionTriggerPercent))
+			if (!Number.isFinite(percent) || percent < 5 || percent > 95) {
+				throw new Error(
+					`Invalid auto-compaction threshold: ${request.compactionTriggerPercent}. Must be between 5 and 95 percent.`,
+				)
+			}
+			controller.stateManager.setGlobalState("compactionTriggerPercent", percent)
+		}
+
 		// Update terminal reuse setting
 		if (request.terminalReuseEnabled !== undefined) {
 			controller.stateManager.setGlobalState("terminalReuseEnabled", request.terminalReuseEnabled)
