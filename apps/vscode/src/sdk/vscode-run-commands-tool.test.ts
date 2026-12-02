@@ -533,6 +533,86 @@ describe("executeForeground", () => {
 
 		await expect(resultPromise).rejects.toThrow("Command execution aborted")
 	})
+
+	it("interrupts the running command when the command timeout elapses", async () => {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+		const { process, emitLine } = createControllableTerminalProcess()
+		const sendInterrupt = vi.fn()
+		const terminalManager = {
+			getOrCreateTerminal: async () => ({ terminal: { show: () => {} } }) as never,
+			runCommand: () => process,
+			sendInterrupt,
+		} as unknown as VscodeTerminalManager
+
+		const resultPromise = executeForeground(
+			"sleep 300",
+			"/workspace",
+			terminalManager,
+			1000,
+			undefined,
+			undefined,
+			undefined,
+			2000,
+		)
+		const settled = resultPromise.catch((error: unknown) => error)
+
+		// Let terminal acquisition finish and output listeners attach without
+		// advancing the timeout clock.
+		await new Promise<void>((resolve) => setImmediate(resolve))
+		emitLine("still running")
+
+		await vi.advanceTimersByTimeAsync(2000)
+
+		// The command must be interrupted (Ctrl+C), not merely left running
+		// while the model believes it failed.
+		expect(sendInterrupt).toHaveBeenCalledTimes(1)
+		// And observation stops afterward.
+		expect(process.listenerCount("line")).toBe(0)
+
+		const error = await settled
+		expect(error).toBeInstanceOf(Error)
+		expect((error as Error).message).toContain("timed out")
+		vi.useRealTimers()
+	})
+
+	it("releases the terminal without starting the command when the timeout elapses during acquisition", async () => {
+		vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
+		let resolveAcquisition!: (terminalInfo: unknown) => void
+		const runCommand = vi.fn()
+		const releaseTerminalReservation = vi.fn()
+		const terminalManager = {
+			getOrCreateTerminal: () =>
+				new Promise((resolve) => {
+					resolveAcquisition = resolve
+				}),
+			runCommand,
+			releaseTerminalReservation,
+		} as unknown as VscodeTerminalManager
+
+		const resultPromise = executeForeground(
+			"sleep 300",
+			"/workspace",
+			terminalManager,
+			1000,
+			undefined,
+			undefined,
+			undefined,
+			2000,
+		)
+		const settled = resultPromise.catch((error: unknown) => error)
+
+		await vi.advanceTimersByTimeAsync(2000)
+		const error = await settled
+		expect(error).toBeInstanceOf(Error)
+		expect(runCommand).not.toHaveBeenCalled()
+
+		// A terminal that finishes acquiring after the timeout must be
+		// released, not left reserved for a command that was never started.
+		resolveAcquisition({ terminal: { show: () => {} } })
+		await new Promise<void>((resolve) => setImmediate(resolve))
+		expect(releaseTerminalReservation).toHaveBeenCalledTimes(1)
+		vi.useRealTimers()
+	})
 })
 
 describe("executeForeground — Proceed While Running", () => {
