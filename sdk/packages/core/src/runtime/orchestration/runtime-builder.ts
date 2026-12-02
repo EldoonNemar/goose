@@ -153,6 +153,7 @@ function createBuiltinToolsList(
 	executorOverrides?: Partial<ToolExecutors>,
 	telemetry?: ITelemetryService,
 	runCommandExecutionController?: RunCommandExecutionController,
+	commandTimeoutMs?: number,
 ): AgentTool[] {
 	const preset = ToolPresets[resolveToolPresetName({ mode })];
 	const toolRoutingConfig = resolveToolRoutingConfig(
@@ -166,8 +167,15 @@ function createBuiltinToolsList(
 		createBuiltinTools({
 			cwd,
 			telemetry,
+			// The session's command timeout bounds both the tool wrapper and
+			// the shell executor so the two layers can never disagree about
+			// when a command has run too long.
+			...(commandTimeoutMs !== undefined ? { bashTimeoutMs: commandTimeoutMs } : {}),
 			executorOptions: {
-				bash: { executionController: runCommandExecutionController },
+				bash: {
+					executionController: runCommandExecutionController,
+					...(commandTimeoutMs !== undefined ? { timeoutMs: commandTimeoutMs } : {}),
+				},
 			},
 			...preset,
 			enableSkills: !!skillsExecutor,
@@ -610,6 +618,7 @@ export class DefaultRuntimeBuilder implements RuntimeBuilder {
 					toolExecutors,
 					telemetry ?? config.telemetry,
 					input.runCommandExecutionController,
+					config.commandTimeoutMs,
 				),
 			);
 			const agentPluginMcpServers = pluginsEnabled
@@ -714,6 +723,7 @@ export class DefaultRuntimeBuilder implements RuntimeBuilder {
 												toolExecutors,
 												telemetry ?? config.telemetry,
 												input.runCommandExecutionController,
+												config.commandTimeoutMs,
 											),
 											agent,
 										)
@@ -817,6 +827,7 @@ export class DefaultRuntimeBuilder implements RuntimeBuilder {
 									toolExecutors,
 									telemetry ?? config.telemetry,
 									input.runCommandExecutionController,
+									config.commandTimeoutMs,
 								)
 						: undefined,
 					teammateConfigProvider: delegatedAgentConfigProvider,

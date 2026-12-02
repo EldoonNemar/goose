@@ -149,6 +149,8 @@ export class VscodeSessionHost implements SdkSessionHost {
 				getTerminalManager: options.getTerminalManager,
 				vscodeTerminalExecutionMode: getEffectiveTerminalExecutionMode(requestedTerminalExecutionMode),
 				foregroundCommands: options.foregroundCommands,
+				commandTimeoutMs:
+					StateManager.get().getGlobalSettingsKey("commandTimeoutMs") ?? inputWithRemoteConfig.config.commandTimeoutMs,
 			})
 			const config: ClineCoreStartInput["config"] = {
 				...inputWithRemoteConfig.config,

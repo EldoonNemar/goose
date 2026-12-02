@@ -82,6 +82,13 @@ export interface VscodeExtraToolsOptions {
 	vscodeTerminalExecutionMode?: "vscodeTerminal" | "backgroundExec"
 	/** Registry of in-flight foreground executions for "Proceed While Running". */
 	foregroundCommands?: SdkForegroundCommandCoordinator
+	/**
+	 * User-configured per-command execution timeout in milliseconds. Bounds
+	 * both the tool wrapper and the background shell executor. Falls back to
+	 * the historical defaults (1 hour foreground, SDK default background)
+	 * when omitted.
+	 */
+	commandTimeoutMs?: number
 }
 
 export async function createVscodeExtraTools(mcpHub: McpHub, options: VscodeExtraToolsOptions): Promise<AgentTool[]> {
@@ -117,17 +124,20 @@ export async function createVscodeExtraTools(mcpHub: McpHub, options: VscodeExtr
 	// tool executor capabilities in VscodeSessionHost.
 	if (options.getTerminalManager) {
 		const executionMode = options.vscodeTerminalExecutionMode ?? "vscodeTerminal"
+		const bashTimeoutMs =
+			options.commandTimeoutMs ??
+			(executionMode === "vscodeTerminal" ? VSCODE_FOREGROUND_RUN_COMMANDS_TIMEOUT_MS : undefined)
 		tools.push(
 			createVscodeRunCommandsTool({
 				cwd: options.cwd ?? process.cwd(),
 				getTerminalManager: options.getTerminalManager,
-				bashTimeoutMs: executionMode === "vscodeTerminal" ? VSCODE_FOREGROUND_RUN_COMMANDS_TIMEOUT_MS : undefined,
+				bashTimeoutMs,
 				vscodeTerminalExecutionMode: executionMode,
 				foregroundCommands: options.foregroundCommands,
 			}),
 		)
 		Logger.log(
-			`[VscodeRuntimeTools] Added custom run_commands tool (mode=${executionMode}, timeoutMs=${executionMode === "vscodeTerminal" ? VSCODE_FOREGROUND_RUN_COMMANDS_TIMEOUT_MS : "default"})`,
+			`[VscodeRuntimeTools] Added custom run_commands tool (mode=${executionMode}, timeoutMs=${bashTimeoutMs ?? "default"})`,
 		)
 	}
 

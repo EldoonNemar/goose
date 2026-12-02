@@ -278,9 +278,22 @@ const USER_SETTINGS_FIELDS = {
 	planActSeparateModelsSetting: { default: false as boolean, isComputed: true },
 	enableCheckpointsSetting: { default: true as boolean },
 	shellIntegrationTimeout: { default: 4000 as number },
+	/**
+	 * Per-command execution timeout for the run_commands tool, in
+	 * milliseconds. Applies to both foreground (VS Code terminal) and
+	 * background (child process) execution. Default 30 minutes.
+	 */
+	commandTimeoutMs: { default: 1800000 as number },
 	defaultTerminalProfile: { default: "default" as string },
 	hooksEnabled: { default: true as boolean },
 	useAutoCondense: { default: true as boolean },
+	/**
+	 * Percentage of the model's context window at which auto-compaction
+	 * triggers (5-95). When the estimated conversation size reaches this
+	 * limit, the pending model request is held, the conversation is
+	 * compacted, and the task resumes. Lower = stricter/earlier. Default 90.
+	 */
+	compactionTriggerPercent: { default: 90 as number },
 	subagentsEnabled: { default: false as boolean },
 	worktreesEnabled: { default: false as boolean },
 	cloudSessionsEnabled: { default: false as boolean },

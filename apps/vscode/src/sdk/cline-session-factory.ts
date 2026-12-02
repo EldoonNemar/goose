@@ -1083,6 +1083,11 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 	// `useAutoCondense` default in shared/storage/state-keys.ts.
 	const globalUseAutoCondense = stateManager.getGlobalSettingsKey("useAutoCondense") ?? true
 	const compactionStrategy = readCompactionStrategyGlobally()
+	// Compact limit: fraction of the model's context window at which the
+	// pending model request is held, the conversation is compacted, and the
+	// task resumes. Falls back to the SDK default (0.9) when unset.
+	const compactionTriggerPercent = stateManager.getGlobalSettingsKey("compactionTriggerPercent")
+	const commandTimeoutMs = stateManager.getGlobalSettingsKey("commandTimeoutMs")
 	const enableCheckpoints = stateManager.getGlobalSettingsKey("enableCheckpointsSetting") ?? true
 	const useAutoCondense = input.taskSettings?.useAutoCondense ?? globalUseAutoCondense
 
@@ -1164,9 +1169,11 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 					compaction: {
 						enabled: true,
 						strategy: compactionStrategy,
+						...(compactionTriggerPercent !== undefined ? { triggerRatio: compactionTriggerPercent / 100 } : {}),
 					},
 				}
 			: {}),
+		...(commandTimeoutMs !== undefined ? { commandTimeoutMs } : {}),
 		disableMcpSettingsTools: true,
 		mode: mode === "plan" ? "plan" : "act",
 		...reasoningConfig,

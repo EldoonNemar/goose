@@ -159,6 +159,15 @@ export type CoreCompactionStrategy = "basic" | "agentic";
 export interface CoreCompactionConfig {
 	enabled?: boolean;
 	strategy?: CoreCompactionStrategy;
+	/**
+	 * Trigger ratio: the fraction of the model's max input tokens at which
+	 * automatic compaction fires (0-1). When the estimated request size
+	 * reaches this limit, the pending model request is held, the
+	 * conversation is compacted, and the run resumes with the compacted
+	 * context. Lower values compact earlier (stricter).
+	 * @default 0.9
+	 */
+	triggerRatio?: number;
 	preserveRecentTokens?: number;
 	summarizer?: CoreCompactionSummarizerConfig;
 	compact?: (
@@ -280,6 +289,14 @@ export interface CoreSessionConfig
 	extensions?: AgentConfig["extensions"];
 	execution?: AgentConfig["execution"];
 	compaction?: CoreCompactionConfig;
+	/**
+	 * Per-command execution timeout for the `run_commands` tool, in
+	 * milliseconds. Applies to the built-in shell executor and its tool
+	 * wrapper. Hosts that replace the built-in run_commands tool (e.g. the
+	 * VS Code terminal tool) may honor this value through their own wiring.
+	 * @default 1800000 (30 minutes)
+	 */
+	commandTimeoutMs?: number;
 	checkpoint?: CoreCheckpointConfig;
 	onTeamEvent?: (event: TeamEvent) => void;
 	onConsecutiveMistakeLimitReached?: (

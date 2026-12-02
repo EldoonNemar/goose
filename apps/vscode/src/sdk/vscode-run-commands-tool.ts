@@ -227,6 +227,7 @@ export async function executeForeground(
 	abortSignal?: AbortSignal,
 	foregroundCommands?: SdkForegroundCommandCoordinator,
 	terminalProfileId?: string,
+	timeoutMs?: number,
 ): Promise<string> {
 	const terminalCommand = formatCommandForTerminal(command)
 
@@ -280,6 +281,31 @@ export async function executeForeground(
 	if (abortSignal?.aborted) {
 		onAbort()
 	}
+
+	// The tool wrapper (executeShellCommands) races this executor against the
+	// configured command timeout, but Promise.race cannot cancel the command it
+	// is racing: left alone, a timed-out command would keep running in the
+	// user's terminal while the model already believes it failed (and may
+	// immediately re-issue it). Stop it the same way task cancellation does.
+	// Only reachable when the configured timeout is shorter than the
+	// auto-proceed window — with a longer timeout the detach path resolves
+	// first and the finally block below clears this timer.
+	let applyTimeout: (() => void) | undefined
+	let timedOut = false
+	const onTimeout = (): void => {
+		timedOut = true
+		if (state.phase === "waiting") {
+			// The command never started; reuse the pre-start abort path so a
+			// terminal still being acquired is released instead of starting a
+			// command the model already saw time out.
+			state.phase = "aborted"
+			resolvePreStartControl("abort")
+		} else if (state.phase === "started") {
+			applyTimeout?.()
+		}
+	}
+	const commandTimeoutTimer =
+		timeoutMs !== undefined && Number.isFinite(timeoutMs) && timeoutMs > 0 ? setTimeout(onTimeout, timeoutMs) : undefined
 
 	try {
 		const terminalPromise = terminalManager.getOrCreateTerminal(cwd, terminalProfileId)
@@ -398,6 +424,24 @@ export async function executeForeground(
 				process.continue()
 			}
 
+			applyTimeout = () => {
+				// A timed-out command must actually stop: send Ctrl+C (VS Code
+				// has no API to kill a terminal's foreground process), then stop
+				// observing. The model already received the wrapper's
+				// TimeoutError; this keeps the terminal and the model's belief
+				// about the process in agreement.
+				try {
+					terminalManager.sendInterrupt(terminalInfo)
+				} catch (error) {
+					Logger.warn(
+						`[VscodeRunCommands] Failed to interrupt command on timeout: ${
+							error instanceof Error ? error.message : String(error)
+						}`,
+					)
+				}
+				process.continue()
+			}
+
 			applyDetach = (reason) => {
 				if (detachedLog !== undefined) {
 					return
@@ -424,6 +468,13 @@ export async function executeForeground(
 
 			if (abortSignal?.aborted) {
 				throw new Error("Command execution aborted")
+			}
+
+			// The timeout stopped the command (see applyTimeout): reject
+			// instead of reporting completion details that describe a
+			// Ctrl+C'd run as a normal exit.
+			if (timedOut) {
+				throw new Error(`Command timed out after ${timeoutMs}ms`)
 			}
 
 			const bufferedOutput =
@@ -486,6 +537,9 @@ export async function executeForeground(
 		}
 	} finally {
 		clearTimeout(autoProceedTimer)
+		if (commandTimeoutTimer !== undefined) {
+			clearTimeout(commandTimeoutTimer)
+		}
 		abortSignal?.removeEventListener("abort", onAbort)
 		unregister?.()
 	}
@@ -561,7 +615,8 @@ function createVscodeShellExecutor(options: VscodeRunCommandsToolOptions, state:
 
 		if (executionMode === "backgroundExec") {
 			// Background path — use SDK's createShellExecutor.
-			// Recreate the executor if the shell has changed
+			// Recreate the executor if the shell or the configured command
+			// timeout has changed.
 			if (!bgExecutor || bgExecutorShell !== shell) {
 				bgExecutorShell = shell
 				bgExecutor = createShellExecutor({
@@ -569,6 +624,9 @@ function createVscodeShellExecutor(options: VscodeRunCommandsToolOptions, state:
 					// Set SHELL env to match the shell we're spawning so child
 					// processes see the correct value instead of the inherited parent's.
 					env: { SHELL: shell },
+					// Keep the child-process executor on the same per-command
+					// timeout as the tool wrapper so both layers agree.
+					...(options.bashTimeoutMs !== undefined ? { timeoutMs: options.bashTimeoutMs } : {}),
 				})
 				Logger.log(`[VscodeRunCommands] Background executor using shell: ${shell}`)
 			}
@@ -602,6 +660,10 @@ function createVscodeShellExecutor(options: VscodeRunCommandsToolOptions, state:
 			context.signal,
 			options.foregroundCommands,
 			profileId,
+			// Keep the in-terminal stop on the same per-command deadline the
+			// tool wrapper races against, so a timeout actually stops the
+			// command instead of just reporting it.
+			options.bashTimeoutMs,
 		)
 	}
 }

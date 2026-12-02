@@ -42,7 +42,7 @@ const mocks = vi.hoisted(() => {
 				actModeApiModelId: "claude-sonnet-4-6",
 				apiKey: "test-key",
 			})),
-			getGlobalSettingsKey: vi.fn((key: string): boolean | undefined => {
+			getGlobalSettingsKey: vi.fn((key: string): unknown => {
 				if (key === "subagentsEnabled" || key === "useAutoCondense") {
 					return false
 				}
@@ -224,6 +224,46 @@ describe("buildStartSessionInput", () => {
 		const result = buildStartSessionInput(config, input)
 
 		expect(result.prompt).toBeUndefined()
+	})
+})
+
+// ---------------------------------------------------------------------------
+// buildSessionConfig settings mapping
+// ---------------------------------------------------------------------------
+
+describe("buildSessionConfig settings mapping", () => {
+	it("maps the command timeout and auto-compaction trigger into the session config", async () => {
+		mocks.stateManager.getGlobalSettingsKey.mockImplementation((key: string) => {
+			switch (key) {
+				case "useAutoCondense":
+					return true
+				case "compactionTriggerPercent":
+					return 75
+				case "commandTimeoutMs":
+					return 900_000
+				default:
+					return undefined
+			}
+		})
+
+		const config = await buildSessionConfig({ cwd: "/tmp/workspace" })
+
+		expect(config.commandTimeoutMs).toBe(900_000)
+		expect(config.compaction).toEqual(
+			expect.objectContaining({
+				enabled: true,
+				triggerRatio: 0.75,
+			}),
+		)
+	})
+
+	it("omits the optional session settings when they are unset", async () => {
+		const config = await buildSessionConfig({ cwd: "/tmp/workspace" })
+
+		expect(config.commandTimeoutMs).toBeUndefined()
+		// The default mock keeps useAutoCondense disabled, so no compaction
+		// block is emitted at all.
+		expect(config.compaction).toBeUndefined()
 	})
 })
 
