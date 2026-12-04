@@ -3,6 +3,7 @@ import type {
 	PendingPromptsRuntimeService,
 	PendingPromptsServiceApi,
 	RuntimeHost,
+	SessionCompactionRuntimeService,
 	SessionConnectionRuntimeService,
 	SessionModelRuntimeService,
 	SessionUsageRuntimeService,
@@ -34,6 +35,7 @@ export type RuntimeHostServiceExtensions = RuntimeHost &
 		PendingPromptsRuntimeService &
 			SessionUsageRuntimeService &
 			SessionConnectionRuntimeService &
+			SessionCompactionRuntimeService &
 			SessionModelRuntimeService &
 			McpAppsRuntimeService
 	>;

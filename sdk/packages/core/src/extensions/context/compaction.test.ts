@@ -571,6 +571,85 @@ describe("createContextCompactionPrepareTurn", () => {
 			const { compact } = await runPrepareTurn(Number.NaN, 28_200);
 			expect(compact).toHaveBeenCalledTimes(1);
 		});
+
+		it("re-resolves the trigger ratio from the live config on each turn", async () => {
+			// Mid-session setting changes update the session's live config in
+			// place (updateSessionCompactionConfig); the prepareTurn must pick
+			// the new ratio up on the very next turn without being recreated.
+			const compact = vi.fn((_context: CoreCompactionContext) => ({
+				messages: [{ role: "user" as const, content: "Compacted" }],
+			}));
+			const config = {
+				providerId: "openai-compatible",
+				modelId: "custom-model",
+				compaction: { enabled: true, compact, triggerRatio: 0.95 },
+			};
+			const prepareTurn = createContextCompactionPrepareTurn(config);
+			const messages: MessageWithMetadata[] = [{ role: "user", content: "x".repeat(24_000) }];
+			const runContext = () => ({
+				agentId: "agent-1",
+				conversationId: "conv-1",
+				parentAgentId: null,
+				iteration: 1,
+				abortSignal: new AbortController().signal,
+				systemPrompt: "You are helpful.",
+				tools: [],
+				messages,
+				apiMessages: messages,
+				model: {
+					id: "custom-model",
+					provider: "openai-compatible",
+					info: { id: "custom-model", maxInputTokens: 10_000 },
+				},
+			});
+
+			// ~8k tokens sits under the loose 0.95 trigger (9500).
+			expect(await prepareTurn?.(runContext())).toBeUndefined();
+			expect(compact).not.toHaveBeenCalled();
+
+			// Lower the live trigger to 0.5 (trigger 5000) — the next turn
+			// must compact without the closure being rebuilt.
+			config.compaction = { ...config.compaction, triggerRatio: 0.5 };
+			const result = await prepareTurn?.(runContext());
+			expect(compact).toHaveBeenCalledTimes(1);
+			expect(result?.messages).toEqual([{ role: "user", content: "Compacted" }]);
+		});
+
+		it("stops compacting when the live config disables compaction mid-session", async () => {
+			const compact = vi.fn((_context: CoreCompactionContext) => ({
+				messages: [{ role: "user" as const, content: "Compacted" }],
+			}));
+			const config = {
+				providerId: "openai-compatible",
+				modelId: "custom-model",
+				compaction: { enabled: true, compact, triggerRatio: 0.5 },
+			};
+			const prepareTurn = createContextCompactionPrepareTurn(config);
+			const messages: MessageWithMetadata[] = [{ role: "user", content: "x".repeat(24_000) }];
+			const runContext = () => ({
+				agentId: "agent-1",
+				conversationId: "conv-1",
+				parentAgentId: null,
+				iteration: 1,
+				abortSignal: new AbortController().signal,
+				systemPrompt: "You are helpful.",
+				tools: [],
+				messages,
+				apiMessages: messages,
+				model: {
+					id: "custom-model",
+					provider: "openai-compatible",
+					info: { id: "custom-model", maxInputTokens: 10_000 },
+				},
+			});
+
+			expect(await prepareTurn?.(runContext())).toBeDefined();
+			expect(compact).toHaveBeenCalledTimes(1);
+
+			config.compaction = { ...config.compaction, enabled: false };
+			expect(await prepareTurn?.(runContext())).toBeUndefined();
+			expect(compact).toHaveBeenCalledTimes(1);
+		});
 	});
 
 	it("truncates text-block tool results when serializing compaction input", () => {

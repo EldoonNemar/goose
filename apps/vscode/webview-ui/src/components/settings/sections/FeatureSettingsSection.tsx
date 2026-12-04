@@ -242,7 +242,8 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 								<Label className="text-sm font-medium text-foreground">Auto Compact Threshold</Label>
 								<p className="text-xs text-muted-foreground">
 									Compacts the conversation when it reaches this percentage of the model's context window
-									(5–95%). Lower values compact earlier and keep more headroom. Applies to new tasks.
+									(5–95%). Lower values compact earlier and keep more headroom. Applies to the current task
+									immediately — if the conversation is already over the new limit, it compacts right away.
 								</p>
 								<Input
 									className="w-full"

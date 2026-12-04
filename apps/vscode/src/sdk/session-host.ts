@@ -61,6 +61,15 @@ export interface SdkSessionHost {
 	pendingPrompts(action: "merge", input: PendingPromptsListInput): Promise<PendingPromptMutationResult>
 	subscribe(listener: (event: CoreSessionEvent) => void): () => void
 	updateSessionModel?(sessionId: string, modelId: string): Promise<void>
+	/**
+	 * Live-updates the active session's compaction configuration (e.g. the
+	 * auto-compact trigger ratio, enabled flag, or strategy) without
+	 * rebuilding the session. Applies from the session's next model request.
+	 */
+	updateSessionCompactionConfig?(
+		sessionId: string,
+		updates: { triggerRatio?: number; enabled?: boolean; strategy?: "basic" | "agentic" },
+	): Promise<void>
 }
 
 export type SdkInitialMessages = NonNullable<StartSessionInput["initialMessages"]>

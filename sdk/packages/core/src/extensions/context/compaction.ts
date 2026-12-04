@@ -269,6 +269,12 @@ function countUserAssistantPairs(
  * Build the `prepareTurn` callback used by the agent runtime to compact the
  * transcript before each model request.
  *
+ * The user's compaction config (`config.compaction`) is re-resolved on every
+ * turn from the live session config, so mid-session updates to the trigger
+ * ratio, strategy, or enabled flag apply from the next model request without
+ * rebuilding the session. Hosts update the config in place (see
+ * `LocalRuntimeHost.updateSessionConnection` / `updateSessionCompactionConfig`).
+ *
  * Telemetry: emits `task.compaction_executed` on a successful compaction and
  * `task.compaction_skipped` when the configured strategy returns `undefined`.
  * Telemetry is keyed by `config.sessionId` (falling back to the per-turn
@@ -299,27 +305,31 @@ export function createContextCompactionPrepareTurn(
 			context: ContextPipelinePrepareTurnInput,
 	  ) => Promise<ContextPipelinePrepareTurnResult | undefined>)
 	| undefined {
-	const userCompaction: CoreCompactionConfig = {
-		...config.compaction,
-		...options.compaction,
-	};
-	if (userCompaction.enabled !== true) {
-		return undefined;
-	}
-
 	const estimateMessageTokens = createTokenEstimator();
-	const strategy = userCompaction?.strategy ?? "agentic";
-	// Configurable compact limit: fraction of the model's max input tokens at
-	// which the pending model request is held, the conversation is compacted,
-	// and the run resumes (cancel -> compact -> resume).
-	const triggerRatio = resolveCompactionTriggerRatio(userCompaction?.triggerRatio);
-	const runBuiltinStrategy = BUILTIN_COMPACTION_STRATEGIES[strategy];
 	const mode = options.mode ?? "auto";
-	const telemetryStrategy: TelemetryCompactionStrategy = userCompaction?.compact
-		? "custom"
-		: strategy;
 
 	return async (context) => {
+		// Re-resolve the user's compaction config from the live session config
+		// on every turn (not at closure creation) so mid-session setting changes
+		// — e.g. the auto-compact trigger ratio or strategy — apply from the next
+		// model request without a session rebuild. `config` is the session's live
+		// config object; hosts update it in place (see updateSessionConnection).
+		const userCompaction: CoreCompactionConfig = {
+			...config.compaction,
+			...options.compaction,
+		};
+		if (userCompaction.enabled !== true) {
+			return undefined;
+		}
+		const strategy = userCompaction?.strategy ?? "agentic";
+		// Configurable compact limit: fraction of the model's max input tokens at
+		// which the pending model request is held, the conversation is compacted,
+		// and the run resumes (cancel -> compact -> resume).
+		const triggerRatio = resolveCompactionTriggerRatio(userCompaction?.triggerRatio);
+		const runBuiltinStrategy = BUILTIN_COMPACTION_STRATEGIES[strategy];
+		const telemetryStrategy: TelemetryCompactionStrategy = userCompaction?.compact
+			? "custom"
+			: strategy;
 		const effectiveMode: CoreCompactionMode = context.overflowRecovery
 			? "overflow_recovery"
 			: mode;

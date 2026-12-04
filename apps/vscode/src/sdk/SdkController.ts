@@ -844,6 +844,74 @@ export class Controller {
 		this.sessionConfigChanges.handleCheckpointsSettingChanged(previous, next)
 	}
 
+	/**
+	 * Applies a mid-chat change to the auto-compact threshold (percent of the
+	 * model's context window). Two effects, no session rebuild:
+	 *
+	 * 1. The active session's live compaction config is updated in place, so
+	 *    its next model request's prepareTurn uses the new trigger ratio.
+	 * 2. If the session is idle and its current context already exceeds the
+	 *    new trigger, it is compacted immediately (auto-mode divider). A
+	 *    running or prompt-queued session will hit the new ratio on its next
+	 *    prepareTurn, so no immediate compaction is needed for it.
+	 *
+	 * With no active session there is nothing to update — new sessions read
+	 * the setting at build time.
+	 */
+	handleCompactionTriggerChanged(previous: number, next: number): void {
+		if (previous === next) {
+			return
+		}
+		this.updateLiveCompactionConfig({ triggerRatio: next / 100 })
+		const activeSession = this.sessions.getActiveSession()
+		if (activeSession && !activeSession.isRunning && activeSession.queuedPromptCount === 0) {
+			void this.compaction
+				.compactIfOverThreshold(next)
+				.catch((error) => Logger.error("[SdkController] Failed to compact after threshold change:", error))
+		}
+	}
+
+	/** Applies a mid-chat toggle of the auto-compact (auto-condense) setting. */
+	handleAutoCondenseSettingChanged(previous: boolean, next: boolean): void {
+		if (previous === next) {
+			return
+		}
+		this.updateLiveCompactionConfig({ enabled: next })
+	}
+
+	/** Applies a mid-chat change of the auto-compact strategy. */
+	handleCompactionStrategyChanged(previous: "basic" | "agentic", next: "basic" | "agentic"): void {
+		if (previous === next) {
+			return
+		}
+		this.updateLiveCompactionConfig({ strategy: next })
+	}
+
+	/**
+	 * Live-updates the active session's compaction config in place. The
+	 * session's compaction prepareTurn re-resolves the config on every turn,
+	 * so the change applies from the next model request — no session rebuild.
+	 * With no active session (or a host without the service) the change is
+	 * logged and simply picked up when the next session is built.
+	 */
+	private updateLiveCompactionConfig(updates: {
+		triggerRatio?: number
+		enabled?: boolean
+		strategy?: "basic" | "agentic"
+	}): void {
+		const activeSession = this.sessions.getActiveSession()
+		if (!activeSession) {
+			Logger.log(
+				`[SdkController] Auto-compact setting changed (${JSON.stringify(updates)}); no active session, applies to the next task`,
+			)
+			return
+		}
+		Logger.log(`[SdkController] Auto-compact setting changed for ${activeSession.sessionId}: ${JSON.stringify(updates)}`)
+		void activeSession.sdkHost
+			.updateSessionCompactionConfig?.(activeSession.sessionId, updates)
+			.catch((error) => Logger.error("[SdkController] Failed to update live compaction config:", error))
+	}
+
 	private handleSessionBecameIdle(): void {
 		this.sessionRebuilds?.sessionBecameIdle()
 	}

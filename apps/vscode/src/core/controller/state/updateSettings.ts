@@ -1,4 +1,4 @@
-import { setCompactionStrategyGlobally, setModelToolEnabledGlobally } from "@cline/core"
+import { readCompactionStrategyGlobally, setCompactionStrategyGlobally, setModelToolEnabledGlobally } from "@cline/core"
 import { Empty } from "@shared/proto/cline/common"
 import { PlanActMode, McpDisplayMode as ProtoMcpDisplayMode, UpdateSettingsRequest } from "@shared/proto/cline/state"
 import { convertProtoToApiProvider } from "@shared/proto-conversions/models/api-configuration-conversion"
@@ -135,7 +135,9 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 		}
 
 		// Update the auto-compaction trigger limit (percent of the model's
-		// context window; applies to new sessions).
+		// context window). Applies to a running session immediately — live
+		// trigger update plus an immediate compaction when the current context
+		// already exceeds the new trigger — and to new sessions at build time.
 		if (request.compactionTriggerPercent !== undefined) {
 			const percent = Math.round(Number(request.compactionTriggerPercent))
 			if (!Number.isFinite(percent) || percent < 5 || percent > 95) {
@@ -143,7 +145,9 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 					`Invalid auto-compaction threshold: ${request.compactionTriggerPercent}. Must be between 5 and 95 percent.`,
 				)
 			}
+			const previous = controller.stateManager.getGlobalSettingsKey("compactionTriggerPercent")
 			controller.stateManager.setGlobalState("compactionTriggerPercent", percent)
+			controller.handleCompactionTriggerChanged(previous ?? percent, percent)
 		}
 
 		// Update terminal reuse setting
@@ -190,7 +194,8 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 			}
 		}
 
-		// Update auto-condense setting
+		// Update auto-condense setting (applies to a running session
+		// immediately via a live compaction-config update)
 		if (request.useAutoCondense !== undefined) {
 			if (controller.task) {
 				telemetryService.captureAutoCondenseToggle(
@@ -199,7 +204,9 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 					controller.task.api.getModel().id,
 				)
 			}
+			const previous = controller.stateManager.getGlobalSettingsKey("useAutoCondense")
 			controller.stateManager.setGlobalState("useAutoCondense", request.useAutoCondense)
+			controller.handleAutoCondenseSettingChanged(previous, request.useAutoCondense)
 		}
 
 		// Update web search setting (stored in the SDK global settings file; applied when the next session is built)
@@ -212,7 +219,9 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 			if (strategy !== "basic" && strategy !== "agentic") {
 				throw new Error(`Invalid compaction strategy value: ${strategy}`)
 			}
+			const previous = readCompactionStrategyGlobally()
 			setCompactionStrategyGlobally(strategy)
+			controller.handleCompactionStrategyChanged(previous, strategy)
 		}
 
 		// Update browser settings

@@ -40,6 +40,7 @@ import type {
 	PendingPromptsServiceApi,
 	RuntimeHost,
 	RuntimeHostSubscribeOptions,
+	SessionCompactionRuntimeService,
 	SessionConnectionRuntimeService,
 	SessionModelRuntimeService,
 	SessionUsageRuntimeService,
@@ -673,6 +674,22 @@ export class ClineCore {
 		const service = this.host as RuntimeHostServiceExtensions;
 		return service.updateSessionModel?.(...args) ?? Promise.resolve();
 	};
+	/**
+	 * Live-updates an active session's compaction configuration (e.g. the
+	 * auto-compact trigger ratio) without rebuilding the session. The change
+	 * applies from the session's next model request.
+	 *
+	 * @example
+	 * ```ts
+	 * // Tighten the auto-compact limit mid-session (compact at 75% of the window)
+	 * await cline.updateSessionCompactionConfig(sessionId, { triggerRatio: 0.75 });
+	 * ```
+	 */
+	updateSessionCompactionConfig: SessionCompactionRuntimeService["updateSessionCompactionConfig"] =
+		(...args) => {
+			const service = this.host as RuntimeHostServiceExtensions;
+			return service.updateSessionCompactionConfig?.(...args) ?? Promise.resolve();
+		};
 	/**
 	 * Updates provider/model/reasoning connection options for subsequent turns in
 	 * an active session.

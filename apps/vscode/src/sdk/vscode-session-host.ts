@@ -107,6 +107,12 @@ export class VscodeSessionHost implements SdkSessionHost {
 	updateSessionModel?(sessionId: string, modelId: string): Promise<void> {
 		return this.inner.updateSessionModel(sessionId, modelId)
 	}
+	updateSessionCompactionConfig?(
+		sessionId: string,
+		updates: { triggerRatio?: number; enabled?: boolean; strategy?: "basic" | "agentic" },
+	): Promise<void> {
+		return this.inner.updateSessionCompactionConfig(sessionId, updates)
+	}
 
 	static async create(options: VscodeSessionHostOptions): Promise<VscodeSessionHost> {
 		// Build tool executor capabilities from options — only include keys that are provided.

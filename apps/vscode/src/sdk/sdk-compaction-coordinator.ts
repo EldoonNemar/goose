@@ -25,6 +25,7 @@
 // fake "Conversation Summary" instead of compacting (CLINE-2503).
 
 import type { Message as SdkMessage } from "@cline/llms"
+import { estimateRequestInputTokens } from "@cline/shared"
 import type { ClineCompactionInfo, ClineMessage } from "@shared/ExtensionMessage"
 import type { Mode } from "@shared/storage/types"
 import type { StateManager } from "@/core/storage/StateManager"
@@ -43,6 +44,12 @@ const COMPACTION_FAILURE_MESSAGE = "Couldn't compact the conversation. Please tr
 const COMPACTION_UNSUPPORTED_MESSAGE = "Compaction is not supported by this runtime yet. Please update Cline and try again."
 const COMPACTION_TURN_RUNNING_MESSAGE =
 	"Cannot compact while a response is in progress. Try again once the current turn finishes."
+/**
+ * Input budget used only by the threshold check (compactIfOverThreshold) when
+ * the active model declares no context window. Matches sdk-compaction.ts's
+ * manual-compaction fallback.
+ */
+const FALLBACK_THRESHOLD_CHECK_MAX_INPUT_TOKENS = 64_000
 
 export interface SdkCompactionCoordinatorOptions {
 	stateManager: StateManager
@@ -138,6 +145,100 @@ export class SdkCompactionCoordinator {
 	}
 
 	/**
+	 * Compact the active session right now if its current context already
+	 * exceeds a newly lowered auto-compact threshold. Called when the user
+	 * changes the threshold mid-chat: the live session's trigger ratio is
+	 * updated separately (updateSessionCompactionConfig), but an idle session
+	 * would otherwise only hit the new ratio on its next model request — this
+	 * closes the gap so lowering the limit compacts immediately.
+	 *
+	 * No-ops (with a log) when there is no active session, a turn is running
+	 * or a prompt is queued (both hit the new ratio on their next prepareTurn),
+	 * or the estimate is still under the new trigger.
+	 */
+	async compactIfOverThreshold(percent: number): Promise<void> {
+		if (this.compactInFlight) {
+			return
+		}
+		const activeSession = this.options.sessions.getActiveSession()
+		if (!activeSession || activeSession.isRunning || activeSession.queuedPromptCount > 0) {
+			return
+		}
+
+		const overThreshold = await this.isOverCompactionThreshold(activeSession, percent)
+		if (!overThreshold) {
+			Logger.log(
+				`[SdkController] compactIfOverThreshold: context under the ${percent}% trigger for ${activeSession.sessionId}; nothing to compact`,
+			)
+			return
+		}
+
+		this.compactInFlight = true
+		try {
+			// Same exclusive boundary as compactTask so a follow-up cannot grow
+			// the transcript between the estimate and the compaction.
+			await this.options.rebuilds.runExclusive(async () => {
+				const current = this.options.sessions.getActiveSession()
+				if (current?.sessionId !== activeSession.sessionId || current.isRunning) {
+					Logger.log(
+						"[SdkController] compactIfOverThreshold: target changed or started running while waiting; cancelling",
+					)
+					return
+				}
+				await this.runCompaction(current.sdkHost, current.sessionId, "auto")
+			})
+		} catch (error) {
+			Logger.error("[SdkController] compactIfOverThreshold failed:", error)
+			this.emitInfo(COMPACTION_FAILURE_MESSAGE, activeSession.sessionId)
+			await this.options.postStateToWebview()
+		} finally {
+			this.compactInFlight = false
+		}
+	}
+
+	/**
+	 * Estimates the session's current request size against the trigger for
+	 * `percent` of the model's context window. The estimate covers the
+	 * transcript only (no system prompt/tools), so it is conservative: a
+	 * borderline "under" verdict is re-checked authoritatively by the
+	 * session's next prepareTurn.
+	 */
+	private async isOverCompactionThreshold(
+		activeSession: { sessionId: string; sdkHost: SdkSessionHost },
+		percent: number,
+	): Promise<boolean> {
+		try {
+			const cwd = await this.options.getWorkspaceRoot()
+			const config = await this.options.sessionConfigBuilder.build({ cwd, mode: this.getCurrentMode() })
+			const messages = (await activeSession.sdkHost.readMessages(activeSession.sessionId)) as SdkMessage[]
+			if (messages.length === 0) {
+				return false
+			}
+			const modelInfo = config.knownModels?.[config.modelId]
+			// Same fallback as sdk-compaction.ts for models without a declared
+			// context window.
+			const maxInputTokens =
+				modelInfo?.maxInputTokens ?? modelInfo?.contextWindow ?? FALLBACK_THRESHOLD_CHECK_MAX_INPUT_TOKENS
+			if (!Number.isFinite(maxInputTokens) || maxInputTokens <= 0) {
+				return false
+			}
+			const estimatedTokens = estimateRequestInputTokens({
+				systemPrompt: "",
+				messages,
+				tools: [],
+			})
+			const triggerTokens = maxInputTokens * (percent / 100)
+			Logger.log(
+				`[SdkController] compactIfOverThreshold: ${activeSession.sessionId} estimated ${estimatedTokens} tokens vs ${triggerTokens} trigger (${percent}%)`,
+			)
+			return estimatedTokens >= triggerTokens
+		} catch (error) {
+			Logger.warn("[SdkController] compactIfOverThreshold: estimate failed; deferring to the next prepareTurn", error)
+			return false
+		}
+	}
+
+	/**
 	 * Resume a displayed history task in an isolated host, compact it, then
 	 * dispose the owned host so the task stays "displayed only". Runs inside the
 	 * session-rebuild mutex so a concurrent follow-up cannot resume the same task
@@ -198,7 +299,11 @@ export class SdkCompactionCoordinator {
 		})
 	}
 
-	private async runCompaction(sdkHost: SdkSessionHost, sessionId: string): Promise<void> {
+	private async runCompaction(
+		sdkHost: SdkSessionHost,
+		sessionId: string,
+		compactionMode: ClineCompactionInfo["mode"] = "manual",
+	): Promise<void> {
 		if (!sdkHost.updateSessionCompactionState) {
 			this.emitInfo(COMPACTION_UNSUPPORTED_MESSAGE, sessionId)
 			await this.options.postStateToWebview()
@@ -219,7 +324,7 @@ export class SdkCompactionCoordinator {
 		// A live divider row, updated in place (same ts) from "started" to its
 		// terminal state — the same UX as the CLI's compaction divider.
 		const compactionTs = Date.now()
-		this.emitCompactionRow({ status: "started", mode: "manual" }, compactionTs, sessionId)
+		this.emitCompactionRow({ status: "started", mode: compactionMode }, compactionTs, sessionId)
 		await this.options.postStateToWebview()
 
 		// The SDK reports the compaction's token/message counters through its
@@ -241,13 +346,13 @@ export class SdkCompactionCoordinator {
 				emitStatusNotice: (_message, metadata) => {
 					const parsed = parseCompactionNoticeMetadata(metadata)
 					if (parsed && parsed.status !== "started") {
-						noticeInfo = { ...parsed, mode: "manual" }
+						noticeInfo = { ...parsed, mode: compactionMode }
 					}
 				},
 			})
 
 			if (!result.compacted) {
-				this.emitCompactionRow(noticeInfo ?? { status: "skipped", mode: "manual" }, compactionTs, sessionId)
+				this.emitCompactionRow(noticeInfo ?? { status: "skipped", mode: compactionMode }, compactionTs, sessionId)
 				await this.options.postStateToWebview()
 				return
 			}
@@ -265,7 +370,7 @@ export class SdkCompactionCoordinator {
 					? noticeInfo
 					: {
 							status: "completed",
-							mode: "manual",
+							mode: compactionMode,
 							messagesBefore,
 							messagesAfter: result.messages.length,
 						},
@@ -279,7 +384,7 @@ export class SdkCompactionCoordinator {
 			// Manual-mode counterpart of the translator's finalizeDanglingCompaction
 			// (message-translator.ts), which handles auto compaction from turn
 			// events — keep the terminal-state rules of the two in sync.
-			this.emitCompactionRow({ status: "failed", mode: "manual" }, compactionTs, sessionId)
+			this.emitCompactionRow({ status: "failed", mode: compactionMode }, compactionTs, sessionId)
 			await this.options.postStateToWebview()
 			throw error
 		}

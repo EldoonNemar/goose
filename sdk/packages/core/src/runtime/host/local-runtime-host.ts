@@ -115,7 +115,7 @@ import {
 	SessionSource,
 	type SessionStatus,
 } from "../../types/common";
-import type { CoreSessionConfig } from "../../types/config";
+import type { CoreCompactionConfig, CoreSessionConfig } from "../../types/config";
 import type { CoreSessionEvent } from "../../types/events";
 import type { ActiveSession, PreparedTurnInput } from "../../types/session";
 import type { SessionRecord } from "../../types/sessions";
@@ -1854,6 +1854,20 @@ export class LocalRuntimeHost implements RuntimeHost {
 
 	async updateSessionModel(sessionId: string, modelId: string): Promise<void> {
 		await this.updateSessionConnection(sessionId, { modelId });
+	}
+
+	/**
+	 * Live-updates the session's compaction configuration in place. The
+	 * session's compaction prepareTurn re-resolves `config.compaction` on
+	 * every turn, so the update applies from the next model request without
+	 * a session rebuild (e.g. a lowered auto-compact trigger ratio).
+	 */
+	async updateSessionCompactionConfig(
+		sessionId: string,
+		updates: Partial<CoreCompactionConfig>,
+	): Promise<void> {
+		const session = this.getSessionOrThrow(sessionId);
+		session.config.compaction = { ...session.config.compaction, ...updates };
 	}
 
 	async updateSessionConnection(

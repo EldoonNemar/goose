@@ -19,6 +19,7 @@ import type { SessionManifest } from "../../session/models/session-manifest";
 import type { SessionSource } from "../../types/common";
 import type {
 	ClineCoreStartConfig,
+	CoreCompactionConfig,
 	CoreSessionConfig,
 } from "../../types/config";
 import type {
@@ -345,6 +346,19 @@ export type SessionConnectionUpdate = ConnectionUpdate;
 
 export interface SessionModelRuntimeService {
 	updateSessionModel(sessionId: string, modelId: string): Promise<void>;
+}
+
+/**
+ * Live-updates an active session's compaction configuration (e.g. the
+ * auto-compact trigger ratio) without rebuilding the session. The next model
+ * request's prepareTurn re-resolves the config, so the change applies from
+ * that turn onward.
+ */
+export interface SessionCompactionRuntimeService {
+	updateSessionCompactionConfig(
+		sessionId: string,
+		updates: Partial<CoreCompactionConfig>,
+	): Promise<void>;
 }
 
 export interface SessionConnectionRuntimeService {
