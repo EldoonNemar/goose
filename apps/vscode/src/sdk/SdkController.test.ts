@@ -41,6 +41,11 @@ vi.mock("@core/controller/state/getStateToPostToWebview", () => ({
 	getStateToPostToWebview: buildBaseStateMock,
 }))
 
+// initTask and askResponse call this.interactions.resetLoopRedirectState(); the
+// lightweight controller mocks below stand in for a full SdkController and must
+// provide the same stub or those calls throw on the missing `interactions`.
+const interactionsStub = () => ({ resetLoopRedirectState: vi.fn() })
+
 describe("SDK remote-config coordination", () => {
 	it("posts the current remote-config revision to the webview", async () => {
 		const controller = {
@@ -280,6 +285,7 @@ describe("SDK remote-config coordination", () => {
 			turnStateTracker: { set: vi.fn() },
 			messageTranslatorState: { clearTurnOutcome: vi.fn() },
 			taskStart: { initTask },
+			interactions: interactionsStub(),
 		}
 
 		const taskPromise = SdkController.prototype.initTask.call(controller as never, "start immediately")
@@ -306,6 +312,7 @@ describe("SDK remote-config coordination", () => {
 				cloud: { isCloudSessionId: () => false },
 				postStateToWebview: vi.fn(async () => {}),
 				initTask: vi.fn(async () => "task-id"),
+				interactions: interactionsStub(),
 				followups: { askResponse: vi.fn(async () => {}) },
 				cancelTask: vi.fn(async () => {}),
 				askResponse(prompt?: string, images?: string[], files?: string[]) {
@@ -418,6 +425,7 @@ describe("SDK remote-config coordination", () => {
 				cloud: { isCloudSessionId: () => true, getCurrentTaskInfo: () => ({ status: "unknown" }) },
 				postStateToWebview: vi.fn(async () => {}),
 				initTask: vi.fn(async () => "ses-retried"),
+				interactions: interactionsStub(),
 				followups: { askResponse: vi.fn(async () => {}) },
 				cancelTask: vi.fn(async () => {}),
 				askResponse(prompt?: string, images?: string[], files?: string[]) {
@@ -748,6 +756,7 @@ describe("starting a cloud task", () => {
 			waitForInitialRemoteConfig: vi.fn(async () => undefined),
 			turnStateTracker: { set: vi.fn() },
 			messageTranslatorState: { clearTurnOutcome: vi.fn() },
+			interactions: interactionsStub(),
 		}
 
 		await SdkController.prototype.initTask.call(controller as never, "prompt", undefined, undefined, undefined, undefined, {
@@ -895,5 +904,85 @@ describe("cloud tasks stay in the cloud", () => {
 		expect(mode("ses-cloud")).toBe("act")
 		expect(mode("local-task")).toBe("plan")
 		expect(mode(undefined)).toBe("plan")
+	})
+})
+
+describe("updateQueuedPrompt", () => {
+	it("updates a queued prompt's text and refreshes the webview", async () => {
+		const update = vi.fn().mockResolvedValue({ updated: true })
+		const postStateToWebview = vi.fn()
+		const controller = Object.assign(Object.create(SdkController.prototype), {
+			sessions: {
+				getActiveSession: () => ({
+					sessionId: "task-a",
+					sdkHost: { pendingPrompts: update },
+				}),
+			},
+			postStateToWebview,
+		})
+
+		await expect(
+			SdkController.prototype.updateQueuedPrompt.call(controller as never, "prompt-a", "edited text"),
+		).resolves.toBeUndefined()
+		expect(update).toHaveBeenCalledWith("update", {
+			sessionId: "task-a",
+			promptId: "prompt-a",
+			prompt: "edited text",
+		})
+		expect(postStateToWebview).toHaveBeenCalledTimes(1)
+	})
+
+	it("does not update a queued prompt when the id or text is blank", async () => {
+		const update = vi.fn()
+		const postStateToWebview = vi.fn()
+		const controller = Object.assign(Object.create(SdkController.prototype), {
+			sessions: {
+				getActiveSession: () => ({
+					sessionId: "task-a",
+					sdkHost: { pendingPrompts: update },
+				}),
+			},
+			postStateToWebview,
+		})
+
+		await SdkController.prototype.updateQueuedPrompt.call(controller as never, "  ", "edited text")
+		await SdkController.prototype.updateQueuedPrompt.call(controller as never, "prompt-a", "   ")
+		expect(update).not.toHaveBeenCalled()
+		expect(postStateToWebview).not.toHaveBeenCalled()
+	})
+
+	it("does not update a queued prompt when no session is active", async () => {
+		const update = vi.fn()
+		const postStateToWebview = vi.fn()
+		const controller = Object.assign(Object.create(SdkController.prototype), {
+			sessions: { getActiveSession: () => undefined },
+			postStateToWebview,
+		})
+
+		await expect(
+			SdkController.prototype.updateQueuedPrompt.call(controller as never, "prompt-a", "edited text"),
+		).resolves.toBeUndefined()
+		expect(update).not.toHaveBeenCalled()
+		expect(postStateToWebview).not.toHaveBeenCalled()
+	})
+
+	it("does not refresh the webview when the queued prompt is not found", async () => {
+		const update = vi.fn().mockResolvedValue({ updated: false })
+		const postStateToWebview = vi.fn()
+		const controller = Object.assign(Object.create(SdkController.prototype), {
+			sessions: {
+				getActiveSession: () => ({
+					sessionId: "task-a",
+					sdkHost: { pendingPrompts: update },
+				}),
+			},
+			postStateToWebview,
+		})
+
+		await expect(
+			SdkController.prototype.updateQueuedPrompt.call(controller as never, "missing", "edited text"),
+		).resolves.toBeUndefined()
+		expect(update).toHaveBeenCalledTimes(1)
+		expect(postStateToWebview).not.toHaveBeenCalled()
 	})
 })

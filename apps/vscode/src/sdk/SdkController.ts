@@ -420,6 +420,7 @@ export class Controller {
 				return autoApprovalSettings ? isToolAutoApproved(request.toolName, autoApprovalSettings) : false
 			},
 			getCwd: () => this.lastKnownWorkspaceRoot,
+			isAutoRedirectOnLoopEnabled: () => !!this.stateManager.getGlobalSettingsKey("autoRedirectOnLoop"),
 		})
 		this.sessions = new SdkSessionLifecycle({
 			mcpHub: this.mcpHub,
@@ -1616,6 +1617,9 @@ export class Controller {
 		taskSettings?: Partial<Settings>,
 		cloudTarget?: CloudTarget,
 	): Promise<string | undefined> {
+		// A brand-new task starts a fresh turn, so clear any auto-redirect state from a
+		// previous task — the new task's first loop should get a fresh redirect.
+		this.interactions.resetLoopRedirectState()
 		if (cloudTarget) {
 			// Register the cloud start before the first await so a Cancel that
 			// arrives while remote config is still loading finds it and stops it.
@@ -1735,6 +1739,41 @@ export class Controller {
 	}
 
 	/**
+	 * Updates the text of a queued prompt of the active session. Triggered by
+	 * the edit action on the queued-prompts panel, so a message sent while the
+	 * agent was busy can be corrected before it reaches the model. Attachments
+	 * and delivery mode are preserved; only the prompt text changes.
+	 */
+	async updateQueuedPrompt(promptId: string, prompt: string): Promise<void> {
+		const trimmedPromptId = promptId.trim()
+		if (!trimmedPromptId) {
+			Logger.warn("[SdkController] updateQueuedPrompt: Missing prompt id")
+			return
+		}
+		if (!prompt.trim()) {
+			Logger.warn("[SdkController] updateQueuedPrompt: Empty prompt text, leaving the queued message unchanged")
+			return
+		}
+
+		const activeSession = this.sessions.getActiveSession()
+		if (!activeSession) {
+			Logger.warn("[SdkController] updateQueuedPrompt: No active session")
+			return
+		}
+
+		const result = await activeSession.sdkHost.pendingPrompts("update", {
+			sessionId: activeSession.sessionId,
+			promptId: trimmedPromptId,
+			prompt,
+		})
+		if (!result.updated) {
+			Logger.warn(`[SdkController] updateQueuedPrompt: Prompt not found: ${trimmedPromptId}`)
+			return
+		}
+		await this.postStateToWebview()
+	}
+
+	/**
 	 * Manually compact (condense) the active task's conversation. Triggered by
 	 * the compact button and the `/compact` (alias `/smol`) slash command.
 	 * Mirrors the CLI's `/compact` local command: runs an SDK manual compaction
@@ -1770,6 +1809,9 @@ export class Controller {
 	 * return immediately so the webview stays responsive.
 	 */
 	async askResponse(prompt?: string, images?: string[], files?: string[]): Promise<void> {
+		// A new user response starts a fresh agent turn, so clear any auto-redirect
+		// spent on the previous turn — a later loop should get a fresh redirect.
+		this.interactions.resetLoopRedirectState()
 		// A start retry answers only the next response to the task that showed
 		// the error; a task opened since then does not inherit it.
 		const retry = this.pendingStartRetry
