@@ -9,7 +9,7 @@ import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import type { AgentToolContext } from "@cline/shared";
 import { getFileIndex } from "../../../services/workspace";
-import type { SearchExecutor } from "../types";
+import type { SearchCallOptions, SearchExecutor } from "../types";
 import { MAX_LINE_CHARS, MAX_SEARCH_OUTPUT_CHARS } from "./output-limits";
 
 /**
@@ -171,6 +171,42 @@ function checkRipgrepAvailable(): Promise<boolean> {
 	});
 }
 
+/**
+ * Compile a glob pattern (gitignore/ripgrep-style) into a regex.
+ *
+ * Supports `*` (any run of characters except `/`), `**` (any run including
+ * path separators), `?` (a single non-`/` character), and `{a,b}` alternation.
+ * Matching is anchored to the whole path.
+ */
+function compileGlob(pattern: string): RegExp {
+	// Sentinel token standing in for glob wildcards during escaping. It uses
+	// characters that cannot appear in a glob pattern, so real content is never
+	// mistaken for a placeholder.
+	const sentinel = "GLOBSENTINEL";
+	const escaped = pattern
+		.replace(/[.+^${}()|[\]\\]/g, "\\$&")
+		.replace(/\*\*\//g, `${sentinel}SLASHSTAR${sentinel}`)
+		.replace(/\*\*/g, `${sentinel}STARSTAR${sentinel}`)
+		.replace(/\*/g, `${sentinel}STAR${sentinel}`)
+		.replace(/\?/g, `${sentinel}QUEST${sentinel}`)
+		.replace(/\{([^}]*)\}/g, (_m, inner: string) =>
+			inner
+				.split(",")
+				.map((part) => part.trim())
+				.join("|"),
+		)
+		.replace(new RegExp(`${sentinel}SLASHSTAR${sentinel}`, "g"), "(?:.*/)?")
+		.replace(new RegExp(`${sentinel}STARSTAR${sentinel}`, "g"), ".*")
+		.replace(new RegExp(`${sentinel}STAR${sentinel}`, "g"), "[^/]*")
+		.replace(new RegExp(`${sentinel}QUEST${sentinel}`, "g"), "[^/]");
+	return new RegExp(`^${escaped}$`);
+}
+
+/** True when the path matches any of the glob patterns. */
+function matchesAnyGlob(relativePath: string, patterns: string[]): boolean {
+	return patterns.some((pattern) => compileGlob(pattern).test(relativePath));
+}
+
 function searchWithRipgrep(
 	query: string,
 	cwd: string,
@@ -178,18 +214,28 @@ function searchWithRipgrep(
 	contextLines: number,
 	timeoutMs: number = 5000,
 	abortSignal?: AbortSignal,
+	globs?: { include?: string[]; exclude?: string[] },
 ): Promise<SearchMatch[] | null> {
 	return new Promise((resolve) => {
-		const child = spawn(
-			"rg",
-			["--json", `--context=${contextLines}`, "--max-count=1", "-i", query],
-			{
-				cwd,
-				stdio: ["ignore", "pipe", "pipe"],
-				// Prevent a console window from flashing on Windows.
-				windowsHide: true,
-			},
-		);
+		const args: string[] = [
+			"--json",
+			`--context=${contextLines}`,
+			"--max-count=1",
+			"-i",
+		];
+		for (const pattern of globs?.include ?? []) {
+			args.push("--glob", pattern);
+		}
+		for (const pattern of globs?.exclude ?? []) {
+			args.push("--glob", `!${pattern}`);
+		}
+		args.push(query);
+		const child = spawn("rg", args, {
+			cwd,
+			stdio: ["ignore", "pipe", "pipe"],
+			// Prevent a console window from flashing on Windows.
+			windowsHide: true,
+		});
 
 		let stdout = "";
 		let resolved = false;
@@ -348,11 +394,15 @@ export function createSearchExecutor(
 		query: string,
 		cwd: string,
 		context: AgentToolContext,
+		callOptions?: SearchCallOptions,
 	): Promise<string> => {
 		// Check for abort before starting
 		if (context.signal?.aborted) {
 			throw new Error("Search operation aborted");
 		}
+
+		const includePatterns = callOptions?.includePattern ?? [];
+		const excludePatterns = callOptions?.excludePattern ?? [];
 
 		// Try ripgrep first if available
 		const isRgAvailable = await checkRipgrepAvailable();
@@ -365,6 +415,7 @@ export function createSearchExecutor(
 				contextLines,
 				5000,
 				context.signal,
+				{ include: includePatterns, exclude: excludePatterns },
 			);
 		}
 
@@ -418,6 +469,20 @@ export function createSearchExecutor(
 					includeExtensionsSet,
 					maxDepth,
 				)
+			) {
+				continue;
+			}
+
+			// Apply per-call include/exclude narrowing on top of the defaults.
+			if (
+				includePatterns.length > 0 &&
+				!matchesAnyGlob(relativePath, includePatterns)
+			) {
+				continue;
+			}
+			if (
+				excludePatterns.length > 0 &&
+				matchesAnyGlob(relativePath, excludePatterns)
 			) {
 				continue;
 			}

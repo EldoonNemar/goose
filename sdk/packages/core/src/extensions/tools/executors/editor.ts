@@ -16,6 +16,58 @@ import {
 } from "./line-endings";
 
 /**
+ * Escape a literal string for safe interpolation into a RegExp source.
+ */
+function escapeRegExp(literal: string): string {
+	return literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+/**
+ * Build a RegExp for a replacement target. When `regex` is false the pattern is
+ * the literal text (escaped); when true it is used as a JavaScript regular
+ * expression.
+ */
+function buildPattern(oldText: string, regex: boolean): RegExp {
+	return regex
+		? new RegExp(oldText, "g")
+		: new RegExp(escapeRegExp(oldText), "g");
+}
+
+/**
+ * Replace the first match of `pattern` in `content`, inserting `replacement`
+ * literally (so "$"-sequences in the replacement are not expanded). Returns the
+ * updated content, or null when there is no match.
+ */
+function replaceFirst(
+	content: string,
+	pattern: RegExp,
+	replacement: string,
+): string | null {
+	pattern.lastIndex = 0;
+	const match = pattern.exec(content);
+	if (!match) {
+		return null;
+	}
+	return (
+		content.slice(0, match.index) +
+		replacement +
+		content.slice(match.index + match[0].length)
+	);
+}
+
+/**
+ * Count the matches of `pattern` in `content`.
+ */
+function countMatches(content: string, pattern: RegExp): number {
+	pattern.lastIndex = 0;
+	let count = 0;
+	while (pattern.exec(content) !== null) {
+		count++;
+	}
+	return count;
+}
+
+/**
  * Options for the editor executor
  */
 export interface EditorExecutorOptions {
@@ -163,6 +215,7 @@ async function replaceInFile(
 	filePath: string,
 	oldStr: string,
 	newStr: string | null | undefined,
+	replaceAll: boolean,
 	encoding: BufferEncoding,
 	maxDiffLines: number,
 ): Promise<string> {
@@ -176,7 +229,7 @@ async function replaceInFile(
 		throw new Error(`No replacement performed: text not found in ${filePath}.`);
 	}
 
-	if (occurrences > 1) {
+	if (occurrences > 1 && !replaceAll) {
 		throw new Error(
 			`No replacement performed: multiple occurrences of text found in ${filePath}.`,
 		);
@@ -184,11 +237,15 @@ async function replaceInFile(
 
 	// Replacer function so "$"-sequences in new_text ($&, $', $`, $$, $n)
 	// are inserted literally instead of being expanded by String.replace.
-	const updated = content.replace(normalizedOldStr, () => normalizedNewStr);
+	const updated = replaceAll
+		? content.replaceAll(normalizedOldStr, () => normalizedNewStr)
+		: content.replace(normalizedOldStr, () => normalizedNewStr);
 	await fs.writeFile(filePath, updated, { encoding });
 
 	const diff = createLineDiff(content, updated, maxDiffLines);
-	return `Edited ${filePath}\n${diff}`;
+	const replacementNote =
+		replaceAll && occurrences > 1 ? ` (${occurrences} replacements)` : "";
+	return `Edited ${filePath}${replacementNote}\n${diff}`;
 }
 
 async function insertInFile(
@@ -215,6 +272,139 @@ async function insertInFile(
 	return `Inserted content at line ${insertLineOneBased} in ${filePath}.`;
 }
 
+async function replaceLineRangeInFile(
+	filePath: string,
+	startLine: number,
+	endLine: number,
+	newStr: string,
+	encoding: BufferEncoding,
+	maxDiffLines: number,
+): Promise<string> {
+	const content = await fs.readFile(filePath, encoding);
+	const eol = detectLineEnding(content);
+	const lines = content.split(/\r\n|\n/);
+
+	if (startLine < 1 || endLine < startLine || endLine > lines.length) {
+		throw new Error(
+			`Invalid line range: ${startLine}-${endLine}. The file has ${lines.length} lines; start_line and end_line must be one-based, positive, with start_line <= end_line <= ${lines.length}.`,
+		);
+	}
+
+	const normalizedNewStr = normalizeLineEndings(newStr, eol);
+	const replacementLines = normalizedNewStr.split(/\r\n|\n/);
+	lines.splice(startLine - 1, endLine - startLine + 1, ...replacementLines);
+	const updated = lines.join(eol);
+	await fs.writeFile(filePath, updated, { encoding });
+
+	const diff = createLineDiff(content, updated, maxDiffLines);
+	return `Replaced lines ${startLine}-${endLine} in ${filePath}.\n${diff}`;
+}
+
+async function regexReplaceInFile(
+	filePath: string,
+	oldText: string,
+	newStr: string,
+	replaceAll: boolean,
+	encoding: BufferEncoding,
+	maxDiffLines: number,
+): Promise<string> {
+	const content = await fs.readFile(filePath, encoding);
+	const eol = detectLineEnding(content);
+	const normalizedOldStr = normalizeLineEndings(oldText, eol);
+	const normalizedNewStr = normalizeLineEndings(newStr, eol);
+
+	let pattern: RegExp;
+	try {
+		pattern = new RegExp(normalizedOldStr, "g");
+	} catch (error) {
+		throw new Error(
+			`Invalid regex pattern: ${normalizedOldStr}. ${
+				error instanceof Error ? error.message : ""
+			}`,
+		);
+	}
+
+	const matches = countMatches(content, pattern);
+	if (matches === 0) {
+		throw new Error(
+			`No replacement performed: regex did not match anything in ${filePath}.`,
+		);
+	}
+
+	let updated: string;
+	if (replaceAll) {
+		pattern.lastIndex = 0;
+		updated = content.replace(pattern, () => normalizedNewStr);
+	} else {
+		const replaced = replaceFirst(content, pattern, normalizedNewStr);
+		if (replaced === null) {
+			throw new Error(
+				`No replacement performed: regex did not match anything in ${filePath}.`,
+			);
+		}
+		updated = replaced;
+	}
+	await fs.writeFile(filePath, updated, { encoding });
+
+	const diff = createLineDiff(content, updated, maxDiffLines);
+	const replacementNote =
+		replaceAll && matches > 1 ? ` (${matches} replacements)` : "";
+	return `Edited ${filePath}${replacementNote}\n${diff}`;
+}
+
+async function multiEditInFile(
+	filePath: string,
+	edits: Array<{ old_text: string; new_text: string }>,
+	regex: boolean,
+	replaceAll: boolean,
+	encoding: BufferEncoding,
+	maxDiffLines: number,
+): Promise<string> {
+	const content = await fs.readFile(filePath, encoding);
+	const eol = detectLineEnding(content);
+
+	// Apply every edit to an in-memory copy; write only if all succeed (atomic).
+	let updated = content;
+	for (const [index, edit] of edits.entries()) {
+		const normalizedOldStr = normalizeLineEndings(edit.old_text, eol);
+		const normalizedNewStr = normalizeLineEndings(edit.new_text, eol);
+		const pattern = buildPattern(normalizedOldStr, regex);
+		const matches = countMatches(updated, pattern);
+
+		if (matches === 0) {
+			throw new Error(
+				`No replacement performed: edit ${index + 1} (${JSON.stringify(
+					edit.old_text.slice(0, 60),
+				)}) ${regex ? "did not match anything" : "was not found"} in ${filePath}. No changes were written.`,
+			);
+		}
+		if (!replaceAll && matches > 1) {
+			throw new Error(
+				`No replacement performed: edit ${index + 1} matched ${matches} occurrences in ${filePath} (set replace_all to replace every occurrence, or make old_text unique). No changes were written.`,
+			);
+		}
+
+		if (replaceAll) {
+			pattern.lastIndex = 0;
+			updated = updated.replace(pattern, () => normalizedNewStr);
+		} else {
+			const replaced = replaceFirst(updated, pattern, normalizedNewStr);
+			if (replaced === null) {
+				throw new Error(
+					`No replacement performed: edit ${index + 1} did not match in ${filePath}. No changes were written.`,
+				);
+			}
+			updated = replaced;
+		}
+	}
+
+	await fs.writeFile(filePath, updated, { encoding });
+	const diff = createLineDiff(content, updated, maxDiffLines);
+	return `Applied ${edits.length} edit${
+		edits.length === 1 ? "" : "s"
+	} to ${filePath}.\n${diff}`;
+}
+
 /**
  * Create an editor executor using Node.js fs module
  */
@@ -233,18 +423,64 @@ export function createEditorExecutor(
 		_context: AgentToolContext,
 	): Promise<string> => {
 		const filePath = resolveFilePath(cwd, input.path, restrictToCwd);
+		const replaceAll = input.replace_all ?? false;
+		const regex = input.regex ?? false;
+
+		// Atomic batch of replacements.
+		if (input.edits != null && input.edits.length > 0) {
+			if (!(await fileExists(filePath))) {
+				throw new Error(
+					`Cannot apply edits: ${filePath} does not exist. Create the file first (or use old_text/new_text to create it).`,
+				);
+			}
+			return multiEditInFile(
+				filePath,
+				input.edits,
+				regex,
+				replaceAll,
+				encoding,
+				maxDiffLines,
+			);
+		}
+
+		// Line-range replacement.
+		if (input.start_line != null || input.end_line != null) {
+			if (input.start_line == null || input.end_line == null) {
+				throw new Error(
+					"start_line and end_line must be provided together to replace a line range.",
+				);
+			}
+			if (input.new_text == null) {
+				throw new Error(
+					"new_text is required when replacing a line range (start_line/end_line).",
+				);
+			}
+			if (!(await fileExists(filePath))) {
+				throw new Error(
+					`Cannot replace a line range: ${filePath} does not exist.`,
+				);
+			}
+			return replaceLineRangeInFile(
+				filePath,
+				input.start_line,
+				input.end_line,
+				input.new_text,
+				encoding,
+				maxDiffLines,
+			);
+		}
 
 		if (input.insert_line != null) {
 			return insertInFile(
 				filePath,
 				input.insert_line, // One-based index
-				input.new_text,
+				input.new_text ?? "",
 				encoding,
 			);
 		}
 
 		if (!(await fileExists(filePath))) {
-			return createFile(filePath, input.new_text, encoding);
+			return createFile(filePath, input.new_text ?? "", encoding);
 		}
 		if (input.old_text == null) {
 			// Models that fill optional params with null hit this repeatedly and
@@ -257,10 +493,22 @@ export function createEditorExecutor(
 			);
 		}
 
+		if (regex) {
+			return regexReplaceInFile(
+				filePath,
+				input.old_text,
+				input.new_text ?? "",
+				replaceAll,
+				encoding,
+				maxDiffLines,
+			);
+		}
+
 		return replaceInFile(
 			filePath,
 			input.old_text,
-			input.new_text,
+			input.new_text ?? "",
+			replaceAll,
 			encoding,
 			maxDiffLines,
 		);

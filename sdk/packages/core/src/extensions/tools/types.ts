@@ -56,17 +56,36 @@ export type FileReadExecutor = (
 ) => Promise<FileReadResultContent>;
 
 /**
+ * Per-call search options. These are supplied by the model on each
+ * `search_codebase` invocation and narrow the search to matching files.
+ */
+export interface SearchCallOptions {
+	/**
+	 * Glob pattern(s) restricting the search to matching files. When omitted,
+	 * every file is searched (subject to the default excludes).
+	 */
+	includePattern?: string[];
+	/**
+	 * Glob pattern(s) excluding matching files from the search. Applied on top
+	 * of the executor's default excludes.
+	 */
+	excludePattern?: string[];
+}
+
+/**
  * Executor for searching the codebase
  *
  * @param query - Regex pattern to search for
  * @param cwd - Current working directory for the search
  * @param context - Tool execution context
+ * @param options - Optional per-call narrowing (include/exclude file patterns)
  * @returns Search results as a formatted string
  */
 export type SearchExecutor = (
 	query: string,
 	cwd: string,
 	context: AgentToolContext,
+	options?: SearchCallOptions,
 ) => Promise<string>;
 
 /**

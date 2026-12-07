@@ -102,6 +102,11 @@ describe("computeNewEditorContent", () => {
 		)
 	})
 
+	it("replaces every occurrence when replace_all is true", () => {
+		const input: EditFileInput = { path: filePath, old_text: "a", new_text: "x", replace_all: true }
+		expect(computeNewEditorContent("a\na", input, filePath, "modify")).toBe("x\nx")
+	})
+
 	it("throws for missing old_text on an existing file", () => {
 		const input: EditFileInput = { path: filePath, new_text: "x" }
 		expect(() => computeNewEditorContent("a", input, filePath, "modify")).toThrow(
@@ -114,6 +119,66 @@ describe("computeNewEditorContent", () => {
 		expect(() => computeNewEditorContent("a\nb", input, filePath, "modify")).toThrow(
 			"Invalid insert_line: 5. insert_line must be a positive one-based boundary line in the range 1-3. Use 3 to append at EOF.",
 		)
+	})
+
+	it("applies multiple edits atomically", () => {
+		const input: EditFileInput = {
+			path: filePath,
+			edits: [
+				{ old_text: "a", new_text: "A" },
+				{ old_text: "c", new_text: "C" },
+			],
+		}
+		expect(computeNewEditorContent("a\nb\nc", input, filePath, "modify")).toBe("A\nb\nC")
+	})
+
+	it("throws when one edit in a batch is not found", () => {
+		const input: EditFileInput = {
+			path: filePath,
+			edits: [
+				{ old_text: "a", new_text: "A" },
+				{ old_text: "zzz", new_text: "X" },
+			],
+		}
+		expect(() => computeNewEditorContent("a\nb", input, filePath, "modify")).toThrow("No changes were written")
+	})
+
+	it("replaces an inclusive line range", () => {
+		const input: EditFileInput = {
+			path: filePath,
+			start_line: 2,
+			end_line: 3,
+			new_text: "X",
+		}
+		expect(computeNewEditorContent("a\nb\nc\nd", input, filePath, "modify")).toBe("a\nX\nd")
+	})
+
+	it("throws when start_line and end_line are not both provided", () => {
+		const input: EditFileInput = { path: filePath, start_line: 1, new_text: "x" }
+		expect(() => computeNewEditorContent("a\nb", input, filePath, "modify")).toThrow(
+			"start_line and end_line must be provided together",
+		)
+	})
+
+	it("replaces the first regex match when regex is true", () => {
+		const input: EditFileInput = { path: filePath, old_text: "\\d+", new_text: "N", regex: true }
+		expect(computeNewEditorContent("foo123bar", input, filePath, "modify")).toBe("fooNbar")
+	})
+
+	it("replaces every regex match when regex and replace_all are true", () => {
+		const input: EditFileInput = {
+			path: filePath,
+			old_text: "\\d+",
+			new_text: "N",
+			regex: true,
+			replace_all: true,
+		}
+		expect(computeNewEditorContent("foo123bar456", input, filePath, "modify")).toBe("fooNbarN")
+	})
+
+	it("throws when the regex does not match", () => {
+		const input: EditFileInput = { path: filePath, old_text: "\\d+", new_text: "N", regex: true }
+		expect(() => computeNewEditorContent("hello", input, filePath, "modify")).toThrow("regex did not match anything")
 	})
 })
 

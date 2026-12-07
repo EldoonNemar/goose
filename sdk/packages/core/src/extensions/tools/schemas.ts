@@ -112,6 +112,22 @@ export const SearchCodebaseInputSchema = z.object({
 	queries: z
 		.array(z.string())
 		.describe("Array of regex search queries to execute"),
+	include_pattern: z
+		.preprocess(
+			(value) => (value === null ? undefined : value),
+			z.union([z.string(), z.array(z.string())]).optional(),
+		)
+		.describe(
+			'Optional glob pattern(s) restricting the search to matching files (e.g. "*.ts", "src/**", ["*.ts", "*.tsx"]). When omitted, every file is searched (subject to default excludes).',
+		),
+	exclude_pattern: z
+		.preprocess(
+			(value) => (value === null ? undefined : value),
+			z.union([z.string(), z.array(z.string())]).optional(),
+		)
+		.describe(
+			'Optional glob pattern(s) excluding matching files from the search (e.g. "*.test.ts", "**/node_modules/**"). Applied on top of the default excludes.',
+		),
 });
 
 /**
@@ -193,6 +209,18 @@ export const FetchWebContentInputSchema = z.object({
 });
 
 /**
+ * Schema for a single edit within a multi-edit (atomic batch) operation.
+ */
+export const EditorEditSchema = z.object({
+	old_text: z
+		.string()
+		.describe(
+			"Exact text to replace in the file (must match exactly once). Regex metacharacters are treated literally unless the tool-level `regex` option is set.",
+		),
+	new_text: z.string().describe("The replacement text for this edit."),
+});
+
+/**
  * Schema for editor tool input
  */
 export const EditFileInputSchema = z
@@ -211,12 +239,25 @@ export const EditFileInputSchema = z
 				z.string().optional(),
 			)
 			.describe(
-				`Exact text to replace (must match exactly once). Omit this when creating a missing file or inserting via insert_line. Keep this at or below ${INPUT_ARG_CHAR_LIMIT} characters when possible; larger payloads should be split across multiple tool calls to avoid timeouts.`,
+				`Exact text to replace (must match exactly once). Omit this when creating a missing file, inserting via insert_line, replacing a line range via start_line/end_line, or applying a batch via edits. Keep this at or below ${INPUT_ARG_CHAR_LIMIT} characters when possible; larger payloads should be split across multiple tool calls to avoid timeouts.`,
 			),
 		new_text: z
-			.string()
+			.preprocess(
+				(value) => (value === null ? undefined : value),
+				z.string().optional(),
+			)
 			.describe(
-				`The new content to write when creating a missing file, the replacement text for edits, or the inserted text when insert_line is provided. Keep this at or below ${INPUT_ARG_CHAR_LIMIT} characters when possible; for large edits, use multiple calls with small chunks of old_text and new_text to iteratively edit the file.`,
+				`The new content to write when creating a missing file, the replacement text for edits, the inserted text when insert_line is provided, or the replacement for the line range when start_line/end_line are provided. Keep this at or below ${INPUT_ARG_CHAR_LIMIT} characters when possible; for large edits, use multiple calls with small chunks of old_text and new_text to iteratively edit the file.`,
+			),
+		// Models sometimes send null for optionals they aren't using; treat null
+		// as omitted so a stray null does not reject an otherwise valid edit.
+		replace_all: z
+			.preprocess(
+				(value) => (value === null ? undefined : value),
+				z.boolean().optional(),
+			)
+			.describe(
+				"When true, replaces every occurrence of old_text in the file instead of requiring exactly one match. Defaults to false, where old_text must match exactly once. Ignored when insert_line is provided or when the file is being created.",
 			),
 		// See start_line above: coerced so a stringified line number still applies.
 		insert_line: z.coerce
@@ -227,9 +268,47 @@ export const EditFileInputSchema = z
 			.describe(
 				"Optional positive one-based boundary line. When provided, the tool inserts new_text before that line instead of performing a replacement edit; use line_count + 1 to append at EOF.",
 			),
+		// When true, old_text (and each edits[].old_text) is treated as a regular
+		// expression instead of literal text.
+		regex: z
+			.preprocess(
+				(value) => (value === null ? undefined : value),
+				z.boolean().optional(),
+			)
+			.describe(
+				"When true, old_text (and each edits[].old_text) is interpreted as a JavaScript regular expression instead of literal text. The first match (or every match with replace_all) is replaced. new_text is inserted literally. Defaults to false.",
+			),
+		// Atomic batch of replacements applied in a single pass.
+		edits: z
+			.preprocess(
+				(value) => (value === null ? undefined : value),
+				z.array(EditorEditSchema).optional(),
+			)
+			.describe(
+				"Optional array of {old_text, new_text} replacements applied atomically in one call: every old_text must match exactly once (or, with regex, at least once), and the file is written only if all edits succeed. Use for making several related changes to one file without multiple round-trips. Mutually exclusive with old_text/new_text/insert_line/start_line.",
+			),
+		// One-based inclusive line range replaced by new_text.
+		start_line: z.coerce
+			.number()
+			.int()
+			.positive()
+			.nullable()
+			.optional()
+			.describe(
+				"Optional positive one-based starting line number of the inclusive range to replace with new_text. Use together with end_line. Mutually exclusive with old_text/edits/insert_line.",
+			),
+		end_line: z.coerce
+			.number()
+			.int()
+			.positive()
+			.nullable()
+			.optional()
+			.describe(
+				"Optional positive one-based ending line number (inclusive) of the range to replace with new_text. Use together with start_line. Mutually exclusive with old_text/edits/insert_line.",
+			),
 	})
 	.describe(
-		"Edit a text file by replacing old_text with new_text, create the file with new_text if it does not exist, or insert new_text at insert_line when insert_line is provided. Prefer using this tool for file edits over shell commands. IMPORTANT: large edits can time out, so use small chunks and multiple calls when possible.",
+		"Edit a text file. Modes: (1) replace old_text with new_text (must match exactly once, or every occurrence with replace_all); (2) create the file with new_text if it does not exist; (3) insert new_text at insert_line; (4) replace the inclusive line range start_line..end_line with new_text; (5) apply an atomic batch of replacements via edits; (6) with regex:true, treat old_text as a regular expression. Prefer using this tool for file edits over shell commands. IMPORTANT: large edits can time out, so use small chunks and multiple calls when possible.",
 	);
 
 /**

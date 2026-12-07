@@ -282,6 +282,84 @@ describe("createEditorExecutor", () => {
 		});
 	});
 
+	it("replaces every occurrence when replace_all is true", async () => {
+		await withTempFile("foo bar foo baz foo", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			const result = await editor(
+				{ path: filePath, old_text: "foo", new_text: "qux", replace_all: true },
+				dir,
+				context,
+			);
+
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"qux bar qux baz qux",
+			);
+			expect(result).toContain("(3 replacements)");
+		});
+	});
+
+	it("throws for multiple occurrences when replace_all is not set", async () => {
+		await withTempFile("foo bar foo", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			await expect(
+				editor(
+					{ path: filePath, old_text: "foo", new_text: "qux" },
+					dir,
+					context,
+				),
+			).rejects.toThrow(
+				`No replacement performed: multiple occurrences of text found in ${filePath}.`,
+			);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("foo bar foo");
+		});
+	});
+
+	it("replaces a single occurrence when replace_all is true without a count note", async () => {
+		await withTempFile("a\nb\nc", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			const result = await editor(
+				{ path: filePath, old_text: "b", new_text: "B", replace_all: true },
+				dir,
+				context,
+			);
+
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("a\nB\nc");
+			expect(result).toBe(
+				`Edited ${filePath}\n\`\`\`diff\n-2: b\n+2: B\n\`\`\``,
+			);
+		});
+	});
+
+	it("inserts $-sequences in new_text literally when replace_all is true", async () => {
+		await withTempFile("x=x y=x", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{ path: filePath, old_text: "x", new_text: "$&$$", replace_all: true },
+				dir,
+				context,
+			);
+
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"$&$$=$&$$ y=$&$$",
+			);
+		});
+	});
+
+	it("ignores replace_all when insert_line is provided", async () => {
+		await withTempFile("one\ntwo", async (filePath, dir) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{ path: filePath, new_text: "mid", insert_line: 2, replace_all: true },
+				dir,
+				context,
+			);
+
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"one\nmid\ntwo",
+			);
+		});
+	});
+
 	it("rejects insert_line 0 with the valid one-based boundary range", async () => {
 		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-editor-"));
 		const filePath = path.join(dir, "example.txt");
@@ -311,5 +389,167 @@ describe("createEditorExecutor", () => {
 		} finally {
 			await fs.rm(dir, { recursive: true, force: true });
 		}
+	});
+
+	it("treats old_text as a regular expression when regex is true", async () => {
+		await withTempFile("a.b c", async (filePath) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{ path: filePath, old_text: "a.b", new_text: "X", regex: true },
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			// With regex:true the "." is a wildcard, so "a.b" matches "a.b".
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("X c");
+		});
+	});
+
+	it("treats old_text literally when regex is false (default)", async () => {
+		await withTempFile("a.b c", async (filePath) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{ path: filePath, old_text: "a.b", new_text: "X" },
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			// With regex:false (default) the "." is literal, so only "a.b" matches.
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("X c");
+		});
+	});
+
+	it("replaces the first regex match when regex is true", async () => {
+		await withTempFile("foo123bar", async (filePath) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{ path: filePath, old_text: "\\d+", new_text: "N", regex: true },
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("fooNbar");
+		});
+	});
+
+	it("replaces every regex match when regex and replace_all are true", async () => {
+		await withTempFile("foo123bar456", async (filePath) => {
+			const editor = createEditorExecutor();
+			const result = await editor(
+				{
+					path: filePath,
+					old_text: "\\d+",
+					new_text: "N",
+					regex: true,
+					replace_all: true,
+				},
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("fooNbarN");
+			expect(result).toContain("(2 replacements)");
+		});
+	});
+
+	it("throws when the regex does not match", async () => {
+		await withTempFile("hello", async (filePath) => {
+			const editor = createEditorExecutor();
+			await expect(
+				editor(
+					{ path: filePath, old_text: "\\d+", new_text: "N", regex: true },
+					process.cwd(),
+					{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+				),
+			).rejects.toThrow("regex did not match anything");
+		});
+	});
+
+	it("applies multiple edits atomically in one call", async () => {
+		await withTempFile("alpha beta gamma", async (filePath) => {
+			const editor = createEditorExecutor();
+			const result = await editor(
+				{
+					path: filePath,
+					edits: [
+						{ old_text: "alpha", new_text: "ALPHA" },
+						{ old_text: "gamma", new_text: "GAMMA" },
+					],
+				},
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"ALPHA beta GAMMA",
+			);
+			expect(result).toContain("Applied 2 edits");
+		});
+	});
+
+	it("writes nothing when one edit in a batch fails (atomicity)", async () => {
+		await withTempFile("alpha beta", async (filePath) => {
+			const editor = createEditorExecutor();
+			await expect(
+				editor(
+					{
+						path: filePath,
+						edits: [
+							{ old_text: "alpha", new_text: "ALPHA" },
+							{ old_text: "missing", new_text: "X" },
+						],
+					},
+					process.cwd(),
+					{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+				),
+			).rejects.toThrow("No changes were written");
+			// The first edit must NOT have been applied.
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe("alpha beta");
+		});
+	});
+
+	it("replaces an inclusive line range with new_text", async () => {
+		await withTempFile("one\ntwo\nthree\nfour", async (filePath) => {
+			const editor = createEditorExecutor();
+			await editor(
+				{
+					path: filePath,
+					start_line: 2,
+					end_line: 3,
+					new_text: "TWO-AND-THREE",
+				},
+				process.cwd(),
+				{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+			);
+			await expect(fs.readFile(filePath, "utf-8")).resolves.toBe(
+				"one\nTWO-AND-THREE\nfour",
+			);
+		});
+	});
+
+	it("throws when start_line and end_line are not both provided", async () => {
+		await withTempFile("one\ntwo", async (filePath) => {
+			const editor = createEditorExecutor();
+			await expect(
+				editor(
+					{ path: filePath, start_line: 1, new_text: "X" },
+					process.cwd(),
+					{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+				),
+			).rejects.toThrow("start_line and end_line must be provided together");
+		});
+	});
+
+	it("throws when the line range is out of bounds", async () => {
+		await withTempFile("one\ntwo", async (filePath) => {
+			const editor = createEditorExecutor();
+			await expect(
+				editor(
+					{
+						path: filePath,
+						start_line: 1,
+						end_line: 5,
+						new_text: "X",
+					},
+					process.cwd(),
+					{ agentId: "agent-1", conversationId: "conv-1", iteration: 1 },
+				),
+			).rejects.toThrow("Invalid line range: 1-5");
+		});
 	});
 });

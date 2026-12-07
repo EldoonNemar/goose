@@ -1967,6 +1967,17 @@ describe("default editor tool", () => {
 		expect(schema.properties?.old_text?.type).toBe("string");
 	});
 
+	it("publishes replace_all as an optional boolean", () => {
+		const tool = createEditorTool(async () => "patched");
+		const schema = tool.inputSchema as {
+			required?: string[];
+			properties?: Record<string, { type?: string | string[] }>;
+		};
+
+		expect(schema.required).not.toContain("replace_all");
+		expect(schema.properties?.replace_all?.type).toBe("boolean");
+	});
+
 	it.each([
 		{ name: "creating a missing file", insert_line: undefined, query: "edit" },
 		{ name: "inserting a line", insert_line: 1, query: "insert" },

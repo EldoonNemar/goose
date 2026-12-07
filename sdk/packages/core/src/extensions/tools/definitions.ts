@@ -374,6 +374,7 @@ export function createSearchTool(
 			"Perform regex pattern searches across the codebase. " +
 			"Supports multiple parallel searches. When several search patterns could be useful and do not depend on each other, run them together in one call, and call this tool in the same response as other independent tool calls. " +
 			"Use for finding code patterns, function definitions, class names, imports, etc. " +
+			'Narrow results per call with `include_pattern`/`exclude_pattern` glob filters (e.g. "*.ts", "src/**", "*.test.ts"). ' +
 			`Output beyond ~${Math.round(MAX_SEARCH_OUTPUT_CHARS / 1000)}k characters per query is middle-truncated; narrow patterns beat broad ones.`,
 		inputSchema: zodToJsonSchema(SearchCodebaseInputSchema),
 		timeoutMs: timeoutMs * 2,
@@ -382,6 +383,31 @@ export function createSearchTool(
 		execute: async (input, context) => {
 			// Validate input with Zod schema
 			const validate = validateWithZod(SearchCodebaseUnionInputSchema, input);
+			const validateObject =
+				typeof validate === "object" && !Array.isArray(validate)
+					? (validate as Partial<SearchCodebaseInput>)
+					: undefined;
+			const includePattern = validateObject?.include_pattern;
+			const excludePattern = validateObject?.exclude_pattern;
+			const searchOptions =
+				includePattern || excludePattern
+					? {
+							...(includePattern
+								? {
+										includePattern: Array.isArray(includePattern)
+											? includePattern
+											: [includePattern],
+									}
+								: {}),
+							...(excludePattern
+								? {
+										excludePattern: Array.isArray(excludePattern)
+											? excludePattern
+											: [excludePattern],
+									}
+								: {}),
+						}
+					: undefined;
 			const queries = Array.isArray(validate)
 				? validate
 				: typeof validate === "object"
@@ -394,7 +420,7 @@ export function createSearchTool(
 				queries.map(async (query): Promise<ToolOperationResult> => {
 					try {
 						const results = await withTimeout(
-							executor(query, cwd, context),
+							executor(query, cwd, context, searchOptions),
 							timeoutMs,
 							`Search timed out after ${timeoutMs}ms`,
 						);
@@ -721,6 +747,10 @@ export function createEditorTool(
 			"An editor for controlled filesystem edits on the text file at the provided path. " +
 			"Provide `insert_line` to insert `new_text` at a specific line number. " +
 			"Otherwise, the tool replaces `old_text` with `new_text`, or creates the file with `new_text` if file does not exist. " +
+			"By default `old_text` must match exactly once; set `replace_all` to true to replace every occurrence instead. " +
+			"Set `regex` to true to treat `old_text` as a regular expression. " +
+			"Provide `start_line` and `end_line` (one-based, inclusive) with `new_text` to replace a line range. " +
+			"Provide `edits` (an array of {old_text, new_text}) to apply several replacements atomically in one call. " +
 			"Use this tool for making small, precise edits to existing files or creating new files over shell commands. If several edits to different files or non-overlapping regions are already known, emit multiple editor tool calls in the same response instead of serializing them across turns.",
 
 		inputSchema: zodToJsonSchema(EditFileInputSchema),

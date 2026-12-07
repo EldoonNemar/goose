@@ -125,4 +125,71 @@ describe("createSearchExecutor", () => {
 			await fs.rm(dir, { recursive: true, force: true });
 		}
 	});
+
+	it("restricts the fallback scan to files matching include_pattern", async () => {
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-search-"));
+		try {
+			// Lookahead forces the fallback scan so the glob filter is applied
+			// in-process (deterministic regardless of whether ripgrep is present).
+			await fs.writeFile(path.join(dir, "a.ts"), "(?=needle)needle", "utf-8");
+			await fs.writeFile(path.join(dir, "b.py"), "(?=needle)needle", "utf-8");
+			const search = createSearchExecutor();
+			const result = await search("(?=needle)needle", dir, ctx, {
+				includePattern: ["*.ts"],
+			});
+			expect(result).toContain("a.ts:1:1");
+			expect(result).not.toContain("b.py");
+		} finally {
+			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("excludes files matching exclude_pattern from the fallback scan", async () => {
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-search-"));
+		try {
+			await fs.writeFile(
+				path.join(dir, "keep.ts"),
+				"(?=needle)needle",
+				"utf-8",
+			);
+			await fs.writeFile(
+				path.join(dir, "skip.test.ts"),
+				"(?=needle)needle",
+				"utf-8",
+			);
+			const search = createSearchExecutor();
+			const result = await search("(?=needle)needle", dir, ctx, {
+				excludePattern: ["*.test.ts"],
+			});
+			expect(result).toContain("keep.ts:1:1");
+			expect(result).not.toContain("skip.test.ts");
+		} finally {
+			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
+
+	it("matches include_pattern globs against nested paths", async () => {
+		const dir = await fs.mkdtemp(path.join(os.tmpdir(), "agents-search-"));
+		try {
+			await fs.mkdir(path.join(dir, "src"), { recursive: true });
+			await fs.writeFile(
+				path.join(dir, "src", "app.ts"),
+				"(?=needle)needle",
+				"utf-8",
+			);
+			await fs.writeFile(
+				path.join(dir, "other.ts"),
+				"(?=needle)needle",
+				"utf-8",
+			);
+			const search = createSearchExecutor();
+			const result = await search("(?=needle)needle", dir, ctx, {
+				includePattern: ["src/**"],
+			});
+			expect(result).toContain("src/app.ts:1:1");
+			expect(result).not.toContain("other.ts");
+		} finally {
+			await fs.rm(dir, { recursive: true, force: true });
+		}
+	});
 });

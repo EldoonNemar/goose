@@ -26,8 +26,22 @@ export function getEditorSizeError(input: EditFileInput): string | null {
 		return `Editor input too large: old_text was ${input.old_text.length} characters, exceeding the recommended limit of ${INPUT_ARG_CHAR_LIMIT}. Split the edit into smaller tool calls so later tool calls are less likely to be truncated or time out.`;
 	}
 
-	if (input.new_text.length > INPUT_ARG_CHAR_LIMIT) {
+	if (
+		typeof input.new_text === "string" &&
+		input.new_text.length > INPUT_ARG_CHAR_LIMIT
+	) {
 		return `Editor input too large: new_text was ${input.new_text.length} characters, exceeding the recommended limit of ${INPUT_ARG_CHAR_LIMIT}. Split the edit into smaller tool calls so later tool calls are less likely to be truncated or time out.`;
+	}
+
+	if (input.edits != null) {
+		for (const [index, edit] of input.edits.entries()) {
+			if (edit.old_text.length > INPUT_ARG_CHAR_LIMIT) {
+				return `Editor input too large: edits[${index}].old_text was ${edit.old_text.length} characters, exceeding the recommended limit of ${INPUT_ARG_CHAR_LIMIT}. Split the edit into smaller tool calls so later tool calls are less likely to be truncated or time out.`;
+			}
+			if (edit.new_text.length > INPUT_ARG_CHAR_LIMIT) {
+				return `Editor input too large: edits[${index}].new_text was ${edit.new_text.length} characters, exceeding the recommended limit of ${INPUT_ARG_CHAR_LIMIT}. Split the edit into smaller tool calls so later tool calls are less likely to be truncated or time out.`;
+			}
+		}
 	}
 
 	return null;

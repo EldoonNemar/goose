@@ -242,8 +242,10 @@ export class SdkDiffEditCoordinator {
 	}
 
 	private async openEditorPreview(toolCallId: string, input: EditFileInput): Promise<void> {
-		if (typeof input?.path !== "string" || input.path.length === 0 || typeof input.new_text !== "string") {
-			throw new Error("editor input missing path or new_text")
+		const hasNewText = typeof input.new_text === "string"
+		const hasEdits = Array.isArray(input.edits) && input.edits.length > 0
+		if (typeof input?.path !== "string" || input.path.length === 0 || (!hasNewText && !hasEdits)) {
+			throw new Error("editor input missing path or new_text/edits")
 		}
 		const cwd = await this.options.getCwd()
 		const absolutePath = resolveEditPath(cwd, input.path)
@@ -377,6 +379,45 @@ function normalizeLineEndings(text: string, eol: "\r\n" | "\n"): string {
 }
 
 /**
+ * Escape a literal string for safe interpolation into a RegExp source (mirrors
+ * the SDK executor's escapeRegExp).
+ */
+function escapeRegExp(literal: string): string {
+	return literal.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")
+}
+
+/**
+ * Build a RegExp for a replacement target: literal (escaped) unless `regex` is
+ * true (mirrors the SDK executor's buildPattern).
+ */
+function buildPattern(oldText: string, regex: boolean): RegExp {
+	return regex ? new RegExp(oldText, "g") : new RegExp(escapeRegExp(oldText), "g")
+}
+
+/**
+ * Replace the first match of `pattern`, inserting `replacement` literally.
+ * Returns the updated content, or null when there is no match.
+ */
+function replaceFirst(content: string, pattern: RegExp, replacement: string): string | null {
+	pattern.lastIndex = 0
+	const match = pattern.exec(content)
+	if (!match) {
+		return null
+	}
+	return content.slice(0, match.index) + replacement + content.slice(match.index + match[0].length)
+}
+
+/** Count the matches of `pattern` in `content`. */
+function countMatches(content: string, pattern: RegExp): number {
+	pattern.lastIndex = 0
+	let count = 0
+	while (pattern.exec(content) !== null) {
+		count++
+	}
+	return count
+}
+
+/**
  * Computes the full proposed file content for an `editor` tool input, mirroring the
  * SDK executor's semantics (sdk/packages/core/src/extensions/tools/executors/editor.ts)
  * so the preview shows exactly what the executor will write. Inputs the SDK would
@@ -394,6 +435,71 @@ export function computeNewEditorContent(
 	filePath: string,
 	editType: "create" | "modify",
 ): string {
+	const replaceAll = input.replace_all === true
+	const regex = input.regex === true
+
+	// Atomic batch of replacements.
+	if (input.edits != null && input.edits.length > 0) {
+		if (editType === "create") {
+			throw new Error(`Cannot apply edits: ${filePath} does not exist.`)
+		}
+		const eol = detectLineEnding(originalContent)
+		let updated = originalContent
+		for (const [index, edit] of input.edits.entries()) {
+			const normalizedOldText = normalizeLineEndings(edit.old_text, eol)
+			const normalizedNewText = normalizeLineEndings(edit.new_text, eol)
+			const pattern = buildPattern(normalizedOldText, regex)
+			const matches = countMatches(updated, pattern)
+			if (matches === 0) {
+				throw new Error(
+					`No replacement performed: edit ${index + 1} ${regex ? "did not match anything" : "was not found"} in ${filePath}. No changes were written.`,
+				)
+			}
+			if (!replaceAll && matches > 1) {
+				throw new Error(
+					`No replacement performed: edit ${index + 1} matched ${matches} occurrences in ${filePath}. No changes were written.`,
+				)
+			}
+			if (replaceAll) {
+				pattern.lastIndex = 0
+				updated = updated.replace(pattern, () => normalizedNewText)
+			} else {
+				const replaced = replaceFirst(updated, pattern, normalizedNewText)
+				if (replaced === null) {
+					throw new Error(
+						`No replacement performed: edit ${index + 1} did not match in ${filePath}. No changes were written.`,
+					)
+				}
+				updated = replaced
+			}
+		}
+		return updated
+	}
+
+	// Line-range replacement.
+	if (input.start_line != null || input.end_line != null) {
+		if (input.start_line == null || input.end_line == null) {
+			throw new Error("start_line and end_line must be provided together to replace a line range.")
+		}
+		if (input.new_text == null) {
+			throw new Error("new_text is required when replacing a line range (start_line/end_line).")
+		}
+		if (editType === "create") {
+			throw new Error(`Cannot replace a line range: ${filePath} does not exist.`)
+		}
+		const eol = detectLineEnding(originalContent)
+		const lines = originalContent.split(/\r\n|\n/)
+		if (input.start_line < 1 || input.end_line < input.start_line || input.end_line > lines.length) {
+			throw new Error(
+				`Invalid line range: ${input.start_line}-${input.end_line}. The file has ${lines.length} lines; start_line and end_line must be one-based, positive, with start_line <= end_line <= ${lines.length}.`,
+			)
+		}
+		const normalizedNewText = normalizeLineEndings(input.new_text, eol)
+		const replacementLines = normalizedNewText.split(/\r\n|\n/)
+		lines.splice(input.start_line - 1, input.end_line - input.start_line + 1, ...replacementLines)
+		return lines.join(eol)
+	}
+
 	if (input.insert_line != null) {
 		const eol = detectLineEnding(originalContent)
 		const lines = originalContent.split(/\r\n|\n/)
@@ -403,12 +509,12 @@ export function computeNewEditorContent(
 				`Invalid insert_line: ${input.insert_line}. insert_line must be a positive one-based boundary line in the range 1-${maxBoundaryLine}. Use ${maxBoundaryLine} to append at EOF.`,
 			)
 		}
-		lines.splice(input.insert_line - 1, 0, ...input.new_text.split(/\r\n|\n/))
+		lines.splice(input.insert_line - 1, 0, ...(input.new_text ?? "").split(/\r\n|\n/))
 		return lines.join(eol)
 	}
 
 	if (editType === "create") {
-		return input.new_text
+		return input.new_text ?? ""
 	}
 
 	if (input.old_text == null) {
@@ -418,15 +524,40 @@ export function computeNewEditorContent(
 	const eol = detectLineEnding(originalContent)
 	const normalizedOldText = normalizeLineEndings(input.old_text, eol)
 	const normalizedNewText = normalizeLineEndings(input.new_text ?? "", eol)
+
+	if (regex) {
+		let pattern: RegExp
+		try {
+			pattern = new RegExp(normalizedOldText, "g")
+		} catch (error) {
+			throw new Error(`Invalid regex pattern: ${normalizedOldText}. ${error instanceof Error ? error.message : ""}`)
+		}
+		const matches = countMatches(originalContent, pattern)
+		if (matches === 0) {
+			throw new Error(`No replacement performed: regex did not match anything in ${filePath}.`)
+		}
+		if (replaceAll) {
+			pattern.lastIndex = 0
+			return originalContent.replace(pattern, () => normalizedNewText)
+		}
+		const replaced = replaceFirst(originalContent, pattern, normalizedNewText)
+		if (replaced === null) {
+			throw new Error(`No replacement performed: regex did not match anything in ${filePath}.`)
+		}
+		return replaced
+	}
+
 	const occurrences = normalizedOldText.length === 0 ? 0 : originalContent.split(normalizedOldText).length - 1
 	if (occurrences === 0) {
 		throw new Error(`No replacement performed: text not found in ${filePath}.`)
 	}
-	if (occurrences > 1) {
+	if (occurrences > 1 && !replaceAll) {
 		throw new Error(`No replacement performed: multiple occurrences of text found in ${filePath}.`)
 	}
 	// Replacer function so "$"-sequences in new_text are inserted literally, as the executor does.
-	return originalContent.replace(normalizedOldText, () => normalizedNewText)
+	return replaceAll
+		? originalContent.replaceAll(normalizedOldText, () => normalizedNewText)
+		: originalContent.replace(normalizedOldText, () => normalizedNewText)
 }
 
 /** Mirrors the SDK executor's resolveFilePath (restrictToCwd=true): absolute paths pass through. */
