@@ -69,6 +69,14 @@ export interface SdkInteractionCoordinatorOptions {
 	 * shown in tool-approval asks (display only). Optional for tests.
 	 */
 	getCwd?: () => string | undefined
+	/**
+	 * When true, the first time the consecutive-mistake limit is reached the run is
+	 * redirected instead of stopped: a guidance message is injected telling the model
+	 * it just failed and to try a different approach, so the task keeps working. A
+	 * second limit hit for the same loop (the model repeated the same thing again)
+	 * stops the run with the normal error. Defaults to off (stop immediately).
+	 */
+	isAutoRedirectOnLoopEnabled?: () => boolean
 }
 
 export class SdkInteractionCoordinator {
@@ -83,26 +91,67 @@ export class SdkInteractionCoordinator {
 				toolName: string
 		  }
 		| undefined
+	/**
+	 * Tracks whether we've already redirected the current mistake loop. The SDK resets
+	 * its mistake counter to 0 after a `continue` decision, so a second limit hit means
+	 * the model repeated the same failing thing again — at which point we stop instead of
+	 * redirecting a second time. Cleared whenever the run produces a non-mistake event or
+	 * a new user message, so a later, unrelated loop gets a fresh redirect.
+	 */
+	private hasRedirectedCurrentLoop = false
 
 	constructor(private readonly options: SdkInteractionCoordinatorOptions) {}
 
 	/**
-	 * CLI-parity mistake-limit handling: show an error row and stop the run
-	 * immediately. The session stays resumable, so the user continues
-	 * whenever they want by sending a new message (which also resets the
-	 * SDK's mistake tracking). A blocking ask here would leave the agent
-	 * loop running against the provider while the prompt sits unanswered.
+	 * CLI-parity mistake-limit handling.
+	 *
+	 * When the auto-redirect setting is on, the FIRST limit hit is a chance to nudge
+	 * the model instead of stopping: a guidance message is injected telling it that it
+	 * just failed and to try a different approach, so the task keeps working. The SDK
+	 * resets its own mistake counter on a `continue`, so a SECOND limit hit means the
+	 * model repeated the same failing action again — at that point we stop with the
+	 * normal error and note that the redirect failed.
+	 *
+	 * When the setting is off (the default), this keeps the original CLI-parity
+	 * behavior: show an error row and stop the run immediately. The session stays
+	 * resumable, so the user continues whenever they want by sending a new message
+	 * (which also resets the SDK's mistake tracking). A blocking ask here would leave
+	 * the agent loop running against the provider while the prompt sits unanswered.
 	 */
 	async handleConsecutiveMistakeLimitReached(
 		context: ConsecutiveMistakeLimitContext,
 	): Promise<ConsecutiveMistakeLimitDecision> {
 		const detail = context.details?.trim()
 		const latest = detail ? `${context.reason}: ${detail}` : `${context.reason} at iteration ${context.iteration}`
+
+		// First limit hit with auto-redirect enabled: redirect the model instead of
+		// stopping. The SDK appends this guidance to the conversation and resets its
+		// mistake counter, so the agent keeps working. Mark the loop as redirected so a
+		// repeat hit stops rather than redirecting again.
+		if (this.options.isAutoRedirectOnLoopEnabled?.() && !this.hasRedirectedCurrentLoop) {
+			this.hasRedirectedCurrentLoop = true
+			Logger.log(
+				`[SdkController] Auto-redirecting after ${context.consecutiveMistakes} consecutive mistakes; asking the model to try a different approach`,
+			)
+			return {
+				action: "continue",
+				guidance:
+					`You have hit ${context.consecutiveMistakes} consecutive errors. The most recent attempt failed: ${latest}. ` +
+					`Stop repeating this approach — try something different to make progress on the task.`,
+			}
+		}
+
+		// Either auto-redirect is off, or we already redirected once and the model
+		// looped again. Show the error row and stop.
+		const redirectFailed = this.hasRedirectedCurrentLoop
+		this.hasRedirectedCurrentLoop = false
 		const errorMessage: ClineMessage = {
 			ts: this.nextMessageTs(),
 			type: "say",
 			say: "error",
-			text: `Cline ran into ${context.consecutiveMistakes} errors in a row and stopped the task.\n\nLatest: ${latest}\n\nSend a message to give Cline guidance and continue the task.`,
+			text: redirectFailed
+				? `Goose tried to redirect after ${context.consecutiveMistakes} consecutive errors, but the model repeated the same failing action instead of trying something else, so the task was stopped.\n\nLatest: ${latest}\n\nSend a message to give Goose guidance and continue the task.`
+				: `Goose ran into ${context.consecutiveMistakes} errors in a row and stopped the task.\n\nLatest: ${latest}\n\nSend a message to give Goose guidance and continue the task.`,
 			partial: false,
 		}
 
@@ -113,6 +162,16 @@ export class SdkInteractionCoordinator {
 		await this.options.postStateToWebview()
 
 		return { action: "stop", reason: `mistake_limit_reached: ${latest}` }
+	}
+
+	/**
+	 * Reset the auto-redirect state so a future mistake loop gets a fresh redirect.
+	 * Called when a new agent turn begins from user action (a new message / new task)
+	 * or when the task is cancelled/cleared/switched, so a stale redirect from a
+	 * previous turn never suppresses a redirect for a later, unrelated loop.
+	 */
+	resetLoopRedirectState(): void {
+		this.hasRedirectedCurrentLoop = false
 	}
 
 	async handleRequestToolApproval(request: ToolApprovalRequest): Promise<{ approved: boolean; reason?: string }> {
@@ -339,6 +398,10 @@ export class SdkInteractionCoordinator {
 		// use an empty answer so the lifecycle reason is not presented as user input.
 		resolveAsk?.("")
 		resolveLoadingAsk?.("")
+
+		// A cancelled/cleared/switched task ends the current turn, so any auto-redirect
+		// spent on it must not carry over to a future loop.
+		this.hasRedirectedCurrentLoop = false
 
 		this.denyPendingToolApproval(reason)
 	}

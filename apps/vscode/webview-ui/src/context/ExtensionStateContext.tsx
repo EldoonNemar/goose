@@ -318,6 +318,7 @@ export const ExtensionStateContextProvider: React.FC<{
 		foregroundCommandRunning: false,
 		lastDismissedCliBannerVersion: 0,
 		backgroundEditEnabled: false,
+		autoRedirectOnLoop: false,
 		showFeatureTips: false,
 		globalSkillsToggles: {},
 		localSkillsToggles: {},

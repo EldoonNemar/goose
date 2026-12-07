@@ -562,7 +562,88 @@ describe("SdkInteractionCoordinator", () => {
 		const errorText = task.messageStateHandler.getClineMessages()[0].text ?? ""
 		expect(errorText).toContain("3 errors in a row")
 		expect(errorText).toContain("tool_execution_failed: bad arguments")
-		expect(errorText).toContain("Send a message to give Cline guidance")
+		expect(errorText).toContain("Send a message to give Goose guidance")
+	})
+
+	it("redirects the model instead of stopping when auto-redirect is enabled", async () => {
+		const task = createTaskProxy("session-123", vi.fn(), vi.fn())
+		const coordinator = new SdkInteractionCoordinator({
+			messages: new SdkMessageCoordinator({ getTask: () => task }),
+			getSessionId: () => "session-123",
+			postStateToWebview: vi.fn().mockResolvedValue(undefined),
+			isAutoRedirectOnLoopEnabled: () => true,
+		})
+
+		// First limit hit with the setting on: continue with guidance rather than stop,
+		// and emit no error row (the task keeps working).
+		const decision = await coordinator.handleConsecutiveMistakeLimitReached({
+			iteration: 4,
+			consecutiveMistakes: 6,
+			maxConsecutiveMistakes: 6,
+			reason: "tool_execution_failed",
+			details: "Detected 5 consecutive identical calls to `run_commands`",
+		})
+
+		expect(decision.action).toBe("continue")
+		if (decision.action !== "continue") {
+			throw new Error("expected a continue decision")
+		}
+		expect(decision.guidance).toContain("6 consecutive errors")
+		expect(decision.guidance).toContain("try something different")
+		expect(task.messageStateHandler.getClineMessages()).toHaveLength(0)
+	})
+
+	it("stops with a redirect-failed error when the model loops again after a redirect", async () => {
+		const task = createTaskProxy("session-123", vi.fn(), vi.fn())
+		const coordinator = new SdkInteractionCoordinator({
+			messages: new SdkMessageCoordinator({ getTask: () => task }),
+			getSessionId: () => "session-123",
+			postStateToWebview: vi.fn().mockResolvedValue(undefined),
+			isAutoRedirectOnLoopEnabled: () => true,
+		})
+		const context = {
+			iteration: 4,
+			consecutiveMistakes: 6,
+			maxConsecutiveMistakes: 6,
+			reason: "tool_execution_failed" as const,
+			details: "Detected 5 consecutive identical calls to `run_commands`",
+		}
+
+		// First hit redirects...
+		await expect(coordinator.handleConsecutiveMistakeLimitReached(context)).resolves.toMatchObject({
+			action: "continue",
+		})
+		// ...the model repeats the same failing action, so the second hit stops.
+		await expect(coordinator.handleConsecutiveMistakeLimitReached(context)).resolves.toEqual({
+			action: "stop",
+			reason: "mistake_limit_reached: tool_execution_failed: Detected 5 consecutive identical calls to `run_commands`",
+		})
+
+		const errorText = task.messageStateHandler.getClineMessages()[0].text ?? ""
+		expect(errorText).toContain("tried to redirect")
+		expect(errorText).toContain("repeated the same failing action")
+	})
+
+	it("gives a fresh redirect after the redirect state is reset", async () => {
+		const task = createTaskProxy("session-123", vi.fn(), vi.fn())
+		const coordinator = new SdkInteractionCoordinator({
+			messages: new SdkMessageCoordinator({ getTask: () => task }),
+			getSessionId: () => "session-123",
+			postStateToWebview: vi.fn().mockResolvedValue(undefined),
+			isAutoRedirectOnLoopEnabled: () => true,
+		})
+		const context = {
+			iteration: 4,
+			consecutiveMistakes: 6,
+			maxConsecutiveMistakes: 6,
+			reason: "tool_execution_failed" as const,
+		}
+
+		await expect(coordinator.handleConsecutiveMistakeLimitReached(context)).resolves.toMatchObject({ action: "continue" })
+		await expect(coordinator.handleConsecutiveMistakeLimitReached(context)).resolves.toMatchObject({ action: "stop" })
+		// A new turn resets the state, so the next loop gets a fresh redirect.
+		coordinator.resetLoopRedirectState()
+		await expect(coordinator.handleConsecutiveMistakeLimitReached(context)).resolves.toMatchObject({ action: "continue" })
 	})
 
 	it("summarizes the mistake limit without details using the iteration", async () => {

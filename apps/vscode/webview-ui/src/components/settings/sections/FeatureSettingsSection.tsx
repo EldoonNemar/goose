@@ -40,6 +40,14 @@ const agentFeatures: FeatureToggle[] = [
 		stateKey: "useAutoCondense",
 		settingKey: "useAutoCondense",
 	},
+	{
+		id: "auto-redirect-on-loop",
+		label: "Auto-Redirect on Loop",
+		description:
+			"When the model gets stuck repeating the same failing action, automatically tell it to try a different approach instead of stopping the task.",
+		stateKey: "autoRedirectOnLoop",
+		settingKey: "autoRedirectOnLoop",
+	},
 ]
 
 const editorFeatures: FeatureToggle[] = [
@@ -155,6 +163,7 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		subagentsEnabled,
 		worktreesEnabled,
 		backgroundEditEnabled,
+		autoRedirectOnLoop,
 		showFeatureTips,
 		cloudSessionsAvailable,
 		cloudSessionsEnabled,
@@ -193,6 +202,7 @@ const FeatureSettingsSection = ({ renderSectionHeader }: FeatureSettingsSectionP
 		subagentsEnabled,
 		worktreesEnabled: worktreesEnabled?.user,
 		backgroundEditEnabled,
+		autoRedirectOnLoop,
 	}
 
 	// Visibility lookup for features with feature flags

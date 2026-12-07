@@ -144,6 +144,8 @@ export interface ExtensionState {
 	globalSkillsToggles?: Record<string, boolean>
 	localSkillsToggles?: Record<string, boolean>
 	backgroundEditEnabled?: boolean
+	/** When on, the first consecutive-mistake limit hit redirects the model to try a different approach instead of stopping. */
+	autoRedirectOnLoop?: boolean
 	optOutOfRemoteConfig?: boolean
 	remoteConfigAvailable?: boolean
 	showFeatureTips?: boolean

@@ -300,6 +300,15 @@ const USER_SETTINGS_FIELDS = {
 	preferredLanguage: { default: "English" as string },
 	mode: { default: "act" as Mode },
 	backgroundEditEnabled: { default: false as boolean },
+	/**
+	 * When enabled, the first time the consecutive-mistake limit is reached (e.g. the
+	 * model repeats the same failing tool call), Goose redirects the model instead of
+	 * stopping: a guidance message is injected telling it that it failed and to try a
+	 * different approach, so the task keeps working. If the model repeats the same
+	 * failing action again after the redirect, the run stops with the normal error.
+	 * Default off (stop immediately, as before).
+	 */
+	autoRedirectOnLoop: { default: false as boolean },
 	optOutOfRemoteConfig: { default: false as boolean },
 	showFeatureTips: { default: false as boolean },
 

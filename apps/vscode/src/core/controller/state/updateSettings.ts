@@ -280,6 +280,10 @@ export async function updateSettings(controller: Controller, request: UpdateSett
 			controller.stateManager.setGlobalState("backgroundEditEnabled", !!request.backgroundEditEnabled)
 		}
 
+		if (request.autoRedirectOnLoop !== undefined) {
+			controller.stateManager.setGlobalState("autoRedirectOnLoop", !!request.autoRedirectOnLoop)
+		}
+
 		if (request.multiRootEnabled !== undefined) {
 			controller.stateManager.setGlobalState("multiRootEnabled", !!request.multiRootEnabled)
 		}

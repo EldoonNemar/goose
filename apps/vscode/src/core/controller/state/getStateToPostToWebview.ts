@@ -182,6 +182,7 @@ export async function getStateToPostToWebview(controller: {
 		lastDismissedCliBannerVersion,
 		dismissedBanners,
 		backgroundEditEnabled: stateManager.getGlobalSettingsKey("backgroundEditEnabled"),
+		autoRedirectOnLoop: stateManager.getGlobalSettingsKey("autoRedirectOnLoop"),
 		optOutOfRemoteConfig: stateManager.getGlobalSettingsKey("optOutOfRemoteConfig"),
 		remoteConfigAvailable: controller.isRemoteConfigAvailable ?? false,
 		showFeatureTips,

@@ -15,6 +15,7 @@ const mockExtensionState = vi.hoisted(() => ({
 		worktreesEnabled: { user: true, featureFlag: true },
 		remoteConfigSettings: {},
 		backgroundEditEnabled: false,
+		autoRedirectOnLoop: false,
 	},
 }))
 
@@ -90,6 +91,23 @@ describe("FeatureSettingsSection", () => {
 		fireEvent.click(screen.getByRole("switch", { name: "Feature Tips" }))
 
 		expect(mockUpdateSetting).toHaveBeenCalledWith("showFeatureTips", true)
+	})
+
+	it("renders the Auto-Redirect on Loop toggle in the Agent section", () => {
+		const { container } = render(<FeatureSettingsSection renderSectionHeader={() => null} />)
+
+		expect(screen.getByText("Auto-Redirect on Loop")).toBeTruthy()
+
+		const agentSection = container.querySelector("#agent-features")
+		expect(agentSection?.querySelector("#auto-redirect-on-loop-setting-control")).toBeTruthy()
+	})
+
+	it("calls updateSetting with autoRedirectOnLoop when toggled", () => {
+		render(<FeatureSettingsSection renderSectionHeader={() => null} />)
+
+		fireEvent.click(screen.getByRole("switch", { name: "Auto-Redirect on Loop" }))
+
+		expect(mockUpdateSetting).toHaveBeenCalledWith("autoRedirectOnLoop", true)
 	})
 
 	it("hides the Cloud toggle unless the rollout flag makes it available", () => {

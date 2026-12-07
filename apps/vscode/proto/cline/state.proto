@@ -291,6 +291,7 @@ message Settings {
   optional string open_telemetry_traces_exporter = 189;
   optional int32 command_timeout_ms = 190;
   optional int32 compaction_trigger_percent = 191;
+  optional bool auto_redirect_on_loop = 192;
 }
 
 message State {
@@ -439,6 +440,7 @@ message UpdateSettingsRequest {
   optional bool cloud_sessions_enabled = 46;
   optional int32 command_timeout_ms = 47;
   optional int32 compaction_trigger_percent = 48;
+  optional bool auto_redirect_on_loop = 49;
 }
 
 message UpdateTerminalConnectionTimeoutRequest {
