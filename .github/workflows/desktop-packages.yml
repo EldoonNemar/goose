@@ -1,0 +1,210 @@
+name: desktop-packages
+
+# Per-commit unsigned builds of the desktop app for Windows, macOS, and Linux.
+# Mirrors the build steps of desktop-publish.yml minus signing, tag
+# validation, and the PublishDesktop environment gate: the installers are
+# uploaded as Actions artifacts on each run's page only (retained 14 days),
+# never published as releases or fed to the auto-updater. Unsigned builds are
+# fine for direct installs but SmartScreen (Windows) and Gatekeeper (macOS)
+# will warn on first launch.
+#
+# The base tauri.conf.json does not set bundle.createUpdaterArtifacts (only
+# tauri.release.conf.json does), so `tauri build` here needs no signing
+# secrets at all.
+#
+# Cost note: macOS runner minutes bill at 10x on private repos and a full
+# Tauri build takes ~15-30 minutes, so the path filter keeps this workflow off
+# commits that cannot change the desktop bundle, and concurrency cancels runs
+# superseded by a newer push to the same branch.
+
+on:
+  push:
+    branches: ["**"]
+    paths:
+      # Anything that lands inside the shipped bundle: the app itself, the
+      # bundled Cline CLI, the SDK packages it imports, and the lockfile that
+      # pins both.
+      - "apps/examples/desktop-app/**"
+      - "apps/cli/**"
+      - "sdk/**"
+      - "package.json"
+      - "bun.lock"
+      - ".github/workflows/desktop-packages.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: desktop-packages-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build-macos:
+    name: Package macOS
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      # Unlike the release pipeline (which skips caching because its jobs
+      # hold signing keys), this workflow has no secrets in scope, so a
+      # restored Rust target dir is safe and cuts minutes off every run.
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/examples/desktop-app/src-tauri
+
+      - name: Install dependencies
+        run: bun install
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build SDK packages
+        run: bun run build:sdk
+
+      # Host-arch (arm64 on macos-latest) app + DMG. The release pipeline
+      # builds a universal binary; per-commit packages skip that to halve the
+      # Rust compile. Add `--target universal-apple-darwin` (and the x86_64
+      # rust target above) if you want universal here too.
+      - name: Build desktop bundle
+        working-directory: apps/examples/desktop-app
+        run: bunx tauri build --bundles app,dmg
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-macos
+          path: apps/examples/desktop-app/src-tauri/target/release/bundle/dmg/*.dmg
+          retention-days: 14
+          if-no-files-found: error
+
+  build-windows:
+    name: Package Windows (x64)
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      # Copied from desktop-publish.yml: build-desktop-runtime.ts
+      # cross-compiles the Linux SSH remote CLIs on every platform, and Bun's
+      # on-demand runtime download fails to extract them on a Windows host.
+      # Seeding Bun's install cache with the same runtimes from npm avoids
+      # the broken path entirely.
+      - name: Seed Bun cache with Linux remote CLI runtimes
+        shell: bash
+        run: |
+          BUN_VERSION="$(bun --version)"
+          CACHE_DIR="${RUNNER_TEMP//\\//}/bun-install-cache"
+          mkdir -p "$CACHE_DIR"
+          for target in linux-x64-baseline linux-aarch64; do
+            dest="$CACHE_DIR/bun-$target-v$BUN_VERSION"
+            work="$(mktemp -d)"
+            (cd "$work" && npm pack "@oven/bun-$target@$BUN_VERSION" --silent >/dev/null && tar -xzf ./*.tgz package/bin/bun)
+            mv "$work/package/bin/bun" "$dest"
+            if [ "$(head -c 4 "$dest" | od -An -c | tr -d ' ')" != "177ELF" ]; then
+              echo "$dest is not an ELF executable; refusing to seed a bad runtime"
+              exit 1
+            fi
+          done
+          echo "BUN_INSTALL_CACHE_DIR=${CACHE_DIR}" >> "$GITHUB_ENV"
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/examples/desktop-app/src-tauri
+
+      - name: Install dependencies
+        run: bun install
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build SDK packages
+        run: bun run build:sdk
+
+      # NSIS only, matching the release pipeline. Unsigned (no signCommand
+      # overlay, no Azure Trusted Signing) — SmartScreen will warn.
+      - name: Build desktop bundle
+        working-directory: apps/examples/desktop-app
+        run: bunx tauri build --bundles nsis
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-windows-x64
+          path: apps/examples/desktop-app/src-tauri/target/release/bundle/nsis/*-setup.exe
+          retention-days: 14
+          if-no-files-found: error
+
+  build-linux:
+    name: Package Linux (x64)
+    runs-on: ubuntu-22.04
+    timeout-minutes: 60
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.2"
+
+      # Same Tauri Linux build deps as the release pipeline (WebKitGTK, GTK,
+      # appindicator, rsvg, xdo). ubuntu-22.04 to keep the glibc floor, and
+      # x64 only — add an ubuntu-22.04-arm matrix entry if you want arm64.
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libwebkit2gtk-4.1-dev libgtk-3-dev libayatana-appindicator3-dev \
+            librsvg2-dev libxdo-dev libssl-dev build-essential
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Rust build
+        uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: apps/examples/desktop-app/src-tauri
+
+      - name: Install dependencies
+        run: bun install
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Build SDK packages
+        run: bun run build:sdk
+
+      # deb + rpm only, same as the release pipeline: linuxdeploy cannot
+      # process the Bun-compiled Cline CLI, so AppImage is excluded.
+      - name: Build desktop bundles
+        working-directory: apps/examples/desktop-app
+        run: bunx tauri build --bundles deb,rpm
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: desktop-linux-x64
+          path: |
+            apps/examples/desktop-app/src-tauri/target/release/bundle/deb/*.deb
+            apps/examples/desktop-app/src-tauri/target/release/bundle/rpm/*.rpm
+          retention-days: 14
+          if-no-files-found: error
