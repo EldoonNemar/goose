@@ -337,7 +337,15 @@
 		},
 		"configuration": {
 			"title": "Goose",
-			"properties": {}
+			"properties": {
+				"claude-dev.maxConsecutiveMistakes": {
+					"type": "number",
+					"default": 6,
+					"minimum": 1,
+					"description": "Maximum number of consecutive mistakes (failed tool calls or API errors) before the agent stops. Lower values make the agent stop sooner; higher values let it retry more.",
+					"markdownDescription": "Maximum number of consecutive mistakes (failed tool calls or API errors) before the agent stops. Lower values make the agent stop sooner; higher values let it retry more."
+				}
+			}
 		}
 	},
 	"scripts": {

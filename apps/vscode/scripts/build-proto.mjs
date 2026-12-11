@@ -21,7 +21,13 @@ const GRPC_TOOLS_PROTOC = path.join(GRPC_TOOLS_DIR, "bin", isWindows ? "protoc.e
 // Legacy compatibility: some older/local Windows setups provision protoc into tmp-protoc.
 // Prefer that path when present, but fall back to the grpc-tools bundled binary used by CI/npm installs.
 const LEGACY_WINDOWS_PROTOC = path.resolve("tmp-protoc/bin/protoc.exe")
-const PROTOC = isWindows && fsSync.existsSync(LEGACY_WINDOWS_PROTOC) ? LEGACY_WINDOWS_PROTOC : GRPC_TOOLS_PROTOC
+const USES_LEGACY_PROTOC = isWindows && fsSync.existsSync(LEGACY_WINDOWS_PROTOC)
+const PROTOC = USES_LEGACY_PROTOC ? LEGACY_WINDOWS_PROTOC : GRPC_TOOLS_PROTOC
+// Well-known types (google/protobuf/*.proto) are not under PROTO_DIR, so protoc needs their
+// include directory on the proto path to resolve imports such as "google/protobuf/field_mask.proto".
+// The legacy Windows protoc ships them under tmp-protoc/include; the grpc-tools package ships them
+// under bin/google/protobuf.
+const WKT_INCLUDE_DIR = USES_LEGACY_PROTOC ? path.resolve("tmp-protoc/include") : path.join(GRPC_TOOLS_DIR, "bin")
 
 // `bun install` skips grpc-tools' `install` lifecycle script (`node-pre-gyp install`), so the prebuilt
 // protoc is never downloaded into bin/. When it's missing, run that same command here to fetch it.
@@ -142,6 +148,7 @@ async function compileProtos() {
 	const descriptorFile = path.join(DESCRIPTOR_OUT_DIR, "descriptor_set.pb")
 	const descriptorProtocArgs = [
 		`--proto_path=${PROTO_DIR}`,
+		`--proto_path=${WKT_INCLUDE_DIR}`,
 		`--descriptor_set_out=${descriptorFile}`,
 		"--include_imports",
 		...protoFiles,
@@ -162,6 +169,7 @@ async function compileProtos() {
 function tsProtoc(outDir, protoFiles, protoOptions) {
 	const args = [
 		`--proto_path=${PROTO_DIR}`,
+		`--proto_path=${WKT_INCLUDE_DIR}`,
 		`--plugin=protoc-gen-ts_proto=${TS_PROTO_PLUGIN}`,
 		`--ts_proto_out=${outDir}`,
 		`--ts_proto_opt=${protoOptions.join(",")}`,

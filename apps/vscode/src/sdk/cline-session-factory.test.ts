@@ -78,6 +78,24 @@ vi.mock("@shared/services/Logger", () => ({
 	},
 }))
 
+// The factory reads the max-consecutive-mistakes setting from VS Code's native
+// configuration (claude-dev.maxConsecutiveMistakes). Mock the small subset it
+// uses so each test controls the returned value.
+const vscodeMocks = vi.hoisted(() => ({
+	getConfiguration: vi.fn(() => ({
+		// Return type is `unknown` (not `undefined`) so tests can swap in a
+		// `get` mock that returns a concrete value (e.g. a number) via
+		// mockReturnValue without a type error.
+		get: vi.fn<() => unknown>(() => undefined),
+	})),
+}))
+
+vi.mock("vscode", () => ({
+	workspace: {
+		getConfiguration: vscodeMocks.getConfiguration,
+	},
+}))
+
 // ---------------------------------------------------------------------------
 // Test helpers
 // ---------------------------------------------------------------------------
@@ -109,6 +127,11 @@ beforeEach(() => {
 	// clearAllMocks keeps implementations: re-pin the default so a test that
 	// swaps in a real manager cannot leak it into later tests.
 	mocks.getProviderSettingsManager.mockImplementation(() => mocks.providerSettingsManager)
+	// Re-pin the VS Code configuration default (unset) so a test that sets a
+	// max-consecutive-mistakes value cannot leak it into later tests.
+	vscodeMocks.getConfiguration.mockReturnValue({
+		get: vi.fn(() => undefined),
+	})
 })
 
 afterEach(() => {
@@ -264,6 +287,34 @@ describe("buildSessionConfig settings mapping", () => {
 		// The default mock keeps useAutoCondense disabled, so no compaction
 		// block is emitted at all.
 		expect(config.compaction).toBeUndefined()
+	})
+
+	it("maps the VS Code max-consecutive-mistakes setting into execution", async () => {
+		vscodeMocks.getConfiguration.mockReturnValue({
+			get: vi.fn(() => 3),
+		})
+
+		const config = await buildSessionConfig({ cwd: "/tmp/workspace" })
+
+		expect(config.execution).toEqual({ maxConsecutiveMistakes: 3 })
+	})
+
+	it("omits execution when the max-consecutive-mistakes setting is unset", async () => {
+		const config = await buildSessionConfig({ cwd: "/tmp/workspace" })
+
+		expect(config.execution).toBeUndefined()
+	})
+
+	it("omits execution when the max-consecutive-mistakes setting is not a positive integer", async () => {
+		for (const invalid of [0, -1, 1.5, Number.NaN]) {
+			vscodeMocks.getConfiguration.mockReturnValue({
+				get: vi.fn(() => invalid),
+			})
+
+			const config = await buildSessionConfig({ cwd: "/tmp/workspace" })
+
+			expect(config.execution).toBeUndefined()
+		}
 	})
 })
 

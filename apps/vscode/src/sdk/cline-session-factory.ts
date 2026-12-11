@@ -38,6 +38,7 @@ import { Logger } from "@shared/services/Logger"
 import type { Settings } from "@shared/storage/state-keys"
 import type { Mode } from "@shared/storage/types"
 import { stringifyVsCodeLmModelSelector } from "@shared/vsCodeSelectorUtils"
+import * as vscode from "vscode"
 import { StateManager } from "@/core/storage/StateManager"
 import { HostProvider } from "@/hosts/host-provider"
 import { ExtensionRegistryInfo } from "@/registry"
@@ -1089,6 +1090,19 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 	const compactionTriggerPercent = stateManager.getGlobalSettingsKey("compactionTriggerPercent")
 	const commandTimeoutMs = stateManager.getGlobalSettingsKey("commandTimeoutMs")
 	const enableCheckpoints = stateManager.getGlobalSettingsKey("enableCheckpointsSetting") ?? true
+	// Max consecutive mistakes is a VS Code native setting (claude-dev.maxConsecutiveMistakes),
+	// not a Cline global-state key, so it's read via workspace.getConfiguration rather than
+	// StateManager. When unset or invalid, the field is omitted and the SDK falls back to its
+	// own default (6).
+	let maxConsecutiveMistakes: number | undefined
+	try {
+		const raw = vscode.workspace.getConfiguration("claude-dev").get<number>("maxConsecutiveMistakes")
+		if (typeof raw === "number" && Number.isInteger(raw) && raw > 0) {
+			maxConsecutiveMistakes = raw
+		}
+	} catch {
+		// VS Code configuration unavailable (e.g. in tests); fall back to the SDK default.
+	}
 	const useAutoCondense = input.taskSettings?.useAutoCondense ?? globalUseAutoCondense
 
 	// Core resolves providers against the SDK registry, which uses the SDK's
@@ -1162,6 +1176,7 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 		checkpoint: {
 			enabled: enableCheckpoints,
 		},
+		...(maxConsecutiveMistakes !== undefined ? { execution: { maxConsecutiveMistakes } } : {}),
 		enableSpawnAgent: false,
 		enableAgentTeams: false,
 		...(useAutoCondense

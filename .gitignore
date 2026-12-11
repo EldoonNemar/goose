@@ -40,6 +40,8 @@ coverage-unit
 ## Generated files ##
 apps/vscode/src/generated/
 apps/vscode/src/shared/proto/
+# Local Windows protoc download (legacy build-proto.mjs fallback); never committed.
+tmp-protoc/
 apps/vscode/webview-ui/src/services/grpc-client.ts
 *.tsbuildinfo
 
