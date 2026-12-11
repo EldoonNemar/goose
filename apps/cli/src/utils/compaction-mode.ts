@@ -32,14 +32,19 @@ export function parseCliCompactionMode(
 
 export function buildCliCompactionConfig(
 	mode?: CliCompactionMode,
+	triggerRatio?: number,
 ): NonNullable<Config["compaction"]> {
 	if (mode === undefined) {
-		return { enabled: true };
+		return triggerRatio !== undefined
+			? { enabled: true, triggerRatio }
+			: { enabled: true };
 	}
 	if (mode === "off") {
 		return { enabled: false };
 	}
-	return { enabled: true, strategy: mode };
+	return triggerRatio !== undefined
+		? { enabled: true, strategy: mode, triggerRatio }
+		: { enabled: true, strategy: mode };
 }
 
 export function getCliCompactionMode(config: Config): CliCompactionMode {

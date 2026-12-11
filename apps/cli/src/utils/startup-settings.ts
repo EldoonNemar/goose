@@ -67,3 +67,18 @@ export function resolveStartupCompactionMode(
 	}
 	return settings.compactionStrategy;
 }
+
+/**
+ * Returns the compaction trigger ratio (0-1) derived from the persisted
+ * compactionTriggerPercent, or undefined so callers fall through to Core's
+ * default trigger ratio.
+ */
+export function resolveStartupCompactionTriggerRatio(
+	settings: GlobalSettings,
+): number | undefined {
+	const percent = settings.compactionTriggerPercent;
+	if (percent === undefined) {
+		return undefined;
+	}
+	return percent / 100;
+}

@@ -70,6 +70,16 @@ export const GlobalSettingsSchema = z
 		tools: ModelToolSettingsSchema,
 		disabledPlugins: GlobalSettingsStringListSchema.optional(),
 		disabledAgentPlugins: GlobalSettingsStringListSchema.optional(),
+		commandTimeoutMs: z.number().int().positive().optional().catch(undefined),
+		compactionTriggerPercent: z
+			.number()
+			.int()
+			.min(5)
+			.max(95)
+			.optional()
+			.catch(undefined),
+		autoRedirectOnLoop: z.boolean().optional().catch(undefined),
+		maxConsecutiveMistakes: z.number().int().positive().optional().catch(undefined),
 	})
 	.strip()
 	.transform((settings) => {
@@ -86,6 +96,10 @@ export const GlobalSettingsSchema = z
 			tools?: ModelToolSettings;
 			disabledPlugins?: string[];
 			disabledAgentPlugins?: string[];
+			commandTimeoutMs?: number;
+			compactionTriggerPercent?: number;
+			autoRedirectOnLoop?: boolean;
+			maxConsecutiveMistakes?: number;
 		} = {
 			autoUpdateEnabled: settings.autoUpdateEnabled,
 			telemetryOptOut: settings.telemetryOptOut,
@@ -119,6 +133,18 @@ export const GlobalSettingsSchema = z
 		}
 		if (settings.disabledAgentPlugins?.length) {
 			normalized.disabledAgentPlugins = settings.disabledAgentPlugins;
+		}
+		if (settings.commandTimeoutMs !== undefined) {
+			normalized.commandTimeoutMs = settings.commandTimeoutMs;
+		}
+		if (settings.compactionTriggerPercent !== undefined) {
+			normalized.compactionTriggerPercent = settings.compactionTriggerPercent;
+		}
+		if (settings.autoRedirectOnLoop !== undefined) {
+			normalized.autoRedirectOnLoop = settings.autoRedirectOnLoop;
+		}
+		if (settings.maxConsecutiveMistakes !== undefined) {
+			normalized.maxConsecutiveMistakes = settings.maxConsecutiveMistakes;
 		}
 		return normalized;
 	});
@@ -326,6 +352,46 @@ export function readCloudModelIdGlobally(): string | undefined {
 
 export function setCloudModelIdGlobally(cloudModelId: string): void {
 	writeGlobalSettings({ ...readGlobalSettings(), cloudModelId });
+}
+
+/** The persisted per-command execution timeout in ms, if the user set one. */
+export function readCommandTimeoutMsGlobally(): number | undefined {
+	return readGlobalSettings().commandTimeoutMs;
+}
+
+export function setCommandTimeoutMsGlobally(commandTimeoutMs: number): void {
+	writeGlobalSettings({ ...readGlobalSettings(), commandTimeoutMs });
+}
+
+/** The persisted auto-compaction trigger percentage (5-95), if the user set one. */
+export function readCompactionTriggerPercentGlobally(): number | undefined {
+	return readGlobalSettings().compactionTriggerPercent;
+}
+
+export function setCompactionTriggerPercentGlobally(
+	compactionTriggerPercent: number,
+): void {
+	writeGlobalSettings({ ...readGlobalSettings(), compactionTriggerPercent });
+}
+
+/** Whether the persisted auto-redirect-on-loop setting is enabled. */
+export function readAutoRedirectOnLoopGlobally(): boolean {
+	return readGlobalSettings().autoRedirectOnLoop ?? false;
+}
+
+export function setAutoRedirectOnLoopGlobally(autoRedirectOnLoop: boolean): void {
+	writeGlobalSettings({ ...readGlobalSettings(), autoRedirectOnLoop });
+}
+
+/** The persisted max-consecutive-mistakes limit, if the user set one. */
+export function readMaxConsecutiveMistakesGlobally(): number | undefined {
+	return readGlobalSettings().maxConsecutiveMistakes;
+}
+
+export function setMaxConsecutiveMistakesGlobally(
+	maxConsecutiveMistakes: number,
+): void {
+	writeGlobalSettings({ ...readGlobalSettings(), maxConsecutiveMistakes });
 }
 
 export function setToolAutoApproveGlobally(toolAutoApprove: boolean): void {

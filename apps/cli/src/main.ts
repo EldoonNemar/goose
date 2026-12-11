@@ -53,6 +53,7 @@ import {
 import { resolveCliReasoning } from "./utils/reasoning";
 import {
 	resolveStartupCompactionMode,
+	resolveStartupCompactionTriggerRatio,
 	resolveStartupMode,
 	resolveStartupToolAutoApprove,
 } from "./utils/startup-settings";
@@ -905,6 +906,8 @@ export async function runCli(): Promise<void> {
 		args,
 		persistedGlobalSettings,
 	);
+	const effectiveCompactionTriggerRatio =
+		resolveStartupCompactionTriggerRatio(persistedGlobalSettings);
 
 	// Register the SDK early logger as early as possible — before any
 	// provider settings reads — so the full startup sequence is captured.
@@ -1084,10 +1087,17 @@ export async function runCli(): Promise<void> {
 			}),
 			execution: {
 				maxConsecutiveMistakes:
-					args.retries ?? CLI_DEFAULT_MAX_CONSECUTIVE_MISTAKES,
+					args.retries ??
+					persistedGlobalSettings.maxConsecutiveMistakes ??
+					CLI_DEFAULT_MAX_CONSECUTIVE_MISTAKES,
 			},
 			checkpoint: CLI_DEFAULT_CHECKPOINT_CONFIG,
-			compaction: buildCliCompactionConfig(effectiveCompactionMode),
+			compaction: buildCliCompactionConfig(
+				effectiveCompactionMode,
+				effectiveCompactionTriggerRatio,
+			),
+			commandTimeoutMs: persistedGlobalSettings.commandTimeoutMs,
+			autoRedirectOnLoop: persistedGlobalSettings.autoRedirectOnLoop,
 			timeoutSeconds: args.timeoutSeconds,
 			sandbox: sandboxEnabled,
 			sandboxDataDir,

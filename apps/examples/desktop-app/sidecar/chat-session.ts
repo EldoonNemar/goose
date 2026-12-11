@@ -622,15 +622,53 @@ export function createDesktopMistakeRecovery(
 ) {
 	const prompt = createDesktopMistakeLimitPrompt(ctx, getSessionId);
 	let pendingDecision: Promise<ConsecutiveMistakeLimitDecision> | undefined;
+	// Tracks whether we've already auto-redirected the current mistake loop.
+	// The SDK resets its mistake counter after a `continue` decision, so a
+	// second limit hit means the model repeated the same failing action — at
+	// which point we fall through to the prompt instead of redirecting again.
+	// Cleared when the session stops so a later, unrelated loop gets a fresh
+	// redirect.
+	let hasRedirectedCurrentLoop = false;
 	// The SDK holds the run at its next model/tool boundary until this
 	// decision settles, so no per-step hooks are needed to pause it.
 	return {
 		onConsecutiveMistakeLimitReached: (
 			context: ConsecutiveMistakeLimitContext,
 		) => {
+			// Auto-redirect-on-loop: when the shared setting is enabled and we
+			// haven't already redirected this loop, nudge the model to try a
+			// different approach instead of prompting. A repeat hit (or the
+			// setting being off) keeps the original prompt behavior.
+			if (
+				readGlobalSettings().autoRedirectOnLoop &&
+				!hasRedirectedCurrentLoop
+			) {
+				hasRedirectedCurrentLoop = true;
+				const detail = context.details?.trim();
+				const latest = detail
+					? `${context.reason}: ${detail}`
+					: `${context.reason} at iteration ${context.iteration}`;
+				ctx.logger?.log(
+					"Auto-redirecting after consecutive mistakes",
+					{
+						sessionId: getSessionId(),
+						consecutiveMistakes: context.consecutiveMistakes,
+					},
+				);
+				return Promise.resolve({
+					action: "continue",
+					guidance:
+						`You have hit ${context.consecutiveMistakes} consecutive errors. ` +
+						`The most recent attempt failed: ${latest}. ` +
+						`Stop repeating this approach — try something different to make progress on the task.`,
+				});
+			}
 			if (!pendingDecision) {
 				pendingDecision = prompt(context).finally(() => {
 					pendingDecision = undefined;
+					// The prompt settled (continue or stop), so the current
+					// mistake loop is over; allow a fresh redirect next time.
+					hasRedirectedCurrentLoop = false;
 				});
 			}
 			return pendingDecision;
@@ -660,6 +698,15 @@ function buildCoreSessionConfig(
 			: readPositiveInteger(
 					config.thinkingBudgetTokens ?? config.thinking_budget_tokens,
 				);
+	// Shared global settings (file-backed, written by any Cline app) drive the
+	// per-session execution limits. Read once per session build; the values are
+	// optional so an unset setting falls through to Core's defaults.
+	const globalSettings = readGlobalSettings();
+	const compactionTriggerPercent = globalSettings.compactionTriggerPercent;
+	const compactionTriggerRatio =
+		compactionTriggerPercent !== undefined
+			? compactionTriggerPercent / 100
+			: undefined;
 	return {
 		sessionId: config.sessionId ?? config.session_id,
 		providerId: config.provider ?? config.providerId ?? "",
@@ -684,8 +731,25 @@ function buildCoreSessionConfig(
 			config.missionTimeIntervalMs ?? config.missionLogIntervalMs,
 		checkpoint: { enabled: true },
 		// Core auto-compaction is opt-in; without this the 90% trigger never
-		// runs and long desktop sessions overflow the context window.
-		compaction: { enabled: true },
+		// runs and long desktop sessions overflow the context window. The
+		// trigger ratio honors the shared compactionTriggerPercent setting.
+		compaction: {
+			enabled: true,
+			...(compactionTriggerRatio !== undefined
+				? { triggerRatio: compactionTriggerRatio }
+				: {}),
+		},
+		...(globalSettings.commandTimeoutMs !== undefined
+			? { commandTimeoutMs: globalSettings.commandTimeoutMs }
+			: {}),
+		...(globalSettings.maxConsecutiveMistakes !== undefined
+			? {
+					execution: {
+						maxConsecutiveMistakes: globalSettings.maxConsecutiveMistakes,
+					},
+				}
+			: {}),
+		autoRedirectOnLoop: globalSettings.autoRedirectOnLoop,
 		sessions: config.sessions,
 		extensionContext: createDesktopExtensionContext(telemetryUser),
 		...mistakeRecovery,

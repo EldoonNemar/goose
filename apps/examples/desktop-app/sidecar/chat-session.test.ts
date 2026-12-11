@@ -44,9 +44,11 @@ import type { SidecarContext } from "./types";
 
 afterEach(cleanupCloudHandoffGates);
 
-const { createContextCompactionPrepareTurnMock } = vi.hoisted(() => ({
-	createContextCompactionPrepareTurnMock: vi.fn(),
-}));
+const { createContextCompactionPrepareTurnMock, readGlobalSettingsMock } =
+	vi.hoisted(() => ({
+		createContextCompactionPrepareTurnMock: vi.fn(),
+		readGlobalSettingsMock: vi.fn(() => ({})),
+	}));
 
 vi.mock("@cline/core", async (importOriginal) => {
 	const actual = await importOriginal<typeof import("@cline/core")>();
@@ -56,6 +58,7 @@ vi.mock("@cline/core", async (importOriginal) => {
 	return {
 		...actual,
 		createContextCompactionPrepareTurn: createContextCompactionPrepareTurnMock,
+		readGlobalSettings: readGlobalSettingsMock,
 	};
 });
 
@@ -3320,6 +3323,81 @@ describe("mistake-limit prompt", () => {
 			},
 		});
 		expect(start).toHaveBeenCalledTimes(1);
+	});
+
+	describe("autoRedirectOnLoop", () => {
+		afterEach(() => {
+			readGlobalSettingsMock.mockReset();
+			readGlobalSettingsMock.mockReturnValue({});
+		});
+
+		it("auto-redirects on the first mistake-limit hit when enabled", async () => {
+			readGlobalSettingsMock.mockReturnValue({ autoRedirectOnLoop: true });
+			const { ctx, steer, readQuestionRequest } = createPromptContext();
+			const recovery = createDesktopMistakeRecovery(ctx, () => "session-1");
+			const decision = recovery.onConsecutiveMistakeLimitReached(limitContext);
+			// No prompt is sent; the decision resolves immediately with continue.
+			expect(ctx.pendingQuestions.size).toBe(0);
+			expect(readQuestionRequest()).toBeUndefined();
+			await expect(decision).resolves.toMatchObject({
+				action: "continue",
+				guidance: expect.stringContaining("consecutive errors"),
+			});
+			// Auto-redirect does not steer; it returns guidance to the SDK.
+			expect(steer).not.toHaveBeenCalled();
+		});
+
+		it("falls through to the prompt on the second mistake-limit hit", async () => {
+			readGlobalSettingsMock.mockReturnValue({ autoRedirectOnLoop: true });
+			const { ctx, steer, readQuestionRequest } = createPromptContext();
+			const recovery = createDesktopMistakeRecovery(ctx, () => "session-1");
+			// First hit: auto-redirect.
+			const first = recovery.onConsecutiveMistakeLimitReached(limitContext);
+			await expect(first).resolves.toMatchObject({ action: "continue" });
+			// Second hit: prompt.
+			const second = recovery.onConsecutiveMistakeLimitReached(limitContext);
+			expect(ctx.pendingQuestions.size).toBe(1);
+			expect(readQuestionRequest()).toBeDefined();
+			resolveSidecarAskQuestion(
+				ctx,
+				readQuestionRequest()?.requestId ?? "",
+				"Try a different approach",
+			);
+			await expect(second).resolves.toMatchObject({ action: "continue" });
+			expect(steer).toHaveBeenCalledTimes(1);
+		});
+
+		it("prompts immediately when autoRedirectOnLoop is disabled", async () => {
+			readGlobalSettingsMock.mockReturnValue({ autoRedirectOnLoop: false });
+			const { ctx, readQuestionRequest } = createPromptContext();
+			const recovery = createDesktopMistakeRecovery(ctx, () => "session-1");
+			const decision = recovery.onConsecutiveMistakeLimitReached(limitContext);
+			// Prompt is sent immediately.
+			expect(ctx.pendingQuestions.size).toBe(1);
+			expect(readQuestionRequest()).toBeDefined();
+			resolveSidecarAskQuestion(
+				ctx,
+				readQuestionRequest()?.requestId ?? "",
+				"Stop this run",
+			);
+			await expect(decision).resolves.toMatchObject({ action: "stop" });
+		});
+
+		it("prompts immediately when autoRedirectOnLoop is unset", async () => {
+			readGlobalSettingsMock.mockReturnValue({});
+			const { ctx, readQuestionRequest } = createPromptContext();
+			const recovery = createDesktopMistakeRecovery(ctx, () => "session-1");
+			const decision = recovery.onConsecutiveMistakeLimitReached(limitContext);
+			// Prompt is sent immediately.
+			expect(ctx.pendingQuestions.size).toBe(1);
+			expect(readQuestionRequest()).toBeDefined();
+			resolveSidecarAskQuestion(
+				ctx,
+				readQuestionRequest()?.requestId ?? "",
+				"Stop this run",
+			);
+			await expect(decision).resolves.toMatchObject({ action: "stop" });
+		});
 	});
 });
 

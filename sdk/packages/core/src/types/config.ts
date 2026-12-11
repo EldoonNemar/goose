@@ -297,6 +297,13 @@ export interface CoreSessionConfig
 	 * @default 1800000 (30 minutes)
 	 */
 	commandTimeoutMs?: number;
+	/**
+	 * When true, the first consecutive-mistake limit hit in a turn auto-redirects
+	 * the model (injects guidance to try a different approach) instead of stopping
+	 * or prompting; a second hit stops the run. Hosts wire this into their
+	 * mistake-limit decision resolver. Default off (stop/prompt immediately).
+	 */
+	autoRedirectOnLoop?: boolean;
 	checkpoint?: CoreCheckpointConfig;
 	onTeamEvent?: (event: TeamEvent) => void;
 	onConsecutiveMistakeLimitReached?: (
