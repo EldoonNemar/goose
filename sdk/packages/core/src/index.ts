@@ -658,6 +658,13 @@ export {
 	toggleDisabledTool,
 	writeGlobalSettings,
 } from "./services/global-settings";
+export {
+	cancelLocalModelPull,
+	getLocalModelsStatus,
+	LOCAL_RUNTIME_BACKENDS,
+	startLocalModelPull,
+} from "./services/local-models/local-models-service";
+export type { LocalRuntimeBackend } from "./services/local-models/runtimes/shared";
 export type {
 	MarketplaceActionResult,
 	MarketplaceEntryInput,
