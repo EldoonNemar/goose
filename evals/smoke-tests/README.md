@@ -1,6 +1,6 @@
 # Smoke Tests
 
-Curated smoke tests that verify Cline works correctly with LLM providers.
+Curated smoke tests that verify Goose works correctly with LLM providers.
 
 ## Purpose
 
@@ -95,7 +95,7 @@ Shows `pass@1` when trials < 3, `pass@3` otherwise.
    {
      "name": "Human-readable name",
      "description": "What this tests",
-     "prompt": "The task prompt for Cline",
+     "prompt": "The task prompt for Goose",
      "expectedFiles": ["file1.txt"],
      "expectedContent": [
        { "file": "file1.txt", "contains": "expected text" }
@@ -111,7 +111,7 @@ Smoke test CI is temporarily disabled while the build step is repointed at the S
 
 ### Required Secrets
 
-- `CLINE_API_KEY` - Cline API key, needed when CI is re-enabled
+- `CLINE_API_KEY` - Goose API key, needed when CI is re-enabled
 
 ### Viewing Results
 

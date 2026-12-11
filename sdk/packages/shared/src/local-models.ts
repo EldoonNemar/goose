@@ -1,4 +1,4 @@
-/** The local model servers Cline can manage. Each is also the id of the provider Cline chats through. */
+/** The local model servers Goose can manage. Each is also the id of the provider Goose chats through. */
 export type LocalRuntime = "ollama" | "lmstudio";
 
 export const LOCAL_RUNTIMES: Record<
@@ -30,8 +30,8 @@ export function isLocalRuntime(value: unknown): value is LocalRuntime {
 }
 
 /**
- * Curated models that work well with Cline, each with the context window
- * Cline should run it at. Ordered by how strongly we recommend them, so the
+ * Curated models that work well with Goose, each with the context window
+ * Goose should run it at. Ordered by how strongly we recommend them, so the
  * first one that fits a machine is its recommendation.
  *
  * `memoryGb` estimates weights plus KV cache at `contextWindow`; it is what
@@ -174,7 +174,7 @@ export interface LocalModelsStatus {
 	/** Only checked while the runtime is unreachable. */
 	install?: {
 		installed: boolean;
-		/** The base URL points at this machine, so Cline can start the runtime itself. */
+		/** The base URL points at this machine, so Goose can start the runtime itself. */
 		localServer: boolean;
 	};
 	/** Space on the drive the runtime stores models on. Local servers only. */
@@ -189,7 +189,7 @@ export interface LocalModelsStatus {
 		capabilities: string[];
 		/** The longest context the model supports, or 0 if unknown. */
 		contextLength: number;
-		/** False when Cline can't tell which files belong to the model. */
+		/** False when Goose can't tell which files belong to the model. */
 		deletable: boolean;
 	}[];
 	running: {
@@ -362,7 +362,7 @@ export interface LocalModelRow {
 	section: "downloaded" | "recommended";
 	size: string;
 	quantization: string;
-	/** The context window Cline runs the model at. */
+	/** The context window Goose runs the model at. */
 	contextWindow: number;
 	/** The longest context the model supports, or 0 if unknown. */
 	maxContextWindow: number;
@@ -381,7 +381,7 @@ export interface LocalModelRow {
 
 /**
  * Downloaded models, largest first, then the catalog models that aren't
- * downloaded yet. `inUse` is the provider and model Cline last ran with.
+ * downloaded yet. `inUse` is the provider and model Goose last ran with.
  */
 export function buildLocalModelRows(
 	status: LocalModelsStatus,
@@ -464,8 +464,8 @@ export function buildLocalModelRows(
 }
 
 /**
- * The model to unload before Cline switches to `next`: the local model it was
- * using, unless that is the one being switched to. A model chosen for Cline
+ * The model to unload before Goose switches to `next`: the local model it was
+ * using, unless that is the one being switched to. A model chosen for Goose
  * stays in memory until it is unloaded, and two of them may not fit together.
  */
 export function getLocalModelToUnload(
@@ -484,7 +484,7 @@ export function getLocalModelToUnload(
 
 /**
  * Context windows a user can pick for a model: powers of two from 16K up to
- * the model's own limit, which is included even when it isn't one. Cline's
+ * the model's own limit, which is included even when it isn't one. Goose's
  * own instructions and tools don't leave room for a task in less than 16K.
  */
 export function getLocalContextWindowOptions(

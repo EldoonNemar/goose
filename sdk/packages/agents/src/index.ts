@@ -1,7 +1,7 @@
 /**
  * @cline/agents
  *
- * Browser-safe agent runtime for the next-generation Cline SDK.
+ * Browser-safe agent runtime for the next-generation Goose SDK.
  *
  * Exports:
  *   - `AgentRuntime` / `Agent` — the agentic loop class (two names for the

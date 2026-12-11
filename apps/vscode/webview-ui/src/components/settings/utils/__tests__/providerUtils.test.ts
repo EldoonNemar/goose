@@ -13,8 +13,8 @@ describe("getModeSpecificFields", () => {
 	it("isolates each provider's saved fields so cross-provider state does not leak", () => {
 		// Reproduces the original cline/openrouter conflation guard: even when
 		// the user has stale OpenRouter selection state and is now configured
-		// for Cline, Cline-specific fields stay undefined until the user
-		// commits a Cline selection.
+		// for Goose, Goose-specific fields stay undefined until the user
+		// commits a Goose selection.
 		const apiConfiguration: ApiConfiguration = {
 			planModeApiProvider: "cline",
 			planModeOpenRouterModelId: "openrouter/some-model",

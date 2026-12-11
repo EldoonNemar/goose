@@ -1164,7 +1164,7 @@ describe("hub cloud credentials", () => {
 			return emptyStoredProviderSettings();
 		});
 		const handler = getProviderAuthHandler("cline");
-		if (!handler) throw new Error("Missing Cline auth handler");
+		if (!handler) throw new Error("Missing Goose auth handler");
 		vi.spyOn(handler, "refresh").mockResolvedValue({
 			access: "new-access",
 			refresh: "new-refresh",

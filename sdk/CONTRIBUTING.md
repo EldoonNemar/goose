@@ -1,4 +1,4 @@
-# Contributing to the Cline SDK
+# Contributing to the Goose SDK
 
 This document covers onboarding, development workflow, and publishing. For package boundaries and change routing during development, see [AGENTS.md](./AGENTS.md). For architecture and runtime flows, see [ARCHITECTURE.md](./ARCHITECTURE.md).
 
@@ -22,7 +22,7 @@ This repo is a WIP framework for building and orchestrating AI agents. Full refa
 - `apps/examples/desktop-app`: Tauri + Next.js desktop app example
 - `apps/examples/vscode`: VS Code extension example
 - `apps/examples/menubar`: hub notification menubar example
-- `examples`: plugin, hook, and cron automation examples (customizations upon Cline SDK)
+- `examples`: plugin, hook, and cron automation examples (customizations upon Goose SDK)
 
 ## Development Workflow
 

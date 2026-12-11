@@ -1,5 +1,5 @@
 /**
- * Type definitions for Cline Analysis Framework output
+ * Type definitions for Goose Analysis Framework output
  * These schemas define the structured JSON output from our analysis tools
  */
 
@@ -71,7 +71,7 @@ export interface FailureInfo {
 }
 
 export type FailureCategory =
-	| "provider_bug" // Cline integration bugs (Gemini #7974, Claude #7998)
+	| "provider_bug" // Goose integration bugs (Gemini #7974, Claude #7998)
 	| "transient" // Rate limits, network timeouts, service unavailable
 	| "harness" // Test harness or verification script failure
 	| "environment" // Docker/Daytona setup failure

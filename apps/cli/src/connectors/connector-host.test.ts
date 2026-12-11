@@ -750,7 +750,7 @@ describe("handleConnectorUserTurn", () => {
 	});
 
 	it("recovers when the bound session is wedged on a run that never drained", async () => {
-		// Cline Mom's failure: the thread pointed at a session whose runtime still
+		// Goose Mom's failure: the thread pointed at a session whose runtime still
 		// had a run in flight, so every message came back as "SessionRuntime.shutdown
 		// called while a run is in progress" instead of answering.
 		const dir = mkdtempSync(join(tmpdir(), "connector-host-test-"));

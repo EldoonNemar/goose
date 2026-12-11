@@ -176,7 +176,7 @@ describe("createGatewayApiHandler.getMessages", () => {
 		// `toGatewayRequestMessages` now forwards the raw `tool_result.content`
 		// unchanged. Downstream `formatMessagesForAiSdk` /
 		// `toAiSdkToolResultOutput` is responsible for any flattening or
-		// image-extraction; this layer only translates Cline's `Message[]`
+		// image-extraction; this layer only translates Goose's `Message[]`
 		// shape into AI-SDK formatter parts.
 		expect(request.messages[1]).toMatchObject({
 			role: "user",
@@ -550,7 +550,7 @@ describe("createGatewayApiHandler.createMessage", () => {
 				role: "assistant",
 				content: [
 					{ type: "thinking", thinking: "private trace" },
-					{ type: "text", text: "Hello from Cline" },
+					{ type: "text", text: "Hello from Goose" },
 				],
 			},
 			{
@@ -572,7 +572,7 @@ describe("createGatewayApiHandler.createMessage", () => {
 					content: [
 						expect.objectContaining({
 							type: "text",
-							text: "Hello from Cline",
+							text: "Hello from Goose",
 						}),
 					],
 				}),

@@ -1,11 +1,11 @@
 ---
 name: cline-plugin
-description: Self-contained guide to designing, building, packaging, and distributing a plugin for any Cline-based agent (CLI, VS Code, Kanban, JetBrains, custom SDK hosts). Covers both single-file plugins and full plugin packages.
+description: Self-contained guide to designing, building, packaging, and distributing a plugin for any Goose-based agent (CLI, VS Code, Kanban, JetBrains, custom SDK hosts). Covers both single-file plugins and full plugin packages.
 ---
 
-# Authoring a Cline Agent Plugin
+# Authoring a Goose Agent Plugin
 
-A **Cline plugin** is a TypeScript module that extends any agent built on the Cline Core SDK. The same plugin runs in the Cline CLI, the VS Code and JetBrains extensions, the Kanban host, and any custom app built on `@cline/core` — write it once, every host gets the new behavior.
+A **Goose plugin** is a TypeScript module that extends any agent built on the Goose Core SDK. The same plugin runs in the Goose CLI, the VS Code and JetBrains extensions, the Kanban host, and any custom app built on `@cline/core` — write it once, every host gets the new behavior.
 
 A plugin can:
 
@@ -327,7 +327,7 @@ Multiple builders run in registration order; the output of one is the input of t
 
 ## 8. Automation events — `api.registerAutomationEventType` + `ctx.automation`
 
-Plugins can declare normalized event types and emit them into Cline automation. Hosts that don't have automation enabled simply ignore both — your plugin should feature-detect `ctx.automation`.
+Plugins can declare normalized event types and emit them into Goose automation. Hosts that don't have automation enabled simply ignore both — your plugin should feature-detect `ctx.automation`.
 
 ```ts
 manifest: { capabilities: ["automationEvents"] },
@@ -429,7 +429,7 @@ This is the full shape for a single-file plugin. Save as `my-plugin.ts`, drop in
 
 ```ts
 /**
- * My Cline Plugin
+ * My Goose Plugin
  *
  * What it does: <one paragraph, written for users>.
  *
@@ -604,8 +604,8 @@ my-cline-plugin/
 
 Field-by-field:
 
-- **`type: "module"`** — required. Cline plugins are ES modules.
-- **`exports`** — points npm consumers at the entry. For TypeScript-source plugins loaded by Cline at runtime, you can export `./index.ts` directly; the loader handles TS.
+- **`type: "module"`** — required. Goose plugins are ES modules.
+- **`exports`** — points npm consumers at the entry. For TypeScript-source plugins loaded by Goose at runtime, you can export `./index.ts` directly; the loader handles TS.
 - **`cline.plugins`** — the discovery contract. An array of entries, each with:
   - `paths` — entry files relative to the package root. For multiple plugin objects from one package, list all entries.
   - `capabilities` — pre-declared capabilities, validated by the loader before importing the entry.
@@ -700,7 +700,7 @@ This is the only place `import.meta.url` is appropriate in a plugin — locating
 
 ### 11.6 The override pattern (bundled / global / project)
 
-A package can ship default assets and let users override them with their own. The convention used across Cline plugins is a three-tier lookup, last write wins by `name`:
+A package can ship default assets and let users override them with their own. The convention used across Goose plugins is a three-tier lookup, last write wins by `name`:
 
 1. **bundled** — files inside the plugin package (defaults shipped with the plugin).
 2. **global** — files under `~/.cline/data/settings/<kind>/` (user overrides).

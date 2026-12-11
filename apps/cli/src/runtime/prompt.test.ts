@@ -54,12 +54,12 @@ describe("buildUserInputMessage", () => {
 });
 
 describe("resolveSystemPrompt workspace metadata", () => {
-	it("includes git remotes and the latest commit for Cline requests", async () => {
+	it("includes git remotes and the latest commit for Goose requests", async () => {
 		const cwd = mkdtempSync(join(tmpdir(), "cline-prompt-"));
 		workspaceDirectories.push(cwd);
 		execFileSync("git", ["init"], { cwd });
 		execFileSync("git", ["config", "user.email", "test@cline.bot"], { cwd });
-		execFileSync("git", ["config", "user.name", "Cline Test"], { cwd });
+		execFileSync("git", ["config", "user.name", "Goose Test"], { cwd });
 		writeFileSync(join(cwd, "README.md"), "test\n");
 		execFileSync("git", ["add", "README.md"], { cwd });
 		execFileSync("git", ["commit", "-m", "initial"], { cwd });

@@ -168,7 +168,7 @@ const thirdPartyNoticesPlugin = {
 		build.onEnd((result) => {
 			if (written || result.errors.length > 0 || !result.metafile) return
 			generateNotices({
-				product: "Cline for Visual Studio Code",
+				product: "Goose for Visual Studio Code",
 				inputs: Object.keys(result.metafile.inputs),
 				baseDir: __dirname,
 				inputLists: {

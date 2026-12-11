@@ -1,9 +1,9 @@
 // CloudSessionHost — an SdkSessionHost backed by a Goose Cloud sandbox.
 //
-// A cloud session has two ids: the outer `ses-…` record owned by the Cline
+// A cloud session has two ids: the outer `ses-…` record owned by the Goose
 // Cloud control plane (what extension history and the task view use as their
 // identifier), and the canonical `tsk-…` Hub session named by the control plane. This host dials the
-// pod's Hub through the api.cline.bot WebSocket proxy with the user's Cline
+// pod's Hub through the api.cline.bot WebSocket proxy with the user's Goose
 // account token, maps outer <-> inner ids, and re-emits Hub events under the
 // outer id so the rest of the extension (session lifecycle, event coordinator,
 // message translator, chat view) works exactly as it does for local sessions.
@@ -142,7 +142,7 @@ export class CloudSessionHost implements SdkSessionHost {
 		const host = new RemoteRuntimeHost({
 			endpoint: options.socketUrl,
 			clientType: "vscode-cloud-session",
-			displayName: "Cline for VS Code (cloud session)",
+			displayName: "Goose for VS Code (cloud session)",
 			workspaceRoot,
 			cwd: workspaceRoot,
 			telemetry: options.telemetry,

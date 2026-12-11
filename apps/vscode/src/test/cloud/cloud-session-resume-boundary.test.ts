@@ -16,7 +16,7 @@ vi.mock("@/core/controller/models/refreshClineRecommendedModels", () => ({ refre
 const config = {
 	providerId: "cline",
 	modelId: "fixture-model",
-	systemPrompt: "normal Cline guidance",
+	systemPrompt: "normal Goose guidance",
 	enableTools: false,
 	enableSpawnAgent: false,
 	enableAgentTeams: false,

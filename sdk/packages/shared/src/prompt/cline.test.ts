@@ -112,7 +112,7 @@ describe("buildClineSystemPrompt mode instructions", () => {
 		expect(rulesIndex).toBeLessThan(prompt.indexOf(MODE_TAG_INSTRUCTIONS));
 	});
 
-	it("includes rich workspace metadata for the Cline backend parser", () => {
+	it("includes rich workspace metadata for the Goose backend parser", () => {
 		const metadata = JSON.stringify({
 			workspaces: {
 				"/workspace/project": {

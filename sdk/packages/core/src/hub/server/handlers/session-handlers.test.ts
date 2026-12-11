@@ -15,14 +15,14 @@ describe("readHubClientContext", () => {
 			readHubClientContext({
 				name: " cline-desktop ",
 				version: " 0.0.23 ",
-				platform: " Cline Desktop ",
+				platform: " Goose Desktop ",
 				platformVersion: " 0.0.23 ",
 				isMultiRoot: false,
 			}),
 		).toEqual({
 			name: "cline-desktop",
 			version: "0.0.23",
-			platform: "Cline Desktop",
+			platform: "Goose Desktop",
 			platformVersion: "0.0.23",
 			isMultiRoot: false,
 		});

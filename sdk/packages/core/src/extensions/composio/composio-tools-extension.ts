@@ -26,7 +26,7 @@ import {
  * multi-execute; saved desktop connection state never supplies model tools.
  * Local executions recheck account identity and beta access. Hosts supplying
  * a request callback own authentication without accessing local credentials.
- * The Cline API proxy scopes the tool-router session to the caller.
+ * The Goose API proxy scopes the tool-router session to the caller.
  */
 const COMPOSIO_TOOL_TIMEOUT_MS = 120_000;
 
@@ -44,7 +44,7 @@ function getAccountId(): string | undefined {
 }
 
 /**
- * Resolves the Cline account bearer token and API base URL for the proxy.
+ * Resolves the Goose account bearer token and API base URL for the proxy.
  * Uses the refresh-aware OAuth manager (tokens expire between launches) and
  * falls back to the persisted token on transient failures. Managers coordinate
  * single-use refresh tokens through a lock shared across processes.
@@ -92,7 +92,7 @@ async function authorizeExecution(
 			error: {
 				successful: false,
 				error:
-					"The Cline account changed. Start a new session to use connector tools.",
+					"The Goose account changed. Start a new session to use connector tools.",
 			},
 		};
 	}
@@ -110,7 +110,7 @@ async function authorizeExecution(
 			error: {
 				successful: false,
 				error:
-					"Sign in to your Cline account to use connector tools (no account token available).",
+					"Sign in to your Goose account to use connector tools (no account token available).",
 			},
 		};
 	}

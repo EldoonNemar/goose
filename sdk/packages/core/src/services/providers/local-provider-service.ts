@@ -980,7 +980,7 @@ export async function listLocalProviders(
 				const directSettings = state.providers[id]?.settings;
 				// Providers that store their credentials under another provider
 				// (ClinePass signs in as "cline") are enabled whenever that
-				// provider is: one Cline sign-in configures both, so both must
+				// provider is: one Goose sign-in configures both, so both must
 				// show wherever `enabled` gates a picker.
 				const storageProviderId = getProviderAuthHandler(id)?.storageProviderId;
 				const sharedSettings =

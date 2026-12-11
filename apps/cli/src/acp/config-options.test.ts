@@ -21,7 +21,7 @@ const providerModels = {
 };
 
 const providerOptions = [
-	{ value: "cline", name: "Cline" },
+	{ value: "cline", name: "Goose" },
 	{ value: "openrouter", name: "OpenRouter" },
 ];
 

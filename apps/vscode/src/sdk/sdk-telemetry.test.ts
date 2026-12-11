@@ -147,7 +147,7 @@ describe("VscodeTelemetryPolicyService", () => {
 		expect(handle.telemetry.capture).not.toHaveBeenCalled()
 	})
 
-	it("allows ordinary events when host telemetry is enabled and Cline telemetry is not disabled", async () => {
+	it("allows ordinary events when host telemetry is enabled and Goose telemetry is not disabled", async () => {
 		const handle = createHandle()
 		const service = new VscodeTelemetryPolicyService(handle)
 		await settlePromises()
@@ -157,7 +157,7 @@ describe("VscodeTelemetryPolicyService", () => {
 		expect(handle.telemetry.capture).toHaveBeenCalledWith({ event: "session.started", properties: { sessionId: "s1" } })
 	})
 
-	it("drops ordinary and required events when Cline telemetry is disabled", async () => {
+	it("drops ordinary and required events when Goose telemetry is disabled", async () => {
 		telemetryState.clineTelemetrySetting = "disabled"
 		const handle = createHandle()
 		const service = new VscodeTelemetryPolicyService(handle)
@@ -200,7 +200,7 @@ describe("VscodeTelemetryPolicyService", () => {
 		expect(handle.telemetry.capture).toHaveBeenCalledTimes(1)
 	})
 
-	it("drops ordinary and required metrics when Cline telemetry is disabled", async () => {
+	it("drops ordinary and required metrics when Goose telemetry is disabled", async () => {
 		telemetryState.clineTelemetrySetting = "disabled"
 		const handle = createHandle()
 		const service = new VscodeTelemetryPolicyService(handle)
@@ -216,7 +216,7 @@ describe("VscodeTelemetryPolicyService", () => {
 		telemetryState.hostVersion = {
 			platform: "IntelliJ IDEA Ultimate",
 			version: "2026.1.1",
-			clineType: "Cline for JetBrains",
+			clineType: "Goose for JetBrains",
 			clineVersion: "1.1.61",
 		}
 		const handle = createHandle()
@@ -227,7 +227,7 @@ describe("VscodeTelemetryPolicyService", () => {
 
 		expect(handle.telemetry.updateMetadata).toHaveBeenCalledWith({
 			host_plugin_version: "1.1.61",
-			cline_type: "Cline for JetBrains",
+			cline_type: "Goose for JetBrains",
 			platform: "IntelliJ IDEA Ultimate",
 			platform_version: "2026.1.1",
 		})

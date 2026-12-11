@@ -62,7 +62,7 @@ describe("cline-pass-errors", () => {
 			getCliClinePassLimitMessage(raw),
 		);
 		expect(formatCliErrorMessage(new Error(raw))).toContain(
-			"Switch to Cline usage-based billing",
+			"Switch to Goose usage-based billing",
 		);
 		expect(formatCliErrorMessage(new Error(raw))).toContain("--provider cline");
 	});

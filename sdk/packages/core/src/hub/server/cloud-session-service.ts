@@ -187,7 +187,7 @@ export interface HubCloudSessionServiceOptions {
 }
 
 /**
- * Identifies the stored Cline credentials for in-memory comparison only;
+ * Identifies the stored Goose credentials for in-memory comparison only;
  * never serialized or logged.
  */
 function credentialFingerprint(
@@ -344,7 +344,7 @@ export class HubCloudSessionService {
 		// the stored credentials (sign-in, sign-out, rotation) clears it.
 		let rejectedCredentials: string | undefined;
 		const getAuthToken = async () => {
-			if (!this.isCurrentScope(scope)) throw new Error("Cline account changed");
+			if (!this.isCurrentScope(scope)) throw new Error("Goose account changed");
 			const credentials = credentialFingerprint(
 				this.settings.getProviderSettings("cline"),
 			);
@@ -364,7 +364,7 @@ export class HubCloudSessionService {
 				// user.auth_logged_out by the refresh path. Not a soft failure.
 				rejectedCredentials = credentials;
 				if (!this.isCurrentScope(scope))
-					throw new Error("Cline account changed");
+					throw new Error("Goose account changed");
 				return undefined;
 			}
 			if (!token) {
@@ -382,7 +382,7 @@ export class HubCloudSessionService {
 					errorCode: "hub_cloud_refresh_failed_no_fallback_token",
 				});
 			}
-			if (!this.isCurrentScope(scope)) throw new Error("Cline account changed");
+			if (!this.isCurrentScope(scope)) throw new Error("Goose account changed");
 			return token;
 		};
 		const account = new ClineAccountService({ apiBaseUrl, getAuthToken });
@@ -398,7 +398,7 @@ export class HubCloudSessionService {
 			clientIdentity: {
 				prefix: "hub-cloud",
 				type: "hub-cloud",
-				displayName: "Cline Hub cloud session",
+				displayName: "Goose Hub cloud session",
 				source: "desktop",
 			},
 			lateCreateDisposition: "preserve",
@@ -506,7 +506,7 @@ export class HubCloudSessionService {
 						);
 			this.checkScope();
 			if (this.controller !== controller)
-				throw new Error("Cline account changed during cloud operation");
+				throw new Error("Goose account changed during cloud operation");
 			return {
 				serviceId: this.serviceId,
 				revision: this.revision,
@@ -533,7 +533,7 @@ export class HubCloudSessionService {
 		const assertCurrent = () => {
 			this.checkScope();
 			if (this.closed || this.controller !== controller)
-				throw new Error("Cline account changed during cloud publication");
+				throw new Error("Goose account changed during cloud publication");
 		};
 		const result = Promise.resolve()
 			.then(() => publishCloudHandoff({ controller, input, assertCurrent }))

@@ -1,6 +1,6 @@
-# Cline SDK Examples
+# Goose SDK Examples
 
-Learn how to build with the Cline SDK through practical, runnable examples.
+Learn how to build with the Goose SDK through practical, runnable examples.
 
 ## 📁 Plugin, Hook, and Automation Examples
 
@@ -185,7 +185,7 @@ Current SDK layering:
 
 ## 📖 Documentation
 
-- [Cline SDK README](../packages/README.md)
+- [Goose SDK README](../packages/README.md)
 - [Architecture Guide](../ARCHITECTURE.md)
 - [Individual Package Docs](../packages/)
 

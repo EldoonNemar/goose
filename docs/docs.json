@@ -1,7 +1,7 @@
 {
 	"$schema": "https://mintlify.com/docs.json",
 	"theme": "mint",
-	"name": "Cline",
+	"name": "Goose",
 	"description": "AI-powered coding agent for complex work",
 	"colors": {
 		"primary": "#9D4EDD",
@@ -50,14 +50,14 @@
 		],
 		"primary": {
 			"type": "button",
-			"label": "Install Cline",
+			"label": "Install Goose",
 			"href": "https://cline.bot/install?utm_source=website&utm_medium=header"
 		}
 	},
 	"navigation": {
 		"tabs": [
 			{
-				"tab": "Cline",
+				"tab": "Goose",
 				"icon": "robot",
 				"groups": [
 					{
@@ -106,7 +106,7 @@
 						"group": "Usage",
 						"pages": [
 							{
-								"group": "Cline Desktop",
+								"group": "Goose Desktop",
 								"pages": [
 									"usage/cline-desktop",
 									"usage/cline-desktop-ssh",
@@ -315,7 +315,7 @@
 								]
 							},
 							{
-								"group": "Control Other Cline Features",
+								"group": "Control Other Goose Features",
 								"pages": [
 									"enterprise-solutions/configuration/infrastructure-configuration/control-other-cline-features/yolo-mode",
 									"enterprise-solutions/configuration/infrastructure-configuration/control-other-cline-features/mcp-server-controls"
@@ -342,7 +342,7 @@
 				"icon": "code",
 				"groups": [
 					{
-						"group": "Cline API",
+						"group": "Goose API",
 						"pages": [
 							"api/overview",
 							"api/getting-started",
@@ -1140,6 +1140,6 @@
 		}
 	],
 	"search": {
-		"prompt": "Search Cline documentation..."
+		"prompt": "Search Goose documentation..."
 	}
 }

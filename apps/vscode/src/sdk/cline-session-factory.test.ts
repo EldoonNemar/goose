@@ -166,7 +166,7 @@ function makeBaseConfig(overrides: Partial<CoreSessionConfig> = {}): CoreSession
 // ---------------------------------------------------------------------------
 
 describe("getDefaultModelIdForProvider", () => {
-	it("uses the SDK provider catalog for the Cline default model", () => {
+	it("uses the SDK provider catalog for the Goose default model", () => {
 		expect(getDefaultModelIdForProvider("cline")).toBe(
 			LlmsModels.MODEL_COLLECTIONS_BY_PROVIDER_ID.cline.provider.defaultModelId,
 		)
@@ -493,7 +493,7 @@ describe("normalizeProviderReasoningSettings", () => {
 // ---------------------------------------------------------------------------
 
 describe("buildSessionConfig", () => {
-	it("resolves Cline OAuth credentials after defaulting to the Cline provider", async () => {
+	it("resolves Goose OAuth credentials after defaulting to the Goose provider", async () => {
 		mocks.stateManager.getApiConfiguration.mockReturnValue({} as any)
 		mocks.providerSettingsManager.getProviderSettings.mockReturnValue({
 			provider: "cline",
@@ -511,7 +511,7 @@ describe("buildSessionConfig", () => {
 		expect(config.systemPrompt).toContain(JSON.stringify("/tmp/workspace"))
 	})
 
-	it("resolves ClinePass from the shared Cline OAuth credentials", async () => {
+	it("resolves ClinePass from the shared Goose OAuth credentials", async () => {
 		mocks.providerSettingsManager.getProviderSettings.mockImplementation((providerId?: string) => {
 			if (providerId !== "cline") {
 				return undefined
@@ -543,7 +543,7 @@ describe("buildSessionConfig", () => {
 		expect(mocks.providerSettingsManager.getProviderSettings).not.toHaveBeenCalled()
 	})
 
-	it("preserves explicit Cline API keys from state before OAuth storage", () => {
+	it("preserves explicit Goose API keys from state before OAuth storage", () => {
 		mocks.providerSettingsManager.getProviderSettings.mockReturnValue({
 			provider: "cline",
 			auth: { accessToken: "workos:stored-token" },

@@ -98,7 +98,7 @@ export class ClineError extends Error {
 	readonly _error: ErrorDetails
 
 	// Error details per providers:
-	// Cline: error?.error
+	// Goose: error?.error
 	// Ollama: error?.cause
 	// tbc
 	constructor(

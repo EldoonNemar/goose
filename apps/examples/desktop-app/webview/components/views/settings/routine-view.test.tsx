@@ -139,7 +139,7 @@ describe("schedule execution updates", () => {
 		await mount();
 		expect(container.textContent).toContain("pending");
 		const error =
-			"Unauthorized: Re-authenticate your Cline account.\nRequest ID: example";
+			"Unauthorized: Re-authenticate your Goose account.\nRequest ID: example";
 		invoke.mockResolvedValue(overview("failed", error));
 
 		await act(async () => handlers.get("schedule.execution_failed")?.());

@@ -13,7 +13,7 @@
 	--cline-ui-switch-on-background: var(--primary);
 	--cline-ui-switch-on-hover-background: var(--primary-emphasis);
 	--cline-ui-switch-on-thumb-background: var(--primary-foreground);
-	/* Preserve the geometry at Cline's default 15px root while allowing UI scaling. */
+	/* Preserve the geometry at Goose's default 15px root while allowing UI scaling. */
 	--cline-ui-switch-width: 2.2rem;
 	--cline-ui-switch-height: 1.2rem;
 	--cline-ui-switch-padding: 0.16rem;

@@ -159,7 +159,7 @@ describe("normalizeReasoningRequest", () => {
 		).toBeUndefined();
 	});
 
-	it("ignores Cline Fable's advertised off control because backend reasoning is mandatory", () => {
+	it("ignores Goose Fable's advertised off control because backend reasoning is mandatory", () => {
 		const controls: ModelReasoningOption[] = [
 			{ type: "toggle" },
 			{ type: "effort", values: ["low", "medium", "high", "xhigh"] },

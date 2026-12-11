@@ -87,7 +87,7 @@ export const DEFAULT_MERMAID_CONFIG: MermaidConfig =
  * downloads, themed PNGs) register `createMermaidRenderer` from
  * `@cline/ui/components/mermaid-block` instead.
  *
- * The default config is resolved from the live Cline design tokens at render
+ * The default config is resolved from the live Goose design tokens at render
  * time (falling back to the palette without a DOM) and re-applied when the
  * resolved theme changes; configs supplied through `getMermaid(config)` layer
  * on top, with `securityLevel` always forced to `strict`.

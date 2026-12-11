@@ -1,10 +1,10 @@
 ---
-description: Development reference for the Cline SDK workspace.
+description: Development reference for the Goose SDK workspace.
 globs: "*.ts,*.tsx,*.js,*.jsx,*.json,*.md"
 alwaysApply: true
 ---
 
-# Cline SDK — Development Reference
+# Goose SDK — Development Reference
 
 Quick-reference for active development. For onboarding, workspace setup, publishing, and detailed workflow see [CONTRIBUTING.md](./CONTRIBUTING.md). For architecture and runtime flows see [ARCHITECTURE.md](./ARCHITECTURE.md). For API details see [DOC.md](./DOC.md).
 

@@ -42,7 +42,7 @@ const DEFAULT_HTTP_MCP_REDIRECT_URL = "http://127.0.0.1:1456/mcp/oauth/callback"
 
 /**
  * Ports the local OAuth callback server may bind. The first three match the
- * @cline/core defaults; extras tolerate concurrent flows from other Cline
+ * @cline/core defaults; extras tolerate concurrent flows from other Goose
  * processes (CLI, another extension window) holding a port.
  */
 const MCP_OAUTH_CALLBACK_PORTS = [1456, 1457, 1458, 1459, 1460, 1461]
@@ -111,7 +111,7 @@ class ClineOAuthClientProvider implements OAuthClientProvider {
 			token_endpoint_auth_method: "none",
 			grant_types: ["authorization_code", "refresh_token"],
 			response_types: ["code"],
-			client_name: "Cline",
+			client_name: "Goose",
 		}
 	}
 
@@ -251,7 +251,7 @@ export class McpOAuthManager {
 			const result = await authorizeMcpServerOAuth({
 				serverName,
 				filePath: settingsPath,
-				clientName: "Cline",
+				clientName: "Goose",
 				fetch,
 				openUrl: (url) => openExternal(url),
 				callbackPorts: MCP_OAUTH_CALLBACK_PORTS,

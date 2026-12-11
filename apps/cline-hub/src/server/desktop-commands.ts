@@ -77,7 +77,7 @@ async function resolveHubClineAccountAuthToken(input: {
 	});
 	if (!nextCredentials) {
 		throw new Error(
-			"Cline account requires re-authentication. Run cline auth cline.",
+			"Goose account requires re-authentication. Run cline auth cline.",
 		);
 	}
 
@@ -186,7 +186,7 @@ export async function handleDesktopCommand(
 			apiBaseUrl,
 		});
 		if (!authToken) {
-			throw new Error("No Cline account auth token found");
+			throw new Error("No Goose account auth token found");
 		}
 		const accountService = new ClineAccountService({
 			apiBaseUrl,

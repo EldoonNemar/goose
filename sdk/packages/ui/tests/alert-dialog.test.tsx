@@ -332,8 +332,8 @@ describe("AlertDialog", () => {
 		const props: AlertDialogProps = {
 			open: true,
 			onOpenChange,
-			title: "Cline Hub update required",
-			description: "Choose whether to update the Hub or quit Cline.",
+			title: "Goose Hub update required",
+			description: "Choose whether to update the Hub or quit Goose.",
 			confirmLabel: "Update Now",
 			onConfirm: vi.fn(),
 		};

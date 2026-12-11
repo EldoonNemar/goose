@@ -8,7 +8,7 @@
 				"headers": {
 					"originator": "cline-live-test",
 					"session_id": "llms-live-openai-codex",
-					"User-Agent": "Cline/live-test"
+					"User-Agent": "Goose/live-test"
 				}
 			},
 			"expectations": {

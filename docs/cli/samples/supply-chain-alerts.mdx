@@ -1,6 +1,6 @@
 ---
 title: "Supply-Chain Scan Alerts"
-description: "Schedule the Cline CLI to scan your machine for compromised packages with Bumblebee and text you on Telegram when it finds one."
+description: "Schedule the Goose CLI to scan your machine for compromised packages with Bumblebee and text you on Telegram when it finds one."
 ---
 
 npm worms like Shai-Hulud spread through install scripts: the moment you run `npm install`, a `preinstall` hook executes and steals your npm, GitHub, AWS, and SSH credentials. New campaigns are reported almost every week.
@@ -8,14 +8,14 @@ npm worms like Shai-Hulud spread through install scripts: the moment you run `np
 This guide wires three pieces together so your machine checks itself automatically and pings your phone only when it matters:
 
 - [Bumblebee](https://github.com/perplexityai/bumblebee), Perplexity's open-source, read-only supply-chain scanner. It maintains catalogs of recent campaigns and checks whether any compromised package or version is present on disk.
-- The Cline CLI scheduler, which runs an agent on a cron schedule.
-- The Cline CLI Telegram connector, which delivers the result to a chat.
+- The Goose CLI scheduler, which runs an agent on a cron schedule.
+- The Goose CLI Telegram connector, which delivers the result to a chat.
 
-The end result: every morning, a Cline agent pulls the latest threat intelligence, runs a read-only scan, and texts you a green check if you are clean or a red alert with details if you are exposed.
+The end result: every morning, a Goose agent pulls the latest threat intelligence, runs a read-only scan, and texts you a green check if you are clean or a red alert with details if you are exposed.
 
 ```mermaid
 flowchart TD
-    cron["cline schedule (daily)"] --> agent["Cline agent"]
+    cron["cline schedule (daily)"] --> agent["Goose agent"]
     agent --> pull["git pull (latest catalogs)"]
     agent --> scan["bumblebee scan (read-only)"]
     scan --> q{"any findings?"}
@@ -50,12 +50,12 @@ Read the announcement: [Perplexity is open-sourcing Bumblebee](https://www.perpl
 
 ## Prerequisites
 
-- Node.js 22 or newer (for the Cline CLI).
+- Node.js 22 or newer (for the Goose CLI).
 - Go 1.22 or newer (to build Bumblebee).
 - A Telegram account.
-- An AI provider key, or a Cline account.
+- An AI provider key, or a Goose account.
 
-## 1. Install the Cline CLI
+## 1. Install the Goose CLI
 
 ```bash
 npm install -g cline

@@ -1,6 +1,6 @@
 # `@cline/ui`
 
-Shared visual foundations and reusable React presentation primitives for Cline
+Shared visual foundations and reusable React presentation primitives for Goose
 web products. The package lets teams adopt the same semantic theme and agent
 chat language without adopting another product's routes, state, or runtime.
 
@@ -26,7 +26,7 @@ Use `@cline/ui@nightly` only for deliberate previews. Monorepo consumers use
 | --- | --- | --- |
 | `@cline/ui` | Reusable React primitives exported from [`components/index.ts`](./components/index.ts) | React 18.3 or 19 and Tailwind v4 |
 | `@cline/ui/components.css` | Styles, namespaced Tailwind mappings, and source registration for the root React primitives | Tailwind v4 and theme tokens |
-| `@cline/ui/theme/palette.css` | Cline-owned light/dark solid and alpha color scales | CSS |
+| `@cline/ui/theme/palette.css` | Goose-owned light/dark solid and alpha color scales | CSS |
 | `@cline/ui/theme/tokens.css` | Light/dark custom properties only | CSS |
 | `@cline/ui/theme/scoped-tokens.css` | Light/dark custom properties scoped to `.cline-ui-theme` | CSS |
 | `@cline/ui/theme/theme.css` | Tailwind v4 semantic mapping and dark variant | Tailwind v4 |
@@ -125,7 +125,7 @@ appearance; explicit `disabled` keeps the unavailable appearance.
 `AgentHeroHeading` renders the shared cycling “What would you like to …?”
 welcome heading and respects reduced-motion preferences.
 
-`AgentWelcomeHero` renders the interactive Cline bot and grid used on agent
+`AgentWelcomeHero` renders the interactive Goose bot and grid used on agent
 welcome surfaces. It supports bot-only and grid-only compositions and becomes
 static when reduced motion is requested.
 
@@ -197,16 +197,16 @@ For an embedded surface, import scoped tokens and optional Markdown styles:
 Dark values activate when `.dark` is on the wrapper or an ancestor.
 
 Embedded hosts should not import `@cline/ui/theme/theme.css`; it intentionally
-maps generic Tailwind names such as `bg-background` for Cline-owned surfaces.
+maps generic Tailwind names such as `bg-background` for Goose-owned surfaces.
 
 The theme follows the standard shadcn semantic contract (`--background`,
 `--foreground`, `--card`, `--primary`, `--border`, `--ring`, charts, and
 sidebar surfaces) and Tailwind theme names. This means shadcn components and
-normal Tailwind utilities inherit Cline defaults without custom adapters.
+normal Tailwind utilities inherit Goose defaults without custom adapters.
 
 Theme authors work through three layers:
 
-1. Cline-owned 12-step solid and alpha palettes: Slate as `--neutral-*`,
+1. Goose-owned 12-step solid and alpha palettes: Slate as `--neutral-*`,
    Iris as `--accent-*`, Vermilion as `--error-*`, Emerald as `--success-*`, Amber
    as `--warning-*`, and Sky as `--info-*`.
 2. Readable visual roles such as `--surface-1`, `--text-2`, `--border-1`, and
@@ -219,7 +219,7 @@ Tailwind exposes the role and compatibility layers, but intentionally does not
 register every raw palette step. Brand artwork may use the separate
 `--brand-*` colors.
 
-Iris, Vermilion, and Emerald use Cline brand OKLCH scales. Neutral scales
+Iris, Vermilion, and Emerald use Goose brand OKLCH scales. Neutral scales
 began with Radix Colors 3.0.0 under the included MIT license. Solid colors are
 authored; alpha counterparts are generated to reproduce those colors over each
 mode's `--neutral-1` within 3/255 per sRGB channel. This equivalence applies over
@@ -369,13 +369,13 @@ bun -F @cline/ui storybook -- --host 0.0.0.0 --port 3490 --exact-port
 The catalog includes the theme foundations and representative agent-chat
 states in light, dark, desktop, and narrow viewports.
 
-Storybook currently runs from a Cline monorepo checkout. It is not hosted or
+Storybook currently runs from a Goose monorepo checkout. It is not hosted or
 included in the npm package; deployment can be added once the catalog and
 ownership model settle.
 
 ## Layering and compatibility
 
-- Import the Cline theme after Tailwind so its default typography values win.
+- Import the Goose theme after Tailwind so its default typography values win.
 - Import `components/markdown.css` after either token entry point.
 - Import `agent-chat.css` after theme tokens.
 - Override `:root` or `.dark` after package imports for deliberate product

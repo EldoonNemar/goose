@@ -66,7 +66,7 @@ let extensionTelemetryHandle:
 	| undefined;
 
 export function activate(context: vscode.ExtensionContext): void {
-	const outputChannel = vscode.window.createOutputChannel("Cline");
+	const outputChannel = vscode.window.createOutputChannel("Goose");
 	extensionTelemetryHandle = createVscodeTelemetry({
 		extensionVersion: version,
 		clineType: displayName,
@@ -89,7 +89,7 @@ export function activate(context: vscode.ExtensionContext): void {
 		vscode.commands.registerCommand("clineVscode.openChat", () => {
 			const panel = vscode.window.createWebviewPanel(
 				"clineChat",
-				"Cline Chat",
+				"Goose Chat",
 				vscode.ViewColumn.One,
 				{
 					enableScripts: true,
@@ -323,7 +323,7 @@ function createVsCodeTerminalTool(defaultCwd: string): AgentTool {
 				throw new Error("command is required.");
 			}
 			const terminal = vscode.window.createTerminal({
-				name: "Cline",
+				name: "Goose",
 				cwd: cwd || defaultCwd,
 			});
 			terminal.show(true);
@@ -742,7 +742,7 @@ class CoreChatWebviewController implements vscode.Disposable {
 		try {
 			await this.ensureHub();
 			await this.getSessionHost();
-			await this.post({ type: "status", text: "Cline is Ready" });
+			await this.post({ type: "status", text: "Goose is Ready" });
 			const defaults = this.resolveWorkspaceDefaults();
 			await this.post({ type: "defaults", defaults });
 			await this.loadProviders(defaults.provider);

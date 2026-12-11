@@ -397,7 +397,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 				<div className="flex flex-wrap items-center gap-2">
 					{row.installed && (!row.inUse || contextWindow !== row.contextWindow) ? (
 						<Button disabled={!!action} onClick={() => void switchToModel(row)} size="sm" type="button">
-							{action === "using" ? "Switching…" : row.inUse ? "Apply context length" : "Use with Cline"}
+							{action === "using" ? "Switching…" : row.inUse ? "Apply context length" : "Use with Goose"}
 						</Button>
 					) : null}
 					{row.installed ? (
@@ -478,7 +478,7 @@ const LocalModelsSection = ({ renderSectionHeader }: LocalModelsSectionProps) =>
 			<Section className="gap-3.5 pb-5">
 				<div className="text-xs text-description">
 					Run models on your own machine with Ollama or LM Studio. Download one, then choose{" "}
-					<span className="font-medium text-foreground">Use with Cline</span> to switch Cline to it with the right
+					<span className="font-medium text-foreground">Use with Goose</span> to switch Goose to it with the right
 					settings.
 				</div>
 

@@ -500,7 +500,7 @@ const MISTAKE_LIMIT_DETAIL_MAX_CHARS = 600;
  * how to proceed. Without a decision callback the default is "stop", which
  * reaches the webview as a plain aborted turn: indistinguishable from the
  * user pressing Stop, with no explanation. A model stuck re-issuing the same
- * failing tool call therefore looked like Cline randomly gave up mid-task.
+ * failing tool call therefore looked like Goose randomly gave up mid-task.
  * Route the decision through the existing ask-question channel instead so
  * the user sees what went wrong and can choose.
  *
@@ -529,9 +529,9 @@ export function createDesktopMistakeLimitPrompt(
 				? `${detail.slice(0, MISTAKE_LIMIT_DETAIL_MAX_CHARS)}…`
 				: detail;
 		const question = [
-			"Cline detected repeated mistakes or tool calls and needs your guidance.",
+			"Goose detected repeated mistakes or tool calls and needs your guidance.",
 			truncatedDetail ? `Latest: ${truncatedDetail}` : "",
-			"How should Cline continue?",
+			"How should Goose continue?",
 		]
 			.filter((line) => line.length > 0)
 			.join("\n");
@@ -699,7 +699,7 @@ function buildCoreSessionConfig(
 			: readPositiveInteger(
 					config.thinkingBudgetTokens ?? config.thinking_budget_tokens,
 				);
-	// Shared global settings (file-backed, written by any Cline app) drive the
+	// Shared global settings (file-backed, written by any Goose app) drive the
 	// per-session execution limits. Read once per session build; the values are
 	// optional so an unset setting falls through to Core's defaults.
 	const globalSettings = readGlobalSettings();
@@ -1437,7 +1437,7 @@ async function rebuildSessionForProviderChange(
 const HUB_RECONNECT_WINDOW_MS = 60_000;
 const HUB_RECONNECT_MAX_DELAY_MS = 5_000;
 const HUB_INTERRUPTED_TEXT =
-	"Interrupted: Cline Hub restarted. Send your message again to continue.";
+	"Interrupted: Goose Hub restarted. Send your message again to continue.";
 
 // Reconnect loops in flight, so stop/abort/reset can end them before they
 // rebuild a session the user has since walked away from.
@@ -1532,7 +1532,7 @@ async function reconnectSessionAfterHubLoss(
 		ctx,
 		sessionId,
 		"started",
-		"Cline Hub connection lost; reconnecting",
+		"Goose Hub connection lost; reconnecting",
 	);
 	const completion = Promise.resolve(existing?.completion)
 		.catch(() => undefined)
@@ -1560,8 +1560,8 @@ async function reconnectSessionAfterHubLoss(
 					sessionId,
 					"finished",
 					result === "failed"
-						? "Cline Hub reconnect gave up"
-						: "Cline Hub reconnected",
+						? "Goose Hub reconnect gave up"
+						: "Goose Hub reconnected",
 				);
 			return result;
 		},

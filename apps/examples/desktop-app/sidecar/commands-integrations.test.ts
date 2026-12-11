@@ -133,7 +133,7 @@ describe("resolveGitHubInstallUrl", () => {
 		expect(url.origin + url.pathname).toBe(
 			"https://api.example.com/api/v1/integrations/github/install",
 		);
-		// The post-install browser hop must land on the Cline dashboard.
+		// The post-install browser hop must land on the Goose dashboard.
 		expect(url.searchParams.get("redirect")).toBe(
 			"https://app.example.com/dashboard/integrations",
 		);
@@ -232,7 +232,7 @@ describe("cline_integrations command auth states", () => {
 		expect(capture).not.toHaveBeenCalled();
 	});
 
-	it("calls the Cline API with the resolved fresh token when signed in", async () => {
+	it("calls the Goose API with the resolved fresh token when signed in", async () => {
 		const { ctx } = createContext();
 		resolveProviderApiKeyMock.mockResolvedValue({
 			apiKey: "fresh-token",
@@ -274,7 +274,7 @@ describe("cline_integrations command auth states", () => {
 			handleCommand(ctx, "cline_integrations", {
 				operation: "dropIntegrations",
 			}),
-		).rejects.toThrow("Unsupported Cline integrations operation");
+		).rejects.toThrow("Unsupported Goose integrations operation");
 		expect(fetchMock).not.toHaveBeenCalled();
 	});
 });

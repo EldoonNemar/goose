@@ -1,11 +1,11 @@
 ---
 title: "Authorization"
-description: "Authenticate with Cline and choose your first AI model"
+description: "Authenticate with Goose and choose your first AI model"
 ---
 
-Cline connects to AI models through a **provider**. You have three common paths:
+Goose connects to AI models through a **provider**. You have three common paths:
 
-- **Cline (usage-billing)** (recommended): sign in with Google/GitHub/email, no API key setup.
+- **Goose (usage-billing)** (recommended): sign in with Google/GitHub/email, no API key setup.
 - **ClinePass**: a $9.99/month subscription provider that offers 2-5x the usage on popular open coding models compared to standard API rate.
 - **Bring Your Own Key (BYOK)**: use your own provider credentials (cloud or local runtimes).
 
@@ -17,8 +17,8 @@ Cline connects to AI models through a **provider**. You have three common paths:
 ## IDE Setup
 
 <Steps>
-  <Step title="Open Cline Settings">
-    Click the settings icon (⚙️) in the Cline panel.
+  <Step title="Open Goose Settings">
+    Click the settings icon (⚙️) in the Goose panel.
   </Step>
 
   <Step title="Select Provider">
@@ -26,7 +26,7 @@ Cline connects to AI models through a **provider**. You have three common paths:
   </Step>
 
   <Step title="Authenticate">
-    - **Cline (usage-billing):** Click **Sign In** and complete OAuth.
+    - **Goose (usage-billing):** Click **Sign In** and complete OAuth.
     - **ClinePass:** Select **ClinePass**, click **Sign In**, and subscribe if prompted.
     - **BYOK cloud provider:** Paste your API key into the **API Key** field.
     - **Local runtime (Ollama/LM Studio):** no key needed; ensure runtime is running.
@@ -39,13 +39,13 @@ Cline connects to AI models through a **provider**. You have three common paths:
 
 ## Provider Options
 
-### Cline (usage-billing)
+### Goose (usage-billing)
 
 - One sign-in, no key management
 - Built-in billing and free model options
 - Access to multiple providers from one account
 
-Add credits in Cline settings or at [app.cline.bot/dashboard](https://app.cline.bot/dashboard).
+Add credits in Goose settings or at [app.cline.bot/dashboard](https://app.cline.bot/dashboard).
 
 ### ClinePass
 
@@ -53,7 +53,7 @@ Add credits in Cline settings or at [app.cline.bot/dashboard](https://app.cline.
 - 2-5x the usage on popular open coding models compared to standard API rate
 - Curated open coding models including GLM, Kimi, DeepSeek, and MiMo
 
-Subscribe from the [ClinePass dashboard](https://app.cline.bot/dashboard/subscription?personal=true), then select **ClinePass** as your provider in Cline. See the [ClinePass guide](/getting-started/clinepass) for included models and reference pricing.
+Subscribe from the [ClinePass dashboard](https://app.cline.bot/dashboard/subscription?personal=true), then select **ClinePass** as your provider in Goose. See the [ClinePass guide](/getting-started/clinepass) for included models and reference pricing.
 
 ### BYOK (cloud + local)
 
@@ -97,6 +97,6 @@ Runs the same auth flow as IDE setup.
 | Issue | Fix |
 |-------|-----|
 | "Unauthorized: Please sign in" | Session expired. Click **Sign In** to re-authenticate. |
-| Browser doesn't open | Check default browser settings. Copy the URL from the Cline output panel manually. |
+| Browser doesn't open | Check default browser settings. Copy the URL from the Goose output panel manually. |
 | Frequent re-authentication | Check org security policies. Ensure you're not clearing IDE secrets. Try a full sign-out/sign-in. |
 | Can't access organization | Verify membership at [app.cline.bot](https://app.cline.bot). Ask your admin about permissions. Sign out and back in. |

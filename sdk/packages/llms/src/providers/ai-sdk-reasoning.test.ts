@@ -189,7 +189,7 @@ describe("resolvePortableReasoning against an advertised effort ladder", () => {
 		).toBe(expected);
 	});
 
-	it("snaps for the Cline gateway adapter too", () => {
+	it("snaps for the Goose gateway adapter too", () => {
 		expect(
 			resolvePortableReasoning(
 				{ ...request({ effort: "minimal" }), providerId: "cline" },

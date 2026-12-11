@@ -186,7 +186,7 @@ export class CloudQueueUnconfirmedError extends CloudSessionError {
 	constructor() {
 		super(
 			"request_failed",
-			"The connection was interrupted and Cline could not confirm whether this message was queued. Check the cloud session before resending it.",
+			"The connection was interrupted and Goose could not confirm whether this message was queued. Check the cloud session before resending it.",
 		);
 		this.name = "CloudQueueUnconfirmedError";
 	}
@@ -1311,7 +1311,7 @@ export class CloudSessionController {
 				);
 			}
 			throw new Error(
-				"Cline account changed while the cloud session was starting",
+				"Goose account changed while the cloud session was starting",
 			);
 		}
 		const record: CloudSessionRecord = {
@@ -1677,7 +1677,7 @@ export class CloudSessionController {
 				if (delivery === "steer") {
 					throw new CloudSessionError(
 						"request_failed",
-						"Cline could not confirm whether this message was accepted. Check the cloud session before resending it.",
+						"Goose could not confirm whether this message was accepted. Check the cloud session before resending it.",
 					);
 				}
 				const promptOccurrencesAfterRecovery = countPromptOccurrences(
@@ -1688,7 +1688,7 @@ export class CloudSessionController {
 				if (promptOccurrencesAfterRecovery <= promptOccurrencesBeforeSend) {
 					throw new CloudSessionError(
 						"request_failed",
-						"Cline could not confirm whether this message was accepted. Check the cloud session before resending it.",
+						"Goose could not confirm whether this message was accepted. Check the cloud session before resending it.",
 					);
 				}
 				return {
@@ -2575,7 +2575,7 @@ export class CloudSessionController {
 				clientId: `${this.options.clientIdentity?.prefix ?? "cloud"}-${outerSessionId}-${randomUUID()}`,
 				clientType: this.options.clientIdentity?.type ?? "cloud-client",
 				displayName:
-					this.options.clientIdentity?.displayName ?? "Cline cloud session",
+					this.options.clientIdentity?.displayName ?? "Goose cloud session",
 				workspaceRoot: CLOUD_WORKSPACE_ROOT,
 				cwd: CLOUD_WORKSPACE_ROOT,
 				resolveConnectionHeaders: async () => {
@@ -2623,7 +2623,7 @@ export class CloudSessionController {
 					if (!token?.trim()) {
 						throw new CloudSessionError(
 							"authentication_required",
-							"Sign in to Cline to reconnect this cloud session.",
+							"Sign in to Goose to reconnect this cloud session.",
 						);
 					}
 					assertCurrent();
@@ -2881,7 +2881,7 @@ export class CloudSessionController {
 		) {
 			throw new CloudSessionError(
 				"request_failed",
-				"This cloud workspace already contains another conversation. Open it in Cline Cloud or delete it before retrying the handoff.",
+				"This cloud workspace already contains another conversation. Open it in Goose Cloud or delete it before retrying the handoff.",
 			);
 		}
 	}
@@ -2946,7 +2946,7 @@ export class CloudSessionController {
 		) {
 			throw new CloudSessionError(
 				"request_failed",
-				"This cloud workspace already contains another conversation. Open it in Cline Cloud or delete it before retrying the handoff.",
+				"This cloud workspace already contains another conversation. Open it in Goose Cloud or delete it before retrying the handoff.",
 			);
 		}
 		connection.innerSessionId = innerSessionId;

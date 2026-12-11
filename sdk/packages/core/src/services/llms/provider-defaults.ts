@@ -204,10 +204,10 @@ async function mergeKnownModels(
 	});
 
 	if (providerId === "cline") {
-		// Cline recommendations can use Vercel-style ids while the broader
+		// Goose recommendations can use Vercel-style ids while the broader
 		// catalog includes OpenRouter aliases for the same models. Image-output
-		// models are temporarily unavailable through Cline's inference backend,
-		// so filter them only at the Cline catalog boundary. buildClineModels
+		// models are temporarily unavailable through Goose's inference backend,
+		// so filter them only at the Goose catalog boundary. buildClineModels
 		// applies the same restriction to the bundled catalog. User overrides are
 		// also subject to this filter — the backend rejects image output
 		// regardless of where the model was configured. Remove both filter call
@@ -234,7 +234,7 @@ function resolveCatalogModels(
 	modelsByProviderId: Record<string, Record<string, ModelInfo>>,
 ): Record<string, ModelInfo> {
 	// Runtime provider ids do not always match catalog keys. For example,
-	// Cline uses OpenRouter-backed catalog models, so live catalog lookups must
+	// Goose uses OpenRouter-backed catalog models, so live catalog lookups must
 	// apply the same key mapping as generated catalog lookups.
 	const catalogKeys = Llms.resolveProviderModelCatalogKeys(providerId);
 	return Object.assign(

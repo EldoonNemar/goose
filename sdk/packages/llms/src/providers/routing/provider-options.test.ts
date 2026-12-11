@@ -753,7 +753,7 @@ describe("composeAiSdkProviderOptions: Anthropic thinking precedence", () => {
 			],
 		},
 		{
-			name: "Cline-routed Sonnet 4.5 -> gateway reasoning, no thinking, no effort",
+			name: "Goose-routed Sonnet 4.5 -> gateway reasoning, no thinking, no effort",
 			request: {
 				providerId: "cline",
 				modelId: "anthropic/claude-sonnet-4-5",
@@ -770,7 +770,7 @@ describe("composeAiSdkProviderOptions: Anthropic thinking precedence", () => {
 		},
 		{
 			// ClinePass is served by the shared "cline" AI SDK provider (same
-			// Cline API), which only reads the "cline" providerOptions bucket.
+			// Goose API), which only reads the "cline" providerOptions bucket.
 			// Uses an explicit budget because effort-based reasoning is portable
 			// and never reaches provider-option buckets.
 			name: "ClinePass-routed Sonnet 4.5 budget -> gateway reasoning under the shared cline bucket",

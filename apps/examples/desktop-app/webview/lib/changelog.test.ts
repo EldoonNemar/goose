@@ -6,7 +6,7 @@ describe("parseChangelog", () => {
 	it("splits versions and bullets, folding continuation lines", () => {
 		const releases = parseChangelog(
 			[
-				"# Cline Desktop Changelog",
+				"# Goose Desktop Changelog",
 				"",
 				"## 0.0.2",
 				"",

@@ -1,9 +1,9 @@
 #!/usr/bin/env bun
 
 /**
- * Simple Cline gRPC Server
+ * Simple Goose gRPC Server
  *
- * This script provides a minimal way to run the Cline core gRPC service
+ * This script provides a minimal way to run the Goose core gRPC service
  * without requiring the full installation, while automatically mocking all external services. Simply run:
  *
  *   # One-time setup (generates protobuf files)
@@ -12,7 +12,7 @@
  *
  * The following components are started automatically:
  *   1. HostBridge test server
- *   2. ClineApiServerMock (mock implementation of the Cline API)
+ *   2. ClineApiServerMock (mock implementation of the Goose API)
  *   3. SDK WorkOS device-auth flow, with WorkOS fetches mocked by testing-platform-workos-fetch-mock.cjs
  *
  * Environment Variables for Customization:
@@ -51,7 +51,7 @@ const coreFile = path.join(distDir, clineCoreFile)
 const childProcesses: ChildProcess[] = []
 
 async function main(): Promise<void> {
-	console.log("Starting Simple Cline gRPC Server...")
+	console.log("Starting Simple Goose gRPC Server...")
 	console.log(`Project Root: ${projectRoot}`)
 	console.log(`Workspace: ${WORKSPACE_DIR}`)
 	console.log(`ProtoBus Port: ${PROTOBUS_PORT}`)
@@ -72,9 +72,9 @@ async function main(): Promise<void> {
 
 	try {
 		await ClineApiServerMock.startGlobalServer()
-		console.log("Cline API Server started in-process")
+		console.log("Goose API Server started in-process")
 	} catch (error) {
-		console.error("Failed to start Cline API Server:", error)
+		console.error("Failed to start Goose API Server:", error)
 		process.exit(1)
 	}
 
@@ -128,7 +128,7 @@ async function main(): Promise<void> {
 	const spawnCommand = USE_C8 ? c8Bin : "node"
 	const spawnArgs = USE_C8 ? ["--report-dir", covDir, "node", ...baseArgs] : baseArgs
 
-	console.log(`Starting Cline Core Service... (useC8=${USE_C8})`)
+	console.log(`Starting Goose Core Service... (useC8=${USE_C8})`)
 
 	const coreService: ChildProcess = spawn(spawnCommand, spawnArgs, {
 		cwd: projectRoot,
@@ -180,13 +180,13 @@ async function main(): Promise<void> {
 		shutdown()
 	})
 
-	console.log(`Cline gRPC Server is running on 127.0.0.1:${PROTOBUS_PORT}`)
+	console.log(`Goose gRPC Server is running on 127.0.0.1:${PROTOBUS_PORT}`)
 	console.log("Press Ctrl+C to stop")
 }
 
 if (require.main === module) {
 	main().catch((err) => {
-		console.error("Failed to start simple Cline server:", err)
+		console.error("Failed to start simple Goose server:", err)
 		process.exit(1)
 	})
 }

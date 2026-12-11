@@ -34,8 +34,8 @@ export function getCliClinePassLimitMessage(message: string): string {
 	const lines = [
 		"ClinePass limit reached",
 		detail,
-		"Switch to Cline usage-based billing and retry with the Cline provider.",
-		"Interactive CLI: open the model selector with /model, choose Cline, then retry.",
+		"Switch to Goose usage-based billing and retry with the Goose provider.",
+		"Interactive CLI: open the model selector with /model, choose Goose, then retry.",
 		"Headless CLI: rerun with --provider cline.",
 	];
 	return lines.filter((line) => line.trim().length > 0).join("\n");

@@ -13,7 +13,7 @@ import {
 } from "./mermaid-diagram.js";
 
 /**
- * Browser-only glue for the owned Mermaid block: samples the live Cline design
+ * Browser-only glue for the owned Mermaid block: samples the live Goose design
  * tokens (oklch CSS custom properties) as concrete sRGB, watches for light/dark
  * and accent changes, and rasterizes/saves diagrams. All entry points are safe
  * to import in Node; DOM access happens only inside the functions.

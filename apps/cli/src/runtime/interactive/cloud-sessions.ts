@@ -24,7 +24,7 @@ export function createCliCloudSessions(workspaceRoot: string): {
 		const next = new NodeHubClient({
 			url,
 			clientType: "cli-cloud",
-			displayName: "Cline CLI cloud sessions",
+			displayName: "Goose CLI cloud sessions",
 			workspaceRoot,
 			cwd: workspaceRoot,
 		});

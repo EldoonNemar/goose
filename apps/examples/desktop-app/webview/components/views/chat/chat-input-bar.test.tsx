@@ -934,7 +934,7 @@ describe("ChatInputBar", () => {
 		expect(withCloudHandoffSlashCommand(commands, true)).toEqual([
 			{
 				name: "cloud",
-				description: "Continue this local session in Cline Cloud",
+				description: "Continue this local session in Goose Cloud",
 			},
 			{ name: "fork", description: "Fork" },
 		]);
@@ -1002,7 +1002,7 @@ describe("ChatInputBar", () => {
 			providers: [],
 			enabledProviderIds: ["cline", "cline-pass", "cline-cloud"],
 			providerNames: {
-				cline: "Cline Usage-Billing",
+				cline: "Goose Usage-Billing",
 				"cline-pass": "ClinePass",
 				"cline-cloud": "ClineFree",
 			},
@@ -1153,7 +1153,7 @@ describe("ChatInputBar", () => {
 			await act(async () =>
 				container
 					.querySelector<HTMLButtonElement>(
-						'[aria-label="Provider: Cline Usage-Billing"]',
+						'[aria-label="Provider: Goose Usage-Billing"]',
 					)
 					?.click(),
 			);
@@ -1184,7 +1184,7 @@ describe("ChatInputBar", () => {
 			"cline-pass/first-pass",
 		],
 		[
-			"an unoffered model for a local Cline user",
+			"an unoffered model for a local Goose user",
 			"cline-pass/retired",
 			true,
 			"cline",
@@ -1701,7 +1701,7 @@ describe("ChatInputBar", () => {
 		],
 		[
 			new DOMException("Permission denied", "NotAllowedError"),
-			"Check the microphone permission for Cline and try again.",
+			"Check the microphone permission for Goose and try again.",
 		],
 	])("shows speech failures in chat with a configured model: %s", async (error, description) => {
 		loadProviderModelCatalogMock.mockResolvedValue(
@@ -2667,7 +2667,7 @@ describe("ChatInputBar", () => {
 					{ id: "zzz/other-model", name: "Other Model" },
 				],
 			},
-			providerNames: { cline: "Cline" },
+			providerNames: { cline: "Goose" },
 			providerReasoningModels: { cline: [] },
 		});
 
@@ -2714,7 +2714,7 @@ describe("ChatInputBar", () => {
 			'[aria-label^="Provider:"]',
 		);
 		await vi.waitFor(() => {
-			expect(providerTrigger?.textContent).toContain("Cline");
+			expect(providerTrigger?.textContent).toContain("Goose");
 		});
 		const modelTrigger = container.querySelector<HTMLButtonElement>(
 			'[aria-label^="Model:"]',
@@ -2752,7 +2752,7 @@ describe("ChatInputBar", () => {
 				"cline-pass": ["anthropic/claude-opus-5"],
 			},
 			providerModelDetails: {},
-			providerNames: { cline: "Cline", "cline-pass": "Cline Pass" },
+			providerNames: { cline: "Goose", "cline-pass": "Goose Pass" },
 			providerReasoningModels: {},
 		});
 		const onOpenModelSettings = vi.fn();
@@ -2800,25 +2800,25 @@ describe("ChatInputBar", () => {
 			'[aria-label^="Provider:"]',
 		);
 		await vi.waitFor(() => {
-			expect(providerTrigger?.textContent).toContain("Cline");
+			expect(providerTrigger?.textContent).toContain("Goose");
 		});
 
 		await act(async () => providerTrigger?.click());
 		const panel = document.querySelector('[role="dialog"]');
 		const options = [...(panel?.querySelectorAll('[role="option"]') ?? [])];
-		// Both Cline entries list (one sign-in configures both); the set-up
+		// Both Goose entries list (one sign-in configures both); the set-up
 		// row trails the real providers.
 		expect(options.map((option) => option.textContent)).toEqual([
-			"Cline",
-			"Cline Pass",
+			"Goose",
+			"Goose Pass",
 			"Set up another provider",
 		]);
 
 		await act(async () => (options[2] as HTMLButtonElement).click());
 		expect(onOpenModelSettings).toHaveBeenCalledTimes(1);
 		expect(onProviderChange).not.toHaveBeenCalled();
-		// The row is an action, not a selection: the trigger still shows Cline.
-		expect(providerTrigger?.textContent).toContain("Cline");
+		// The row is an action, not a selection: the trigger still shows Goose.
+		expect(providerTrigger?.textContent).toContain("Goose");
 		expect(document.querySelector('[role="dialog"]')).toBeNull();
 	});
 
@@ -2925,7 +2925,7 @@ describe("ChatInputBar", () => {
 						{ id: "legacy/stale-model", name: "Stale Legacy" },
 					],
 				},
-				providerNames: { cline: "Cline", "cline-pass": "ClinePass" },
+				providerNames: { cline: "Goose", "cline-pass": "ClinePass" },
 				providerReasoningModels: { cline: [], "cline-pass": [] },
 			});
 		});
@@ -2954,7 +2954,7 @@ describe("ChatInputBar", () => {
 					"cline-pass": [flash.id],
 				},
 				providerModelDetails: { "cline-pass": [flash] },
-				providerNames: { cline: "Cline", "cline-pass": "ClinePass" },
+				providerNames: { cline: "Goose", "cline-pass": "ClinePass" },
 				providerReasoningModels: { cline: [], "cline-pass": [] },
 			});
 		}

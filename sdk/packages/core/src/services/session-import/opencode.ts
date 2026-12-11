@@ -33,7 +33,7 @@ function asMs(value: unknown): number | undefined {
 	return Number.isFinite(num) && num > 0 ? num : undefined;
 }
 
-/** opencode provider ids that differ from Cline's for the same vendor. */
+/** opencode provider ids that differ from Goose's for the same vendor. */
 const OPENCODE_TO_CLINE_PROVIDER: Record<string, string> = {
 	openai: "openai-native",
 	google: "gemini",

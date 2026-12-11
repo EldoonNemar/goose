@@ -18,7 +18,7 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compileCliBinary } from "../../../cli/script/compile-binary";
 
-// Exercise the shipped runtime artifacts: the compiled Cline CLI that starts
+// Exercise the shipped runtime artifacts: the compiled Goose CLI that starts
 // the Hub and the backend bundle that runs on its embedded runtime. Source-only
 // tests miss mixed SDK build identities between the desktop client and the
 // CLI-managed Hub it attaches to.

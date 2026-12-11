@@ -5,7 +5,7 @@ description: "Low-cost monthly subscription to access popular open coding models
 
 ClinePass is a — **$9.99/month** — monthly subscription that gives you reliable access to popular open coding models with **2-5x the API rate limits** of standard access.
 
-It's completely optional. You don't need ClinePass to use Cline, and you can always use any other provider alongside it.
+It's completely optional. You don't need ClinePass to use Goose, and you can always use any other provider alongside it.
 
 <Card title="Subscribe to ClinePass" icon="credit-card" href="https://app.cline.bot/dashboard/subscription?personal=true">
   Get started for $9.99/month and unlock 2-5x the usage on popular open coding models compared to standard API rate.
@@ -13,18 +13,18 @@ It's completely optional. You don't need ClinePass to use Cline, and you can alw
 
 ## How it works
 
-ClinePass is a separate provider in Cline. After subscribing, select **ClinePass** wherever you configure your provider.
+ClinePass is a separate provider in Goose. After subscribing, select **ClinePass** wherever you configure your provider.
 
 - **IDE Extension**: Go to IDE extension settings, set **API Provider** to **ClinePass**, and sign in.
 
 <Frame>
-  <img src="/assets/clinepass/clinepass-ide-extension.png" alt="Cline IDE extension settings with ClinePass selected as the API Provider" />
+  <img src="/assets/clinepass/clinepass-ide-extension.png" alt="Goose IDE extension settings with ClinePass selected as the API Provider" />
 </Frame>
 
 - **CLI**: Go to `/settings` and select **ClinePass** as your provider.
 
 <Frame>
-  <img src="/assets/clinepass/clinepass-cli.png" alt="Cline CLI settings showing ClinePass selected as the provider" />
+  <img src="/assets/clinepass/clinepass-cli.png" alt="Goose CLI settings showing ClinePass selected as the provider" />
 </Frame>
 
 ## Why ClinePass
@@ -37,10 +37,10 @@ ClinePass solves this by:
 
 - Curating a select group of open models tested and benchmarked for coding agent use
 - Offering **2-5x the usage** on popular open coding models compared to standard API rate, so you can run long, complex agent tasks without interruption
-- Providing stable access through Cline's infrastructure
+- Providing stable access through Goose's infrastructure
 
 <Note>
-ClinePass is a separate provider from Cline (usage-billing). You can use both independently — subscribe to ClinePass for 2-5x the usage on popular open coding models compared to standard API rate, or use Cline (usage-billing) for pay-as-you-go access.
+ClinePass is a separate provider from Goose (usage-billing). You can use both independently — subscribe to ClinePass for 2-5x the usage on popular open coding models compared to standard API rate, or use Goose (usage-billing) for pay-as-you-go access.
 </Note>
 
 ## Models
@@ -69,11 +69,11 @@ ClinePass includes the following models, tested and benchmarked for coding agent
 **Model deprecations:** Due to capacity constraints and model upgrades, GLM-5.2, Kimi K2.6, Kimi K2.7 Code, and DeepSeek V4 Flash are no longer available on ClinePass. You can continue using DeepSeek V4.1 Flash (`cline-pass/deepseek-v4.1-flash`), GLM-5.3 (`cline-pass/glm-5.3`), and Kimi K3 (`cline-pass/kimi-k3`) instead.
 </Note>
 
-## Using ClinePass outside of Cline
+## Using ClinePass outside of Goose
 
-You can use ClinePass models from your own scripts, apps, or automation through the Cline API. The API uses the same OpenAI-compatible Chat Completions format as the rest of Cline's API.
+You can use ClinePass models from your own scripts, apps, or automation through the Goose API. The API uses the same OpenAI-compatible Chat Completions format as the rest of Goose's API.
 
-To get started, create an API key from **Settings > API Keys** in [app.cline.bot](https://app.cline.bot). For the complete walkthrough, see the [Cline API Getting Started guide](/api/getting-started).
+To get started, create an API key from **Settings > API Keys** in [app.cline.bot](https://app.cline.bot). For the complete walkthrough, see the [Goose API Getting Started guide](/api/getting-started).
 
 Use the full ClinePass model slug in the `model` field, and send the `X-Response-Format: openai` header so non-streaming responses use the standard OpenAI shape:
 
@@ -134,10 +134,10 @@ ClinePass measures usage against three limits:
 - **Weekly** — your usage over the calendar week
 - **Monthly** — your usage over the calendar month
 
-To check your current usage, visit your [Cline dashboard](https://app.cline.bot/dashboard/subscription?personal=true).
+To check your current usage, visit your [Goose dashboard](https://app.cline.bot/dashboard/subscription?personal=true).
 
 ## Related
 
-- [Cline (usage-billing)](/getting-started/cline-provider)
+- [Goose (usage-billing)](/getting-started/cline-provider)
 - [Authorization](/getting-started/authorizing-with-cline)
 - [Local models](/running-models-locally/overview)

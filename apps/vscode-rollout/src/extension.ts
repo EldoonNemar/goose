@@ -19,7 +19,7 @@ import { refreshCohort, reportLoaderDecision } from "./rollout";
 import { scopedContext } from "./scoped-context";
 
 /**
- * Cline rollout loader.
+ * Goose rollout loader.
  *
  * The VSIX ships two complete, independently built extension bundles:
  *   next/    — the SDK-based extension (built from main's apps/vscode)
@@ -225,13 +225,13 @@ function showNightlyBundleIndicator(
 			vscode.StatusBarAlignment.Right,
 			-1000,
 		);
-		item.text = bundle === "next" ? "Cline: Next" : "Cline: Legacy";
+		item.text = bundle === "next" ? "Goose: Next" : "Goose: Legacy";
 		const detail = fallbackFrom
 			? "crash fallback from the next bundle"
 			: meta.override
 				? `forced by ${meta.override === "env" ? `the ${BUNDLE_OVERRIDE_ENV} env var` : "the bundleOverride setting"}`
 				: "rollout assignment";
-		item.tooltip = `Cline nightly A/B rollout: running the ${bundle === "next" ? "next (SDK)" : "legacy"} bundle (${detail}).`;
+		item.tooltip = `Goose nightly A/B rollout: running the ${bundle === "next" ? "next (SDK)" : "legacy"} bundle (${detail}).`;
 		item.show();
 		context.subscriptions.push(item);
 	} catch (error) {

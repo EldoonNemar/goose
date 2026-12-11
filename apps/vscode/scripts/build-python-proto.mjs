@@ -273,8 +273,8 @@ async function generateServiceClientsPy(outDir, services) {
         :return: iterator of ${aliasPb2}.${respTypeName}
         """
         return self._stub.${m.name}(req)`
-				} else {
-					return `
+				}
+				return `
     def ${m.name}(self, req):
         """
         Unary RPC.
@@ -282,7 +282,6 @@ async function generateServiceClientsPy(outDir, services) {
         :return: ${aliasPb2}.${respTypeName}
         """
         return self._stub.${m.name}(req)`
-				}
 			})
 			.join("\n")
 
@@ -310,7 +309,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cline-grpc-python"
 version = "0.1.0"
-description = "Generated Python gRPC stubs and client wrappers for Cline protos"
+description = "Generated Python gRPC stubs and client wrappers for Goose protos"
 license = { text: "Apache-2.0" }
 requires-python = ">=3.9"
 dependencies = [

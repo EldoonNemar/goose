@@ -26,7 +26,7 @@ describe("StateManager initialization", () => {
 
 	it("loads and persists state without reading or watching legacy agent configs", async () => {
 		temporaryDirectory = await fs.mkdtemp(path.join(os.tmpdir(), "cline-state-manager-"))
-		const agentsDirectory = path.join(temporaryDirectory, "Documents", "Cline", "Agents")
+		const agentsDirectory = path.join(temporaryDirectory, "Documents", "Goose", "Agents")
 		await fs.mkdir(agentsDirectory, { recursive: true })
 		const agentFile = path.join(agentsDirectory, "legacy.yaml")
 		const legacyConfig = "---\nname: Legacy\ndescription: Old config\ntools: focus_chain\n---\nLegacy prompt\n"

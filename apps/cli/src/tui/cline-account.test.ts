@@ -121,7 +121,7 @@ describe("createClineAccountService", () => {
 		vi.unstubAllGlobals();
 	});
 
-	it("refreshes persisted Cline OAuth credentials before creating the account service", async () => {
+	it("refreshes persisted Goose OAuth credentials before creating the account service", async () => {
 		vi.spyOn(Date, "now").mockReturnValue(100_000);
 		mockFetchJson({
 			success: true,
@@ -171,7 +171,7 @@ describe("createClineAccountService", () => {
 		);
 	});
 
-	it("asks the user to re-authenticate when Cline OAuth credentials cannot refresh", async () => {
+	it("asks the user to re-authenticate when Goose OAuth credentials cannot refresh", async () => {
 		vi.spyOn(Date, "now").mockReturnValue(100_000);
 		mockFetchJson(
 			{
@@ -194,7 +194,7 @@ describe("createClineAccountService", () => {
 		await expect(
 			createClineAccountService({ config: makeConfig() }),
 		).rejects.toThrow(
-			"Cline account requires re-authentication. Run cline auth cline.",
+			"Goose account requires re-authentication. Run cline auth cline.",
 		);
 	});
 });
@@ -220,7 +220,7 @@ describe("loadClineAccountSnapshot", () => {
 		vi.unstubAllEnvs();
 	});
 
-	it("identifies the loaded Cline account for telemetry and feature flags", async () => {
+	it("identifies the loaded Goose account for telemetry and feature flags", async () => {
 		coreMocks.getProviderSettings.mockReturnValue({
 			provider: "cline",
 			apiKey: "account-token",
@@ -338,7 +338,7 @@ describe("loadIndividualSubscriptionPlans", () => {
 });
 
 describe("isClineAccountCreditsErrorMessage", () => {
-	it("matches the raw insufficient_credits JSON payload from the Cline API 402", async () => {
+	it("matches the raw insufficient_credits JSON payload from the Goose API 402", async () => {
 		const { isClineAccountCreditsErrorMessage } = await import(
 			"./cline-account"
 		);
@@ -360,7 +360,7 @@ describe("isClineAccountCreditsErrorMessage", () => {
 		).toBe(true);
 	});
 
-	it("matches the plain human-readable Cline API message", async () => {
+	it("matches the plain human-readable Goose API message", async () => {
 		const { isClineAccountCreditsErrorMessage } = await import(
 			"./cline-account"
 		);
@@ -375,6 +375,8 @@ describe("isClineAccountCreditsErrorMessage", () => {
 		);
 		expect(
 			isClineAccountCreditsErrorMessage(
+				// Wire string: the older backend phrasing this matcher must keep
+				// detecting. The live API still says "Cline", so it is not rebranded.
 				"Insufficient balance. Your Cline credits balance is $0.00.",
 			),
 		).toBe(true);

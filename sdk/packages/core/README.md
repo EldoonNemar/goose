@@ -1,6 +1,6 @@
 # [experimental] @cline/core
 
-`@cline/core` is the stateful orchestration layer of the Cline SDK. It
+`@cline/core` is the stateful orchestration layer of the Goose SDK. It
 connects the agent runtime, provider settings, storage, default tools, and
 session lifecycle into a host-ready runtime.
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cline Hook: PreToolUse (Python)
+Goose Hook: PreToolUse (Python)
 Logs every tool call before it executes.
 Copy to ~/.cline/hooks/PreToolUse.py and chmod +x
 """

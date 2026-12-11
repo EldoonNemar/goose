@@ -129,7 +129,7 @@ export interface StatusBarCloud {
 	target: "local" | "cloud";
 	repoFullName?: string;
 	branch?: string;
-	/** Cloud sessions run on a Cline cloud model, not the local selection. */
+	/** Cloud sessions run on a Goose cloud model, not the local selection. */
 	modelName?: string;
 	/** Set once this chat's cloud session starts, which locks the target. */
 	sessionStatus?: string;

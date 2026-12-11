@@ -72,7 +72,7 @@ function ThirdPartyNoticesRow() {
 					Third-party notices
 				</p>
 				<p className="text-sm text-muted-foreground">
-					Licenses for the open source software included in Cline.
+					Licenses for the open source software included in Goose.
 				</p>
 			</div>
 			<Button
@@ -107,7 +107,7 @@ function UpdateAction() {
 		checking || status.state === "checking" || status.state === "downloading";
 	const description =
 		status.state === "ready"
-			? `Version ${status.version} is downloaded and will be used the next time Cline starts.`
+			? `Version ${status.version} is downloaded and will be used the next time Goose starts.`
 			: status.state === "downloading"
 				? `Downloading version ${status.version ?? ""}…`
 				: status.state === "error" && status.error

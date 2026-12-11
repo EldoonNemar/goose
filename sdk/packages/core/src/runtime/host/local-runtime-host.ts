@@ -2319,7 +2319,7 @@ export class LocalRuntimeHost implements RuntimeHost {
 	 * Anchor `task.completed` telemetry to the assistant's explicit
 	 * completion declaration. We emit at most once per session, the moment
 	 * a successful `submit_and_exit` tool call is observed in the run
-	 * result. This is the SDK analog of original Cline's
+	 * result. This is the SDK analog of original Goose's
 	 * `attempt_completion`-driven emission and works for both interactive
 	 * and non-interactive sessions.
 	 *

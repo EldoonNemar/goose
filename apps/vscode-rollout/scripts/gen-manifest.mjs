@@ -135,7 +135,7 @@ function loaderSettings(prefix) {
 			default: "auto",
 			scope: "application",
 			markdownDescription:
-				"Manual override for Cline's staged extension rollout. `next` forces the new (SDK-based) extension, `legacy` forces the previous one, `auto` follows the remote rollout assignment. Takes effect on window reload.",
+				"Manual override for Goose's staged extension rollout. `next` forces the new (SDK-based) extension, `legacy` forces the previous one, `auto` follows the remote rollout assignment. Takes effect on window reload.",
 		},
 	};
 }
@@ -150,7 +150,7 @@ function injectLoaderConfiguration(configuration, prefix) {
 		}
 		properties[key] = schema;
 	}
-	return { title: "Cline", ...(configuration ?? {}), properties };
+	return { title: "Goose", ...(configuration ?? {}), properties };
 }
 
 /**

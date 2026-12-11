@@ -70,7 +70,7 @@ export function normalizeReasoningRequest(
 		return request;
 	}
 
-	// Cline routes Claude through an OpenRouter-compatible backend. Vercel's
+	// Goose routes Claude through an OpenRouter-compatible backend. Vercel's
 	// catalog advertises a toggle for Fable 5, but Fable reasoning is mandatory
 	// and the backend rejects an explicit disable. Treat "off" as unsupported
 	// and let the model keep its mandatory default.

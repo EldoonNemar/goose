@@ -1,7 +1,7 @@
 # VS Code Language Model provider (`vscode-lm`)
 
-Routes Cline inference through the [VS Code Language Model API](https://code.visualstudio.com/api/extension-guides/language-model)
-(`vscode.lm`), letting Cline use models contributed by any extension that
+Routes Goose inference through the [VS Code Language Model API](https://code.visualstudio.com/api/extension-guides/language-model)
+(`vscode.lm`), letting Goose use models contributed by any extension that
 registers a language model chat provider (a `vendor`) with VS Code. GitHub
 Copilot is the most common such vendor, but the implementation is
 vendor-agnostic — it selects models via `vscode.lm.selectChatModels` and has no
@@ -10,7 +10,7 @@ other hosts (e.g. JetBrains), so the provider is gated on the API being present.
 
 ## Files
 
-- **`vscode-lm-handler.ts`** — `VsCodeLmHandler`, a Cline SDK `ApiHandler`
+- **`vscode-lm-handler.ts`** — `VsCodeLmHandler`, a Goose SDK `ApiHandler`
   (`@cline/llms`) backed by `vscode.lm`. Selects a chat model, streams the
   response, forwards tool definitions, and surfaces tool calls and usage.
 - **`vscode-lm-format.ts`** — converts SDK `Message`s to

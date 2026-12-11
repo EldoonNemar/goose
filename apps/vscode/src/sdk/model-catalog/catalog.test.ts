@@ -632,7 +632,7 @@ describe("ProviderCatalog Phase 3.5 listProviders", () => {
 		const { createProviderCatalog } = await import("./catalog")
 		mocks.listLocalProviders
 			.mockResolvedValueOnce({
-				providers: [{ id: "cline", name: "Cline", protocol: "anthropic", client: "anthropic", source: "system" }],
+				providers: [{ id: "cline", name: "Goose", protocol: "anthropic", client: "anthropic", source: "system" }],
 			})
 			.mockResolvedValueOnce({
 				providers: [

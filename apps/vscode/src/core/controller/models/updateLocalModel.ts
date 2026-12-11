@@ -18,7 +18,7 @@ export async function updateLocalModel(_controller: Controller, request: UpdateL
 	const backend = LOCAL_RUNTIME_BACKENDS[runtime]
 	if (request.action === LocalModelAction.START_LOCAL_RUNTIME) {
 		if (!backend.isLocal()) {
-			throw new Error(`Cline can only start ${LOCAL_RUNTIMES[runtime].name} on this computer.`)
+			throw new Error(`Goose can only start ${LOCAL_RUNTIMES[runtime].name} on this computer.`)
 		}
 		if (!(await backend.start())) {
 			throw new Error(`${LOCAL_RUNTIMES[runtime].name} didn't respond in time. Try opening it yourself.`)

@@ -644,14 +644,14 @@ describe("sdk-gateway", () => {
 					type: "tool-call",
 					toolCallId: "search_1",
 					toolName: "web_search",
-					input: { query: "Cline" },
+					input: { query: "Goose" },
 					providerExecuted: true,
 				},
 				{
 					type: "tool-result",
 					toolCallId: "search_1",
 					toolName: "web_search",
-					input: { query: "Cline" },
+					input: { query: "Goose" },
 					output: { results: [] },
 					providerExecuted: true,
 				},
@@ -1825,7 +1825,7 @@ describe("sdk-gateway", () => {
 		expect(events[0]).toEqual(generatedImageEvent("image/png", "aGVsbG8="));
 	});
 
-	it("uses the OpenRouter image transport for dedicated Cline image models", async () => {
+	it("uses the OpenRouter image transport for dedicated Goose image models", async () => {
 		generateImageSpy.mockResolvedValue({
 			images: [{ mediaType: "image/png", base64: "aGVsbG8=" }],
 		});
@@ -1837,7 +1837,7 @@ describe("sdk-gateway", () => {
 					models: [
 						{
 							id: "openai/gpt-image-test",
-							name: "Cline Image Test",
+							name: "Goose Image Test",
 							operation: "image-generation",
 							modalities: { input: ["text"], output: ["image"] },
 						},
@@ -1875,7 +1875,7 @@ describe("sdk-gateway", () => {
 		]);
 	});
 
-	it("uses the OpenRouter image transport for mixed Cline image models", async () => {
+	it("uses the OpenRouter image transport for mixed Goose image models", async () => {
 		streamTextSpy.mockReturnValue({
 			fullStream: makeStreamParts([
 				{
@@ -1893,7 +1893,7 @@ describe("sdk-gateway", () => {
 					models: [
 						{
 							id: "google/gemini-image-test",
-							name: "Cline Gemini Image Test",
+							name: "Goose Gemini Image Test",
 							modalities: {
 								input: ["text", "image"],
 								output: ["text", "image"],
@@ -6817,7 +6817,7 @@ describe("sdk-gateway", () => {
 	it("allows unregistered model ids on known providers", async () => {
 		streamTextSpy.mockReturnValue({
 			fullStream: makeStreamParts([
-				{ type: "text-delta", textDelta: "Cline custom model" },
+				{ type: "text-delta", textDelta: "Goose custom model" },
 				{ type: "finish", usage: { inputTokens: 4, outputTokens: 2 } },
 			]),
 		});
@@ -6837,7 +6837,7 @@ describe("sdk-gateway", () => {
 		expect(openaiCompatibleSpy).toHaveBeenCalledWith("google/gemma-4-31b-it");
 		expect(events[0]).toEqual({
 			type: "text-delta",
-			text: "Cline custom model",
+			text: "Goose custom model",
 		});
 	});
 

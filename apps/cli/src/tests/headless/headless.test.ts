@@ -248,7 +248,7 @@ test.describe("cline -m (model flag in headless) @live", () => {
 	test("prints a message and exits 0 with --model flag", async ({
 		terminal,
 	}) => {
-		await expectVisible(terminal, /Cline/i);
+		await expectVisible(terminal, /Goose/i);
 		await expectExitCode(terminal, EXIT_CODE_SUCCESS);
 	});
 });

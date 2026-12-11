@@ -23,7 +23,7 @@ const SETUP_OPTIONS: Record<
 	{ value: CloudSetupAction; label: string }[]
 > = {
 	sign_in: [
-		{ value: "sign_in", label: "Sign in to Cline" },
+		{ value: "sign_in", label: "Sign in to Goose" },
 		{ value: "local", label: "Stay local" },
 	],
 	github: [
@@ -76,14 +76,14 @@ export function CloudSetupContent(
 
 	const steps = [
 		{
-			label: "Sign in to Cline",
+			label: "Sign in to Goose",
 			done: stage !== "sign_in",
 			current: stage === "sign_in",
 		},
 		{
 			label:
 				stage === "no_repos"
-					? "Give Cline access to a repository"
+					? "Give Goose access to a repository"
 					: "Connect GitHub",
 			done: false,
 			current: stage !== "sign_in",
@@ -94,10 +94,10 @@ export function CloudSetupContent(
 	return (
 		<box flexDirection="column" paddingX={1} gap={1}>
 			<text fg={palette.act}>
-				<strong>Run Cline in the cloud</strong>
+				<strong>Run Goose in the cloud</strong>
 			</text>
 			<text fg="gray">
-				Cline works on a GitHub repository in an isolated sandbox and keeps
+				Goose works on a GitHub repository in an isolated sandbox and keeps
 				going after you close the terminal.
 			</text>
 			<box flexDirection="column">
@@ -335,7 +335,7 @@ export function CloudRepoPickerContent(
 
 	return (
 		<box flexDirection="column" gap={1}>
-			<text>Run in Cline Cloud</text>
+			<text>Run in Goose Cloud</text>
 			<box paddingX={1}>
 				{mode === "branches" && repo ? (
 					<text>
@@ -372,7 +372,7 @@ export function CloudRepoPickerContent(
 			<text fg="gray">
 				{mode === "repos"
 					? `GitHub connected · ${repositories.length} ${repositories.length === 1 ? "repository" : "repositories"} accessible`
-					: "Cline works on a new branch made from this one."}
+					: "Goose works on a new branch made from this one."}
 			</text>
 			<text fg="gray">
 				Type to search, ↑/↓ navigate, Enter to select, Tab to{" "}
@@ -388,7 +388,7 @@ export const CLOUD_MODEL_PROVIDERS: {
 	name: string;
 }[] = [
 	{ id: "cline-pass", name: "ClinePass" },
-	{ id: "cline", name: "Cline Usage-Billing" },
+	{ id: "cline", name: "Goose Usage-Billing" },
 	{ id: "cline-cloud", name: "ClineFree" },
 ];
 
@@ -401,7 +401,7 @@ export function cloudModelLabel(model: CloudModel): string {
 export function cloudModelStatusName(model: CloudModel): string {
 	if (model.catalogId === "cline") return model.name;
 	const provider = CLOUD_MODEL_PROVIDERS.find((p) => p.id === model.catalogId);
-	return `${provider?.name ?? "Cline"}: ${cloudModelLabel(model)}`;
+	return `${provider?.name ?? "Goose"}: ${cloudModelLabel(model)}`;
 }
 
 export function CloudModelPickerContent(
@@ -570,7 +570,7 @@ export function CloudModelPickerContent(
 			<ProviderRow
 				providerName={
 					providers.find((provider) => provider.id === providerId)?.name ??
-					"Cline"
+					"Goose"
 				}
 				focused={false}
 			/>

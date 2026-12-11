@@ -782,7 +782,7 @@ export async function refreshClineToken(
 }
 
 /**
- * Resolve valid Cline credentials, refreshing when needed.
+ * Resolve valid Goose credentials, refreshing when needed.
  *
  * Contract: returns refreshed/current credentials when usable; returns `null`
  * ONLY when the refresh token was rejected (invalid grant — re-auth required);
@@ -839,7 +839,7 @@ export async function getValidClineCredentials(
 				`cline.getCredentials outcome=invalid_grant status=${error.status} errorCode=${error.errorCode ?? "none"}`,
 			);
 			// This is the single owner of the involuntary-logout event for the
-			// Cline provider — callers observing the `null` return must NOT
+			// Goose provider — callers observing the `null` return must NOT
 			// emit their own user.auth_logged_out. `token_invalid` matches the
 			// legacy extension's LogoutReason vocabulary so warehouse queries
 			// cover both bundles; the raw OAuth code stays in `errorCode`.
@@ -872,7 +872,7 @@ export async function getValidClineCredentials(
 		// returning null. A null from this function means the refresh token was
 		// REJECTED (re-auth required); a network blip that happens to land after
 		// expiry must not be mistaken for that — callers were wiping stored
-		// credentials over it, logging out every Cline process on the machine.
+		// credentials over it, logging out every Goose process on the machine.
 		sdkDebug(
 			`cline.getCredentials outcome=transient_failure_rethrown error=${error instanceof Error ? error.message : String(error)}`,
 		);

@@ -1,7 +1,7 @@
 /**
  * macOS Notification Plugin Example
  *
- * Sends a Notification Center alert when a Cline run completes successfully.
+ * Sends a Notification Center alert when a Goose run completes successfully.
  *
  * CLI usage:
  *   cline plugin install https://github.com/cline/cline/blob/main/sdk/examples/plugins/mac-notify.ts --cwd .
@@ -58,7 +58,7 @@ const plugin: AgentPlugin = {
 			if (result.status !== "completed") {
 				return;
 			}
-			sendMacNotification("Cline session completed", summarizeResult(result));
+			sendMacNotification("Goose session completed", summarizeResult(result));
 		},
 	},
 };

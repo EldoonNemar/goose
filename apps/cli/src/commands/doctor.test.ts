@@ -395,7 +395,7 @@ describe("runDoctorCommand", () => {
 		],
 		[
 			"/bin/desktop-backend/index.js",
-			"60123 /Applications/Cline.app/Contents/MacOS/cline-cli run --no-env-file /Applications/Cline.app/Contents/Resources/bin/desktop-backend/index.js\n",
+			"60123 /Applications/Goose.app/Contents/MacOS/cline-cli run --no-env-file /Applications/Goose.app/Contents/Resources/bin/desktop-backend/index.js\n",
 		],
 	])("doctor --fix kills stale desktop backend processes matching %s", async (pattern, pgrepOutput) => {
 		const cwd = "/workspace";

@@ -145,7 +145,7 @@ const canDelete = (model: LmStudioModel) =>
 /**
  * Models downloaded from LM Studio Hub come with a manifest naming the
  * Hugging Face repos their files were downloaded from. LM Studio has no API
- * for deleting models, so this is how Cline finds the files to remove.
+ * for deleting models, so this is how Goose finds the files to remove.
  */
 async function readHubSources(
 	home: string,
@@ -387,14 +387,14 @@ export const lmstudioBackend: LocalRuntimeBackend = {
 	async delete(model) {
 		if (!canDelete(await findModel(model))) {
 			throw new Error(
-				"Cline can't delete this model. Remove it from LM Studio.",
+				"Goose can't delete this model. Remove it from LM Studio.",
 			);
 		}
 		const home = await readHome();
 		const sources = await readHubSources(home, model);
 		if (!sources) {
 			throw new Error(
-				"Cline can only delete models downloaded from LM Studio Hub. Remove this one from LM Studio.",
+				"Goose can only delete models downloaded from LM Studio Hub. Remove this one from LM Studio.",
 			);
 		}
 		const modelsDir = await readModelsDir(home);

@@ -380,7 +380,7 @@ export class PluginBootstrapMissingError extends Error {
 	constructor() {
 		super(
 			"This build does not ship plugin-sandbox-bootstrap.js, so plugins cannot run. " +
-				`Set ${CLINE_PLUGIN_BOOTSTRAP_PATH_ENV} to a copy of the file, or reinstall Cline.`,
+				`Set ${CLINE_PLUGIN_BOOTSTRAP_PATH_ENV} to a copy of the file, or reinstall Goose.`,
 		);
 		this.name = "PluginBootstrapMissingError";
 	}

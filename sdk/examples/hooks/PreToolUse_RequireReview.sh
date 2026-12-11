@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse (Require Review)
+# Goose Hook: PreToolUse (Require Review)
 # Pauses for review before writing to critical files
 # Copy to ~/.cline/hooks/PreToolUse.sh and chmod +x
 

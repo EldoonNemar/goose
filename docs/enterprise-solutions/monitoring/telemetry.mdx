@@ -1,10 +1,10 @@
 ---
-title: "Cline Telemetry"
-sidebarTitle: "Cline Telemetry"
-description: "What Cline's usage telemetry collects and how to turn it off"
+title: "Goose Telemetry"
+sidebarTitle: "Goose Telemetry"
+description: "What Goose's usage telemetry collects and how to turn it off"
 ---
 
-Cline sends usage and error telemetry so that we can see how it's used and fix problems. Telemetry is on by default in the VS Code and JetBrains extensions, Cline Desktop and the CLI, whether you sign in to a Cline account or use your own API keys. You can turn it off at any time.
+Goose sends usage and error telemetry so that we can see how it's used and fix problems. Telemetry is on by default in the VS Code and JetBrains extensions, Goose Desktop and the CLI, whether you sign in to a Goose account or use your own API keys. You can turn it off at any time.
 
 ## What telemetry includes
 
@@ -14,17 +14,17 @@ Telemetry records events such as:
 - Tasks started and completed, and switches between Plan and Act
 - Errors, such as API failures and tool errors
 - Token counts, timings, and model and provider names
-- Your Cline version, operating system and editor
+- Your Goose version, operating system and editor
 
-Each installation has a device identifier. When you're signed in to a Cline account, events also identify your account and organization. [OpenTelemetry Events](/enterprise-solutions/monitoring/opentelemetry-events) lists each event.
+Each installation has a device identifier. When you're signed in to a Goose account, events also identify your account and organization. [OpenTelemetry Events](/enterprise-solutions/monitoring/opentelemetry-events) lists each event.
 
 ## Code and prompts
 
-Cline's telemetry doesn't include your code, file contents or prompts, except for requests to the Cline and ClinePass providers.
+Goose's telemetry doesn't include your code, file contents or prompts, except for requests to the Goose and ClinePass providers.
 
-Those providers receive your prompts so that they can run the model, and telemetry for these requests can include the prompt and the model's response. With any other provider, your prompts go to that provider, and Cline's telemetry doesn't record them.
+Those providers receive your prompts so that they can run the model, and telemetry for these requests can include the prompt and the model's response. With any other provider, your prompts go to that provider, and Goose's telemetry doesn't record them.
 
-The [privacy policy](https://cline.bot/privacy) describes how Cline handles the data it receives.
+The [privacy policy](https://cline.bot/privacy) describes how Goose handles the data it receives.
 
 ## Turning telemetry off
 
@@ -32,13 +32,13 @@ These products share one telemetry setting on each computer. Turning it off in o
 
 <Tabs>
   <Tab title="VS Code and JetBrains">
-    1. In the Cline panel, click the settings (gear) icon.
+    1. In the Goose panel, click the settings (gear) icon.
     2. Select **General**.
     3. Clear **Allow error and usage reporting**.
 
-    The change takes effect immediately. In VS Code, Cline also sends no telemetry while the editor's own telemetry is off.
+    The change takes effect immediately. In VS Code, Goose also sends no telemetry while the editor's own telemetry is off.
   </Tab>
-  <Tab title="Cline Desktop">
+  <Tab title="Goose Desktop">
     1. Open **Settings** and select **General**.
     2. Turn off **Telemetry**.
   </Tab>
@@ -55,15 +55,15 @@ These products share one telemetry setting on each computer. Turning it off in o
   </Tab>
 </Tabs>
 
-In Cline Desktop and the CLI, Cline stops recording prompts from the next request, but other events continue until Cline and its background hub restart. To apply the change everywhere, quit Cline Desktop and run `cline hub stop`, or restart your computer. Stopping the hub also stops sessions running in it. The hub starts again the next time you use Cline.
+In Goose Desktop and the CLI, Goose stops recording prompts from the next request, but other events continue until Goose and its background hub restart. To apply the change everywhere, quit Goose Desktop and run `cline hub stop`, or restart your computer. Stopping the hub also stops sessions running in it. The hub starts again the next time you use Goose.
 
-Cline also treats telemetry as off when `DO_NOT_TRACK` or `CLINE_TELEMETRY_DISABLED` is set to `1` in its environment. It reads them when it starts, so the same restart applies.
+Goose also treats telemetry as off when `DO_NOT_TRACK` or `CLINE_TELEMETRY_DISABLED` is set to `1` in its environment. It reads them when it starts, so the same restart applies.
 
-With telemetry off, Cline still contacts its servers for other purposes: to sign you in, to check feature flags, and to run requests on the Cline and ClinePass providers.
+With telemetry off, Goose still contacts its servers for other purposes: to sign you in, to check feature flags, and to run requests on the Goose and ClinePass providers.
 
 ## Organization settings
 
-Admins can turn telemetry on or off for all members with the **Cline Telemetry** setting in the organization's [remote configuration](/enterprise-solutions/configuration/remote-configuration/overview):
+Admins can turn telemetry on or off for all members with the **Goose Telemetry** setting in the organization's [remote configuration](/enterprise-solutions/configuration/remote-configuration/overview):
 
 ```json
 {
@@ -71,11 +71,11 @@ Admins can turn telemetry on or off for all members with the **Cline Telemetry**
 }
 ```
 
-In the VS Code and JetBrains extensions, the setting shows a lock while the organization sets it, and members can't turn telemetry on when the organization turns it off. Cline Desktop and the CLI ignore this setting; see [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
+In the VS Code and JetBrains extensions, the setting shows a lock while the organization sets it, and members can't turn telemetry on when the organization turns it off. Goose Desktop and the CLI ignore this setting; see [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
 
 ## Enterprise Monitoring Features
 
-For organizations with additional compliance or monitoring requirements, Cline provides:
+For organizations with additional compliance or monitoring requirements, Goose provides:
 
 ### Prompt Storage
 Automatically backup conversation history to AWS S3 or Cloudflare R2 for:

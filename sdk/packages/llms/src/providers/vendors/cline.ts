@@ -142,7 +142,7 @@ async function executeWebSearch(
 	const body = await response.text();
 	if (!response.ok) {
 		throw new Error(
-			`Cline web search failed (HTTP ${response.status}): ${body || response.statusText}`,
+			`Goose web search failed (HTTP ${response.status}): ${body || response.statusText}`,
 		);
 	}
 
@@ -185,12 +185,12 @@ export interface ClineProvider {
 	};
 }
 
-/** Create the Cline AI SDK provider, including Cline-native client tools. */
+/** Create the Goose AI SDK provider, including Goose-native client tools. */
 export function createCline(options: ClineProviderOptions): ClineProvider {
 	const providerFetch = createClineFetch(options);
 	const compatible = createOpenAICompatible({
-		// Both Cline gateway providers ("cline" and "cline-pass") share this AI
-		// SDK provider and the same Cline API; option routing keys their
+		// Both Goose gateway providers ("cline" and "cline-pass") share this AI
+		// SDK provider and the same Goose API; option routing keys their
 		// providerOptions to the "cline" bucket (see buildProviderAndAliasPatch).
 		name: "cline",
 		baseURL: withoutTrailingSlash(options.baseURL),

@@ -535,7 +535,7 @@ export class RemoteEnvironmentService {
 		if (!localHelper || !(await this.dependencies.fileReadable(localHelper))) {
 			throw new Error(
 				`Remote target ${inspection.platform}/${inspection.arch} is unsupported in SSH: ` +
-					"no compatible Cline CLI binary is available. Build the Cline CLI for that target and set " +
+					"no compatible Goose CLI binary is available. Build the Goose CLI for that target and set " +
 					"CLINE_REMOTE_HELPER_BINARY; network installers are intentionally not used.",
 			);
 		}
@@ -996,7 +996,7 @@ function createDefaultDependencies(
 	};
 }
 
-/** File name of the Cline CLI binary built for `target`, as clients bundle it. */
+/** File name of the Goose CLI binary built for `target`, as clients bundle it. */
 export function remoteHelperBinaryFilename(target: RemoteHelperTarget): string {
 	const triple =
 		target.platform === "darwin"
@@ -1010,7 +1010,7 @@ export function remoteHelperBinaryFilename(target: RemoteHelperTarget): string {
 }
 
 /**
- * Remote Hubs are CLI-managed: the staged Cline CLI starts (or reuses) a
+ * Remote Hubs are CLI-managed: the staged Goose CLI starts (or reuses) a
  * loopback Hub tracked by a discovery record that this client owns, so the
  * user's own CLI Hub on that host is never read or stopped. The discovery
  * path comes last so a stop command can be matched to the ensure it undoes.

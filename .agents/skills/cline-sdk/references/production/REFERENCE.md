@@ -1,6 +1,6 @@
 # Going to Production
 
-Guidelines for deploying Cline SDK agents in production environments.
+Guidelines for deploying Goose SDK agents in production environments.
 
 ## Error Handling
 

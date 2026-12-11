@@ -11,7 +11,7 @@ import { join } from "node:path";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 /**
- * The sidecar reaches Composio only through the Cline API connectors proxy
+ * The sidecar reaches Composio only through the Goose API connectors proxy
  * (`./cline-connectors-api`). Tests mock that module and drive its behavior
  * per test, so no network — and no Composio key — is involved. `ConnectorsApiError`
  * is kept real so status-code handling (401/403/404) is exercised faithfully.
@@ -253,7 +253,7 @@ describe("availability gating (proxy entitlement)", () => {
 			new ConnectorsApiError("sign in", 401),
 		);
 		await expect(connectComposioToolkit("gmail")).rejects.toThrow(
-			/Sign in to your Cline account/,
+			/Sign in to your Goose account/,
 		);
 		expect(proxy.initiateConnection).not.toHaveBeenCalled();
 	});

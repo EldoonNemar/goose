@@ -1,6 +1,6 @@
 const accessToken = process.env.CLINE_OAUTH_TOKEN?.trim()
 if (!accessToken) {
-	throw new Error("Set CLINE_OAUTH_TOKEN to a Cline OAuth access token.")
+	throw new Error("Set CLINE_OAUTH_TOKEN to a Goose OAuth access token.")
 }
 
 const apiBaseUrl = (process.env.CLINE_API_BASE_URL ?? "https://api.cline.bot").replace(/\/+$/, "")

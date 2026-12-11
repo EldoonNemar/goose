@@ -326,7 +326,7 @@ async function resolveCheckpointKind(
 	const message =
 		separatorIndex < 0 ? "" : result.stdout.slice(separatorIndex + 1);
 
-	// Checkpoints created before `kind` was persisted used Cline's stash
+	// Checkpoints created before `kind` was persisted used Goose's stash
 	// message. Requiring both its merge shape and marker keeps ordinary merge
 	// commits from being passed to `git stash apply`.
 	return parents.length >= 2 && isCheckpointStashMessage(message)

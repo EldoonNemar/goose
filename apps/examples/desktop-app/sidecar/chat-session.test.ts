@@ -361,7 +361,7 @@ describe("pathless session starts", () => {
 				});
 				expect(input.localRuntime?.extensionContext?.client).toMatchObject({
 					name: "cline-desktop",
-					platform: "Cline Desktop",
+					platform: "Goose Desktop",
 				});
 				expect(input.localRuntime?.extensionContext?.user).toEqual({
 					distinctId: "account-1",
@@ -1728,7 +1728,7 @@ describe("first-send connection updates", () => {
 			await handleChatSessionCommand(ctx, {
 				action: "send",
 				sessionId,
-				prompt: "continue with Cline",
+				prompt: "continue with Goose",
 				config: { ...baseConfig },
 			});
 			expect(send).toHaveBeenCalledOnce();
@@ -1795,7 +1795,7 @@ describe("first-send connection updates", () => {
 			await handleChatSessionCommand(ctx, {
 				action: "send",
 				sessionId,
-				prompt: "continue with Cline",
+				prompt: "continue with Goose",
 				config: { ...baseConfig },
 			});
 			expect(send).toHaveBeenCalledOnce();

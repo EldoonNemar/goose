@@ -184,7 +184,7 @@ for (const item of targets) {
 		const { bundleInputs } = await compileCliBinary({ bunTarget, outfile });
 		for (const input of bundleInputs) allBundleInputs.add(input);
 		writeCliThirdPartyNotices({
-			product: "Cline CLI",
+			product: "Goose CLI",
 			bundleInputs,
 			outFile: join(cliDir, `dist/${dirName}/THIRD_PARTY_NOTICES.txt`),
 		});
@@ -267,7 +267,7 @@ for (const item of targets) {
 			{
 				name,
 				version,
-				description: `Cline CLI binary for ${displayOs} ${item.arch}`,
+				description: `Goose CLI binary for ${displayOs} ${item.arch}`,
 				os: [item.os],
 				cpu: [item.arch],
 				...(repository ? { repository } : {}),
@@ -285,7 +285,7 @@ for (const item of targets) {
 }
 
 writeCliThirdPartyNotices({
-	product: "Cline CLI",
+	product: "Goose CLI",
 	bundleInputs: [...allBundleInputs],
 	outFile: join(cliDir, "dist/THIRD_PARTY_NOTICES.txt"),
 });

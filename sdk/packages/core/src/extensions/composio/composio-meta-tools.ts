@@ -1,14 +1,14 @@
 /**
  * In-chat authentication for Composio connectors.
  *
- * The Cline API creates a per-user Composio tool-router session scoped to the
+ * The Goose API creates a per-user Composio tool-router session scoped to the
  * project's enabled auth configs (`POST /api/v1/connectors/meta-tools/sessions`)
  * and returns the schemas of its allowlisted meta tools: COMPOSIO_SEARCH_TOOLS
  * finds tools across those toolkits, COMPOSIO_MANAGE_CONNECTIONS returns a
  * hosted Connect Link the agent surfaces in chat, COMPOSIO_WAIT_FOR_CONNECTIONS
  * blocks until the user finishes, and COMPOSIO_MULTI_EXECUTE_TOOL runs the
  * tools search found — no new session needed after connecting.
- * Credentials never pass through Cline or the model — only the link does.
+ * Credentials never pass through Goose or the model — only the link does.
  * Executions go back through the proxy with the session id
  * (`POST /api/v1/connectors/meta-tools/{slug}/execute`), which checks that the
  * session belongs to the caller.
@@ -139,7 +139,7 @@ export async function executeComposioMetaTool(
 	} catch (error) {
 		return {
 			successful: false,
-			error: `Cline connectors request failed: ${error instanceof Error ? error.message : String(error)}`,
+			error: `Goose connectors request failed: ${error instanceof Error ? error.message : String(error)}`,
 		};
 	}
 	const text = await response.text();
@@ -156,7 +156,7 @@ export async function executeComposioMetaTool(
 				: text.slice(0, 600);
 		return {
 			successful: false,
-			error: `Cline connectors proxy returned HTTP ${response.status} for ${slug}${preview ? `: ${preview}` : ""}`,
+			error: `Goose connectors proxy returned HTTP ${response.status} for ${slug}${preview ? `: ${preview}` : ""}`,
 		};
 	}
 	return parsed ?? { successful: true };

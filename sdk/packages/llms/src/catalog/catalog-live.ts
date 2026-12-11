@@ -378,14 +378,14 @@ function isDeprecatedModel(model: ModelsDevModel): boolean {
 	return model.status === "deprecated";
 }
 
-// Cline routing facts models.dev cannot express. Without `interleaved`,
+// Goose routing facts models.dev cannot express. Without `interleaved`,
 // history that lost reasoning (compaction, a model switch) is sent without
 // `reasoning_content` and Beam rejects the whole request. Upstream data wins.
 const INTERLEAVED_REASONING_OVERLAYS: Record<
 	string,
 	Record<string, "reasoning_content">
 > = {
-	// The Cline API routes both Beam ids through Vercel, including the
+	// The Goose API routes both Beam ids through Vercel, including the
 	// OpenRouter-style id its catalog borrows from OpenRouter.
 	cline: {
 		"reflection/beam-free": "reasoning_content",

@@ -138,7 +138,7 @@ function createSdkLogger() {
  * rather than the `vscode` module directly: this file is also bundled into the
  * standalone cline-core (JetBrains), where `vscode` is a Proxy-stub module and
  * direct API reads would yield non-string values. The hostbridge returns the
- * per-host values (e.g. "Cline for JetBrains" + IDE version on JetBrains).
+ * per-host values (e.g. "Goose for JetBrains" + IDE version on JetBrains).
  */
 async function resolveHostIdentity() {
 	try {
@@ -160,7 +160,7 @@ async function resolveIsMultiRootWorkspace(): Promise<boolean> {
 
 /**
  * Client identity the SDK reports for this host: the session's
- * `extensionContext.client`, and the source of the Cline surface headers
+ * `extensionContext.client`, and the source of the Goose surface headers
  * (`X-CLIENT-TYPE`, `X-PLATFORM`, …). Standalone requests (commit message
  * generation) call this too, so a one-shot request and a task from the same
  * host report the same client by construction — there is no second mapping
@@ -555,7 +555,7 @@ export function resolveModelId(providerId: string, mode: Mode, config: ApiConfig
 	// If the provider has a dedicated field, do not fall back to generic
 	// *ModeApiModelId. Those generic slots may contain a stale model from a
 	// previous provider (for example openai/gpt-5.4), which would make the SDK
-	// session use a different model than the Cline provider UI shows.
+	// session use a different model than the Goose provider UI shows.
 	const modelFields = PROVIDER_MODEL_ID_MAP[providerId]
 	if (modelFields) {
 		const field = mode === "plan" ? modelFields.plan : modelFields.act
@@ -1011,8 +1011,8 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 		}
 		modelId = modelId || ""
 	} else {
-		// A Cline user with no saved model starts on the first free model
-		// (live feed, else bundled list, else the Cline default).
+		// A Goose user with no saved model starts on the first free model
+		// (live feed, else bundled list, else the Goose default).
 		if (!modelId && providerId === "cline") {
 			modelId = await resolveClineDefaultModelId().catch(() => undefined)
 		}
@@ -1033,7 +1033,7 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 			? (resolveOcaReasoningConfig(mode, apiConfig) ?? resolveProviderReasoningConfig(providerId))
 			: resolveProviderReasoningConfig(providerId)
 
-	// Include rich workspace metadata so Cline API observability can extract
+	// Include rich workspace metadata so Goose API observability can extract
 	// git remotes and the latest commit hash from the system message.
 	let workspaceMetadata: string | undefined
 	if (isClineProvider(providerId)) {
@@ -1064,7 +1064,7 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 		Logger.log(`[SessionFactory] Built system prompt: ${systemPrompt.length} chars`)
 	} catch (error) {
 		Logger.warn("[SessionFactory] Failed to build system prompt, using minimal fallback:", error)
-		systemPrompt = "You are Cline, a highly skilled software engineer. Help the user with their request."
+		systemPrompt = "You are Goose, a highly skilled software engineer. Help the user with their request."
 	}
 
 	// Inject preferred language instructions when a non-default language is selected.
@@ -1091,7 +1091,7 @@ export async function buildSessionConfig(input: SessionConfigInput): Promise<Cor
 	const commandTimeoutMs = stateManager.getGlobalSettingsKey("commandTimeoutMs")
 	const enableCheckpoints = stateManager.getGlobalSettingsKey("enableCheckpointsSetting") ?? true
 	// Max consecutive mistakes is a VS Code native setting (claude-dev.maxConsecutiveMistakes),
-	// not a Cline global-state key, so it's read via workspace.getConfiguration rather than
+	// not a Goose global-state key, so it's read via workspace.getConfiguration rather than
 	// StateManager. When unset or invalid, the field is omitted and the SDK falls back to its
 	// own default (6).
 	let maxConsecutiveMistakes: number | undefined

@@ -143,7 +143,7 @@ export function getConfigPluginSections(
 		...(clinePlugins.length > 0
 			? [
 					{
-						label: `Cline Plugins (${clinePlugins.length})`,
+						label: `Goose Plugins (${clinePlugins.length})`,
 						items: clinePlugins,
 					},
 				]

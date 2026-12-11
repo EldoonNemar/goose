@@ -316,7 +316,7 @@ export class CloudSessionApi {
 			if (!token?.trim()) {
 				throw new CloudSessionError(
 					"authentication_required",
-					"Sign in to Cline before starting a cloud session.",
+					"Sign in to Goose before starting a cloud session.",
 				);
 			}
 			if (token.trim() === rejectedToken)
@@ -578,7 +578,7 @@ export class CloudSessionApi {
 		if (!initialAuthToken) {
 			throw new CloudSessionError(
 				"authentication_required",
-				"Sign in to Cline before starting a cloud session.",
+				"Sign in to Goose before starting a cloud session.",
 			);
 		}
 		const creationAuth: CreationAuth = {
@@ -1006,7 +1006,7 @@ export class CloudSessionApi {
 		if (!token?.trim()) {
 			throw new CloudSessionError(
 				"authentication_required",
-				"Sign in to Cline to load this session's history.",
+				"Sign in to Goose to load this session's history.",
 			);
 		}
 		const response = await this.fetchImpl(

@@ -1,10 +1,10 @@
 ---
 title: "Code Examples"
 sidebarTitle: "Code Examples"
-description: "Use the Cline API from Python, Node.js, curl, the Cline CLI, and the VS Code extension."
+description: "Use the Goose API from Python, Node.js, curl, the Goose CLI, and the VS Code extension."
 ---
 
-The Cline API is OpenAI-compatible, so any library or tool that works with OpenAI also works with the Cline API. Just change the base URL and API key.
+The Goose API is OpenAI-compatible, so any library or tool that works with OpenAI also works with the Goose API. Just change the base URL and API key.
 
 ## curl
 
@@ -39,7 +39,7 @@ curl -X POST https://api.cline.bot/api/v1/chat/completions \
 
 ### OpenAI SDK
 
-The [OpenAI Python SDK](https://github.com/openai/openai-python) works with the Cline API by setting `base_url`. Send the `X-Response-Format: openai` header so non-streaming responses use the standard OpenAI shape:
+The [OpenAI Python SDK](https://github.com/openai/openai-python) works with the Goose API by setting `base_url`. Send the `X-Response-Format: openai` header so non-streaming responses use the standard OpenAI shape:
 
 ```python
 from openai import OpenAI
@@ -153,7 +153,7 @@ print(data["choices"][0]["message"]["content"])
 
 ### OpenAI SDK
 
-The [OpenAI Node.js SDK](https://github.com/openai/openai-node) works with the Cline API by setting `baseURL`. Send the `X-Response-Format: openai` header so non-streaming responses use the standard OpenAI shape:
+The [OpenAI Node.js SDK](https://github.com/openai/openai-node) works with the Goose API by setting `baseURL`. Send the `X-Response-Format: openai` header so non-streaming responses use the standard OpenAI shape:
 
 ```typescript
 import OpenAI from "openai"
@@ -218,9 +218,9 @@ const data = await response.json()
 console.log(data.choices[0].message.content)
 ```
 
-## Cline CLI
+## Goose CLI
 
-The [Cline CLI](/cli/cli-reference) is the fastest way to use the Cline API from your terminal. It handles authentication, streaming, and tool execution for you.
+The [Goose CLI](/cli/cli-reference) is the fastest way to use the Goose API from your terminal. It handles authentication, streaming, and tool execution for you.
 
 ### Setup
 
@@ -228,7 +228,7 @@ The [Cline CLI](/cli/cli-reference) is the fastest way to use the Cline API from
 # Install
 npm install -g @anthropic-ai/cline
 
-# Authenticate with a Cline API key
+# Authenticate with a Goose API key
 cline auth -p cline -k "YOUR_API_KEY" -m anthropic/claude-sonnet-4-6
 ```
 
@@ -252,16 +252,16 @@ See the [CLI Reference](/cli/cli-reference) for all commands and options.
 
 ## VS Code / JetBrains
 
-The Cline extension handles the API integration for you:
+The Goose extension handles the API integration for you:
 
-1. Open the Cline panel in your editor
-2. Select **Cline** as the provider in the model picker
-3. Sign in with your Cline account
-4. Start chatting or give Cline a task
+1. Open the Goose panel in your editor
+2. Select **Goose** as the provider in the model picker
+3. Sign in with your Goose account
+4. Start chatting or give Goose a task
 
 Your API key is managed automatically. No manual configuration needed.
 
-For setup instructions, see [Installing Cline](/getting-started/installing-cline) and [Authorizing with Cline](/getting-started/authorizing-with-cline).
+For setup instructions, see [Installing Goose](/getting-started/installing-cline) and [Authorizing with Goose](/getting-started/authorizing-with-cline).
 
 ## Related
 
@@ -276,6 +276,6 @@ For setup instructions, see [Installing Cline](/getting-started/installing-cline
     Browse available models.
   </Card>
   <Card title="CLI Reference" icon="terminal" href="/cli/cli-reference">
-    Complete Cline CLI command reference.
+    Complete Goose CLI command reference.
   </Card>
 </CardGroup>

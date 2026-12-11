@@ -103,7 +103,7 @@ describe("provider-ids", () => {
 		);
 	});
 
-	it("registers ClinePass as a distinct Cline-compatible built-in provider", async () => {
+	it("registers ClinePass as a distinct Goose-compatible built-in provider", async () => {
 		expect(BUILT_IN_PROVIDER_IDS).toContain("cline-pass");
 		const models = await getModelsForProvider("cline-pass");
 		const provider = await getProvider("cline-pass");

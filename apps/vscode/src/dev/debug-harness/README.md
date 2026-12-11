@@ -1,6 +1,6 @@
 # Debug Harness
 
-An HTTP-controlled debug server for the Cline VSCode extension. Provides
+An HTTP-controlled debug server for the Goose VSCode extension. Provides
 programmatic access to:
 
 - **Extension host debugging** (Node.js): breakpoints, evaluate, step, pause/resume via CDP
@@ -83,9 +83,9 @@ opening a real browser, URLs are:
 | `oauth.simulate_callback` | `{path, code?, state?, provider?, token?}` | Build a vscode:// callback URI (for MCP/provider OAuth) |
 | `oauth.read_captured_urls_file` | | Read the on-disk JSONL file of captured URLs |
 
-### Testing Cline OAuth (login flow)
+### Testing Goose OAuth (login flow)
 
-The Cline OAuth flow uses the SDK's local callback server. When the user
+The Goose OAuth flow uses the SDK's local callback server. When the user
 clicks "Login", the SDK:
 
 1. Starts a local HTTP server on a random port
@@ -100,7 +100,7 @@ clicks "Login", the SDK:
 # 1. Click "Login" in the debugee's sidebar
 curl localhost:19229/api -d '{"method":"ui.open_sidebar"}'
 # Dismiss overlays first (see "Dismissing Promotional Overlays" below)
-curl localhost:19229/api -d '{"method":"ui.locator","params":{"text":"Login to Cline","frame":"sidebar","action":"click"}}'
+curl localhost:19229/api -d '{"method":"ui.locator","params":{"text":"Login to Goose","frame":"sidebar","action":"click"}}'
 
 # 2. Check captured URLs to find the authorization URL
 curl localhost:19229/api -d '{"method":"oauth.captured_urls"}'
@@ -316,7 +316,7 @@ Call `connect_webview` first after the sidebar is open (only needed for breakpoi
 | `ui.fill` | `{selector, text, frame?}` | Fill input |
 | `ui.press` | `{key}` | Press key (e.g., "Enter", "Meta+Shift+p") |
 | `ui.type` | `{text, delay?}` | Type text |
-| `ui.open_sidebar` | | Open the Cline sidebar |
+| `ui.open_sidebar` | | Open the Goose sidebar |
 | `ui.frames` | | List all frames |
 | `ui.wait_for_selector` | `{selector, frame?, timeout?}` | Wait for element |
 | `ui.command_palette` | `{command}` | Open command palette and run command |
@@ -368,7 +368,7 @@ curl localhost:19229/api -d '{"method":"ext.resume"}'
 # Dismiss overlays, then click Login
 curl localhost:19229/api -d '{"method":"ui.open_sidebar"}'
 curl localhost:19229/api -d '{"method":"web.evaluate","params":{"expression":"document.querySelectorAll(\".sr-only\").forEach(el => el.parentElement?.click())"}}'
-curl localhost:19229/api -d '{"method":"ui.locator","params":{"text":"Login to Cline","frame":"sidebar","action":"click"}}'
+curl localhost:19229/api -d '{"method":"ui.locator","params":{"text":"Login to Goose","frame":"sidebar","action":"click"}}'
 
 # Check what URL was captured
 curl localhost:19229/api -d '{"method":"oauth.captured_urls"}'
@@ -430,7 +430,7 @@ curl localhost:19229/api -d '{"method":"ui.screenshot"}'
 existing data from your real `~/.cline`, copy it: `cp -r ~/.cline ~/.cline2`. Be aware that
 secrets (API keys, auth tokens) will be shared if you do this.
 
-**⚠️ "Introducing Cline Kanban" overlay**: On fresh launches, a full-screen promo overlay may
+**⚠️ "Introducing Goose Kanban" overlay**: On fresh launches, a full-screen promo overlay may
 appear in the sidebar. It blocks all interactions and makes screenshots useless. **Dismiss it
 immediately after opening the sidebar**, before doing anything else:
 ```bash
@@ -443,11 +443,11 @@ and return `{path}` in the response. **Do NOT `open` the file** — on macOS thi
 which covers the VSCode window. Use `read_file` on the returned path to examine the image.
 
 **OAuth with real providers**: The browser capture only intercepts the URL that the debugee tries
-to open. For Cline OAuth, the SDK's local callback server is still running and will accept
+to open. For Goose OAuth, the SDK's local callback server is still running and will accept
 redirects. For provider OAuth (OpenRouter, MCP), you need to simulate the `vscode://` callback
 URI — see the OAuth testing section above.
 
-**Cline OAuth with invalid codes**: If you simulate the OAuth callback with a fake code, the
+**Goose OAuth with invalid codes**: If you simulate the OAuth callback with a fake code, the
 SDK's token exchange will fail (the provider won't recognize the code). You need either a real
 authorization code (obtained by completing the flow in a browser) or a way to mock the token
 exchange endpoint.
@@ -457,7 +457,7 @@ exchange endpoint.
 **"Inspector not available on port 9230"**: The extension host hasn't started yet. Wait longer
 or check that the extension built correctly.
 
-**"Sidebar frame not found"**: The Cline sidebar isn't open. Use `ui.open_sidebar` first.
+**"Sidebar frame not found"**: The Goose sidebar isn't open. Use `ui.open_sidebar` first.
 
 **"Webview CDP not connected"**: Call `connect_webview` after the sidebar is open. If it fails,
 webview breakpoints aren't available, but `web.evaluate` still works via Playwright.

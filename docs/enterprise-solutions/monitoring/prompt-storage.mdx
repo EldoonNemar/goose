@@ -3,11 +3,11 @@ title: "Prompt Storage"
 description: "Backup conversation history to S3 or Cloudflare R2 for compliance, audit, and analysis"
 ---
 
-Prompt Storage allows enterprises to automatically back up Cline conversation history to cloud storage (AWS S3 or Cloudflare R2). This provides a centralized repository for compliance, audit trails, and usage analysis while maintaining local storage as the primary source of truth.
+Prompt Storage allows enterprises to automatically back up Goose conversation history to cloud storage (AWS S3 or Cloudflare R2). This provides a centralized repository for compliance, audit trails, and usage analysis while maintaining local storage as the primary source of truth.
 
 ## Overview
 
-Every Cline task conversation is stored locally in `~/.cline/data/tasks/<taskId>/api_conversation_history.json`. When prompt storage is enabled, a background sync worker automatically uploads these conversation files to your configured S3 or R2 bucket.
+Every Goose task conversation is stored locally in `~/.cline/data/tasks/<taskId>/api_conversation_history.json`. When prompt storage is enabled, a background sync worker automatically uploads these conversation files to your configured S3 or R2 bucket.
 
 <CardGroup cols={2}>
   <Card title="Compliance Ready" icon="shield-check">
@@ -31,7 +31,7 @@ Every Cline task conversation is stored locally in `~/.cline/data/tasks/<taskId>
 
 ```mermaid
 graph LR
-    A[User] --> B[Cline Extension]
+    A[User] --> B[Goose Extension]
     B --> C[Local Storage<br/>~/.cline/data/tasks/]
     C --> D[Background Sync Worker]
     D --> E[S3/R2 Bucket]
@@ -58,7 +58,7 @@ Prompt storage uploads the following files from each task:
 
 Prompt storage **does not** include:
 
-- ❌ Workspace files not accessed by Cline
+- ❌ Workspace files not accessed by Goose
 - ❌ API keys or secrets  
 - ❌ User credentials or authentication tokens
 
@@ -144,7 +144,7 @@ Prompt storage is configured through Remote Configuration in the `enterpriseTele
 
     <Steps>
       <Step title="Create S3 Bucket">
-        Create a dedicated S3 bucket for Cline conversation storage:
+        Create a dedicated S3 bucket for Goose conversation storage:
         
         ```bash
         aws s3 mb s3://your-cline-prompts --region us-east-1
@@ -222,8 +222,8 @@ Prompt storage is configured through Remote Configuration in the `enterpriseTele
         Save the `AccessKeyId` and `SecretAccessKey` from the output.
       </Step>
 
-      <Step title="Configure in Cline Dashboard">
-        In the Cline admin console at [app.cline.bot](https://app.cline.bot):
+      <Step title="Configure in Goose Dashboard">
+        In the Goose admin console at [app.cline.bot](https://app.cline.bot):
         
         1. Navigate to **Settings** → **Enterprise Telemetry**
         2. Enable **Prompt Uploading**
@@ -289,7 +289,7 @@ Prompt storage is configured through Remote Configuration in the `enterpriseTele
         1. In the R2 dashboard, click **Manage R2 API Tokens**
         2. Click **Create API token**
         3. Configure permissions:
-           - **Token name**: Cline Prompt Storage
+           - **Token name**: Goose Prompt Storage
            - **Permissions**: Object Read & Write
            - **Bucket**: Select your bucket or use All buckets
         4. Click **Create API Token**
@@ -307,8 +307,8 @@ Prompt storage is configured through Remote Configuration in the `enterpriseTele
         Find your account ID in the Cloudflare dashboard under R2 overview.
       </Step>
 
-      <Step title="Configure in Cline Dashboard">
-        In the Cline admin console at [app.cline.bot](https://app.cline.bot):
+      <Step title="Configure in Goose Dashboard">
+        In the Goose admin console at [app.cline.bot](https://app.cline.bot):
         
         1. Navigate to **Settings** → **Enterprise Telemetry**
         2. Enable **Prompt Uploading**
@@ -367,7 +367,7 @@ When `backfillEnabled` is set to `true`:
 
 - On first startup, scans all existing tasks in `~/.cline/data/tasks/`
 - Queues conversation files that haven't been uploaded
-- Useful for enabling prompt storage on an existing Cline deployment
+- Useful for enabling prompt storage on an existing Goose deployment
 - Can generate significant upload volume — monitor queue size
 
 <Warning>
@@ -378,7 +378,7 @@ Enable backfill carefully on large deployments. Consider starting with `backfill
 
 ### Integration with OpenTelemetry
 
-While prompt storage operates independently, it integrates with Cline's observability system:
+While prompt storage operates independently, it integrates with Goose's observability system:
 
 - **Task lifecycle events**: `task.created`, `task.completed` track when conversations are generated
 - **Conversation events**: `task.conversation_turn`, `task.tokens` provide usage metrics
@@ -657,7 +657,7 @@ Task metadata includes:
   </Card>
   
   <Card title="Telemetry" icon="chart-simple" href="/enterprise-solutions/monitoring/telemetry">
-    Learn about Cline's built-in usage telemetry
+    Learn about Goose's built-in usage telemetry
   </Card>
   
   <Card title="Remote Configuration" icon="gear" href="/enterprise-solutions/configuration/remote-configuration/overview">

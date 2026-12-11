@@ -6,7 +6,7 @@ use std::sync::OnceLock;
 use tauri::AppHandle;
 
 const DEV_APP_DIRECTORY: &str = "notification-identity";
-const DEV_BUNDLE_NAME: &str = "Cline.app";
+const DEV_BUNDLE_NAME: &str = "Goose.app";
 const LAUNCH_SERVICES_REGISTER: &str = "/System/Library/Frameworks/CoreServices.framework/Frameworks/LaunchServices.framework/Support/lsregister";
 
 static CONFIGURATION: OnceLock<Result<(), String>> = OnceLock::new();
@@ -201,12 +201,12 @@ mod tests {
         fs::write(&icon, b"test icon").unwrap();
 
         let bundle =
-            create_dev_application_bundle(&executable, &icon, "bot.cline.app.dev", "Cline Dev")
+            create_dev_application_bundle(&executable, &icon, "bot.cline.app.dev", "Goose Dev")
                 .unwrap();
         let plist = fs::read_to_string(bundle.join("Contents/Info.plist")).unwrap();
 
         assert!(plist.contains("<string>bot.cline.app.dev</string>"));
-        assert!(plist.contains("<string>Cline Dev</string>"));
+        assert!(plist.contains("<string>Goose Dev</string>"));
         assert_eq!(
             fs::read_link(bundle.join("Contents/MacOS/cline-app")).unwrap(),
             executable

@@ -135,7 +135,7 @@ function fixture(waitPoint: WaitPoint, organizationId?: string) {
 				knownModels: { "catalog-model": { id: "catalog-model" } },
 				cwd: "/workspace",
 				workspaceRoot: "/workspace",
-				systemPrompt: "normal Cline guidance",
+				systemPrompt: "normal Goose guidance",
 				enableTools: true,
 				enableSpawnAgent: false,
 				enableAgentTeams: false,
@@ -349,7 +349,7 @@ describe("originating-account cloud cleanup", () => {
 		expect(f.host.start).toHaveBeenCalledWith(
 			expect.objectContaining({
 				config: expect.objectContaining({
-					systemPrompt: "normal Cline guidance",
+					systemPrompt: "normal Goose guidance",
 					mode: "act",
 					checkpoint: { enabled: false },
 				}),

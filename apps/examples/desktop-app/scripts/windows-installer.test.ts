@@ -137,7 +137,7 @@ RequestExecutionLevel user
 !include FileFunc.nsh
 !include "${nsisString(hook)}"
 !define MAINBINARYNAME "cline-app"
-Name "Cline cleanup test"
+Name "Goose cleanup test"
 OutFile "${nsisString(installer)}"
 Page instfiles
 AutoCloseWindow true
@@ -207,7 +207,7 @@ SectionEnd
 	}, 120_000);
 
 	test("stops all target x64 processes, releases the file, and preserves another install", async () => {
-		const dir = path.join(root, "Cline 'quoted' $ space (测试)");
+		const dir = path.join(root, "Goose 'quoted' $ space (测试)");
 		const beta = await start(`${dir} Beta`, "cline-cli.exe");
 		const targets = [
 			await start(dir, "cline-app.exe"),

@@ -655,7 +655,7 @@ describe("MessageBuilder", () => {
 
 /**
  * Regression coverage for the real `ToolOperationResult[]` shape emitted by
- * the default Cline tools (run_commands, read_files, search_codebase).
+ * the default Goose tools (run_commands, read_files, search_codebase).
  *
  * The runtime stores these structured results directly as the tool_result
  * `content` array (see `agentPartToContentBlock` in

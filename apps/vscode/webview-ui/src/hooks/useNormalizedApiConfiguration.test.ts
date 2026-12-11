@@ -85,7 +85,7 @@ describe("useNormalizedApiConfiguration", () => {
 		expect(mockResolveProviderModels).not.toHaveBeenCalled()
 	})
 
-	it("uses Cline-specific model fields instead of stale generic or OpenRouter fields", async () => {
+	it("uses Goose-specific model fields instead of stale generic or OpenRouter fields", async () => {
 		setApiConfiguration({
 			actModeApiProvider: "cline",
 			actModeApiModelId: "openai/gpt-5.4",
@@ -100,7 +100,7 @@ describe("useNormalizedApiConfiguration", () => {
 		expect(mockResolveModelInfo).toHaveBeenCalledWith({ providerId: "cline", modelId: "anthropic/claude-sonnet-4.6" })
 	})
 
-	it("asks the backend for the Cline default when no Cline-specific model is selected", async () => {
+	it("asks the backend for the Goose default when no Goose-specific model is selected", async () => {
 		setApiConfiguration({
 			actModeApiProvider: "cline",
 			actModeApiModelId: "openai/gpt-5.4",

@@ -13,7 +13,7 @@ const buildDir = path.join(appDir, "dist-standalone")
 // Matches esbuild.mjs: the JetBrains build passes IS_DEBUG_BUILD=false for releases.
 const production = process.env.IS_DEBUG_BUILD === "false"
 
-// The runtime-files "vscode" module is Cline's own shim, not a third-party package.
+// The runtime-files "vscode" module is Goose's own shim, not a third-party package.
 const OWN_PACKAGES = new Set(["vscode"])
 
 // Every package installed under a node_modules directory, including nested and scoped ones.
@@ -39,7 +39,7 @@ function runtimePackageDirs(): string[] {
 }
 
 generateNotices({
-	product: "Cline for JetBrains IDEs",
+	product: "Goose for JetBrains IDEs",
 	inputs: [],
 	baseDir: appDir,
 	inputLists: {

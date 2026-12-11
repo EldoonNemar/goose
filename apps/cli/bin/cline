@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-// Binary resolver for Cline CLI.
+// Binary resolver for Goose CLI.
 //
 // This script runs with Node.js (available everywhere npm is) and finds the
 // correct platform-specific compiled binary to execute. The compiled binary
@@ -81,7 +81,7 @@ function run(target) {
 			(code === "UNKNOWN" || code === "EACCES" || code === "EPERM")
 		) {
 			console.error(
-				"\nWindows refused to start the Cline binary:\n  " +
+				"\nWindows refused to start the Goose binary:\n  " +
 					target +
 					"\n\n" +
 					"This usually means an application control policy (Smart App Control,\n" +
@@ -168,7 +168,7 @@ function findBinary(startDir) {
 const resolved = findBinary(scriptDir);
 if (!resolved) {
 	console.error(
-		"Could not find the Cline CLI binary for your platform.\n" +
+		"Could not find the Goose CLI binary for your platform.\n" +
 			"Your platform: " +
 			os.platform() +
 			" " +

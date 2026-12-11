@@ -18,7 +18,7 @@
 </table>
 </div>
 
-The Cline SDK is a TypeScript framework for building AI agents that can edit files, run shell commands, browse the web, call APIs, and use any custom tool you give them. It's the same engine that powers [Cline](https://github.com/cline/cline), packaged as a library you can embed in your own applications.
+The Goose SDK is a TypeScript framework for building AI agents that can edit files, run shell commands, browse the web, call APIs, and use any custom tool you give them. It's the same engine that powers [Goose](https://github.com/cline/cline), packaged as a library you can embed in your own applications.
 
 ```typescript
 import { Agent } from "@cline/sdk"
@@ -44,7 +44,7 @@ npm install @cline/sdk
 
 ## SDK Skill
 
-If you use a coding agent (Claude Code, Codex, Cline, etc.), install the [Cline SDK skill](https://github.com/cline/sdk-skill) to give your agent context on the SDK's APIs and best practices to help you build with the Cline SDK.
+If you use a coding agent (Claude Code, Codex, Goose, etc.), install the [Goose SDK skill](https://github.com/cline/sdk-skill) to give your agent context on the SDK's APIs and best practices to help you build with the Goose SDK.
 
 ```bash
 npx skills add cline/sdk-skill
@@ -89,7 +89,7 @@ Explore full working examples in [`examples/`](examples) and app examples in [`a
 | [Hooks](examples/hooks) | File-based and runtime hooks for logging, review gates, context injection, and lifecycle automation |
 | [Cron Automations](examples/cron) | Recurring and event-driven automation specs for scheduled quality checks and PR workflows |
 | [Desktop App](../apps/examples/desktop-app) | Tauri desktop shell with a Bun sidecar backend and Next.js UI |
-| [VS Code Extension App](../apps/examples/vscode) | VS Code extension example that runs Cline sessions over the RPC runtime |
+| [VS Code Extension App](../apps/examples/vscode) | VS Code extension example that runs Goose sessions over the RPC runtime |
 
 ## Custom Tools
 
@@ -256,7 +256,7 @@ The SDK is a layered stack. Use as much or as little as you need:
 
 ## CLI
 
-The Cline CLI gives you terminal access to the full SDK:
+The Goose CLI gives you terminal access to the full SDK:
 
 ```bash
 # Interactive agent
@@ -305,4 +305,4 @@ To contribute to the project, start with our [Contributing Guide](CONTRIBUTING.m
 
 ## License
 
-[Apache 2.0 © 2026 Cline Bot Inc.](../LICENSE)
+[Apache 2.0 © 2026 Goose Bot Inc.](../LICENSE)

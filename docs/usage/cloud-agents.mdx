@@ -1,31 +1,31 @@
 ---
-title: "Cline Cloud Agents"
+title: "Goose Cloud Agents"
 sidebarTitle: "Cloud Agents"
-description: "Use Cline straight from your browser. Give it a task on one of your GitHub repos and it works in its own secure cloud sandbox, with no IDE, CLI, or app to install."
+description: "Use Goose straight from your browser. Give it a task on one of your GitHub repos and it works in its own secure cloud sandbox, with no IDE, CLI, or app to install."
 ---
 
-**Cline Cloud Agents let you use Cline straight from your browser.** Give it a task on one of your GitHub repos and it works in a secure cloud sandbox, writing code and running commands until the job is done, then hands the work back as a branch and pull request.
+**Goose Cloud Agents let you use Goose straight from your browser.** Give it a task on one of your GitHub repos and it works in a secure cloud sandbox, writing code and running commands until the job is done, then hands the work back as a branch and pull request.
 
 Nothing to install. The agent keeps working in the cloud when you close the tab, so you can run several tasks at once and check in on them from any device, including your phone.
 
 <Card title="Start a Cloud Agent" icon="cloud" href="https://app.cline.bot/agents">
-  Log in or create a Cline account, connect GitHub, and start your first task.
+  Log in or create a Goose account, connect GitHub, and start your first task.
 </Card>
 
 ## Getting started
 
 <Steps>
-  <Step title="Log in or create a Cline account">
+  <Step title="Log in or create a Goose account">
     Go to [app.cline.bot](https://app.cline.bot/) and sign in, or create a free account.
   </Step>
   <Step title="Connect GitHub">
-    Connect your GitHub account and choose which repositories Cline can work on. You can connect personal repositories and repositories in organizations you belong to.
+    Connect your GitHub account and choose which repositories Goose can work on. You can connect personal repositories and repositories in organizations you belong to.
   </Step>
   <Step title="Start a task">
     Open the **Agents** tab, pick a repository and branch, choose a model, and describe what you want done.
   </Step>
   <Step title="Review the work">
-    Cline commits to its own branch as it works. When the task is done, ask it to open a pull request, then review and merge it on GitHub like any other PR.
+    Goose commits to its own branch as it works. When the task is done, ask it to open a pull request, then review and merge it on GitHub like any other PR.
   </Step>
 </Steps>
 
@@ -43,9 +43,9 @@ Cloud Agents work in any mobile browser. Start a task on your laptop, close the 
 
 Pick a model when you start a task, and switch to a different one mid-session if you want. Cloud Agents support three providers:
 
-- **ClineFree**: free models you can use to try Cloud Agents without paying anything. See [Cline Free Models](/getting-started/free-models). The free models available change over time, so check the model picker for the current list.
+- **ClineFree**: free models you can use to try Cloud Agents without paying anything. See [Goose Free Models](/getting-started/free-models). The free models available change over time, so check the model picker for the current list.
 - **[ClinePass](/getting-started/clinepass)**: our subscription for open-weight models, with 2-5x the usage compared to standard API rates.
-- **[Cline (usage-billing)](/getting-started/cline-provider)**: pay-as-you-go access to frontier and open models with Cline credits.
+- **[Goose (usage-billing)](/getting-started/cline-provider)**: pay-as-you-go access to frontier and open models with Goose credits.
 
 ## How your work is saved
 
@@ -55,39 +55,39 @@ When a session sits idle for 15 minutes, its sandbox pauses. Open the session ag
 
 ## Steering the agent
 
-Cloud Agents use the same agent as Cline in your editor, desktop app, and terminal:
+Cloud Agents use the same agent as Goose in your editor, desktop app, and terminal:
 
-- **Plan and Act modes**: have Cline plan the change with you before it writes code. See [Plan & Act](/core-workflows/plan-and-act).
+- **Plan and Act modes**: have Goose plan the change with you before it writes code. See [Plan & Act](/core-workflows/plan-and-act).
 - **Approvals**: approve commands and edits as they happen, or turn on auto-approve to let the agent run on its own.
 - **Images**: paste or drag in screenshots and mockups as context.
 - **Follow-ups**: send new instructions at any time to redirect the agent mid-task.
 
 ## Security
 
-Each session runs in an isolated sandbox. Cline's GitHub access in a session is limited to the repository you picked for that session.
+Each session runs in an isolated sandbox. Goose's GitHub access in a session is limited to the repository you picked for that session.
 
 ## Limits
 
-You can have up to 10 Cloud Agent sessions running at once and start up to 50 new sessions per day. If Cline's cloud is at capacity, you'll see a message asking you to try again shortly.
+You can have up to 10 Cloud Agent sessions running at once and start up to 50 new sessions per day. If Goose's cloud is at capacity, you'll see a message asking you to try again shortly.
 
 ## Current limitations
 
-Cloud Agents are new, and some things from local Cline don't carry over to cloud sessions yet:
+Cloud Agents are new, and some things from local Goose don't carry over to cloud sessions yet:
 
 - [Rules](/customization/cline-rules), [skills](/customization/skills), [MCP servers](/mcp/mcp-overview), and [connectors](/cli/connectors) are not loaded in cloud sessions.
 
 ## Prefer working locally?
 
-Cline also runs on your own machine, with the same agent and the same models:
+Goose also runs on your own machine, with the same agent and the same models:
 
 <CardGroup cols={3}>
-  <Card title="Cline Desktop" icon="desktop" href="/usage/cline-desktop">
+  <Card title="Goose Desktop" icon="desktop" href="/usage/cline-desktop">
     A dedicated app for running and managing agent sessions.
   </Card>
   <Card title="IDE Extension" icon="code" href="/usage/ide">
-    Cline in VS Code, Cursor, and JetBrains.
+    Goose in VS Code, Cursor, and JetBrains.
   </Card>
   <Card title="CLI" icon="terminal" href="/usage/cli-overview">
-    Cline in your terminal and in scripts.
+    Goose in your terminal and in scripts.
   </Card>
 </CardGroup>

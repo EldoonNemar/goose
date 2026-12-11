@@ -40,7 +40,7 @@ describe("workspace paths", () => {
 		expect(normalizeWorkspacePath(" /workspace/cline/ ")).toBe(
 			"/workspace/cline",
 		);
-		expect(normalizeWorkspacePath("C:\\Users\\Saoud\\Cline\\")).toBe(
+		expect(normalizeWorkspacePath("C:\\Users\\Saoud\\Goose\\")).toBe(
 			"c:\\users\\saoud\\cline",
 		);
 		expect(normalizeWorkspacePath("/")).toBe("/");
@@ -379,7 +379,7 @@ describe("workspace paths", () => {
 		);
 		expect(isExcludedWorkspacePath("/home/beatrix/projects")).toBe(false);
 		expect(isExcludedWorkspacePath("/workspace/cline")).toBe(false);
-		expect(isExcludedWorkspacePath("C:\\Users\\Saoud\\Cline")).toBe(false);
+		expect(isExcludedWorkspacePath("C:\\Users\\Saoud\\Goose")).toBe(false);
 	});
 
 	it("filters excluded paths out of session-derived workspaces", () => {

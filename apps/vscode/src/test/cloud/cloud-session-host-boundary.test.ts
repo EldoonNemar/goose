@@ -67,7 +67,7 @@ describe("CloudSessionHost real Hub boundary", () => {
 				providerId: "cline",
 				modelId: "fixture-model",
 				apiKey: "fixture-key",
-				systemPrompt: "normal Cline guidance",
+				systemPrompt: "normal Goose guidance",
 				enableTools: false,
 				enableSpawnAgent: false,
 				enableAgentTeams: false,
@@ -88,7 +88,7 @@ describe("CloudSessionHost real Hub boundary", () => {
 		const created = owned.sessionStore?.get(taskId)
 		expect(created?.metadata?.systemPrompt).toEqual(expect.stringContaining(CLOUD_SESSION_SYSTEM_PROMPT))
 		expect(created?.metadata?.systemPrompt).toContain(`cline/${taskId.slice(-8).toLowerCase()}`)
-		expect(created?.metadata?.systemPrompt).toContain("normal Cline guidance")
+		expect(created?.metadata?.systemPrompt).toContain("normal Goose guidance")
 
 		// A status-only connection has no turn subscription. Re-read its snapshot
 		// when another client resumes the same canonical task.

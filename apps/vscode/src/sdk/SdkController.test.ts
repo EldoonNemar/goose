@@ -10,7 +10,7 @@ import { createTaskProxy, type TaskProxy } from "./task-proxy"
 import { resolveWorkspaceManagerPaths, resolveWorkspaceRootPath } from "./workspace-root"
 
 describe("isClineManagedProvider", () => {
-	it("treats both Cline account providers as Cline providers", () => {
+	it("treats both Goose account providers as Goose providers", () => {
 		expect(isClineManagedProvider("cline")).toBe(true)
 		expect(isClineManagedProvider("cline-pass")).toBe(true)
 		expect(isClineManagedProvider("anthropic")).toBe(false)
@@ -351,7 +351,7 @@ describe("SDK remote-config coordination", () => {
 		expect(trustWorkspaceMock).toHaveBeenCalledWith("/second")
 	})
 
-	describe("after a Cline sign-in error offers to retry a prompt", () => {
+	describe("after a Goose sign-in error offers to retry a prompt", () => {
 		function controllerShowingSignInError(options: { existingTask?: boolean } = {}) {
 			const controller = {
 				task: undefined as TaskProxy | undefined,

@@ -58,7 +58,7 @@ export interface LocalModelsViewProps {
 	runtime?: LocalRuntime;
 	/**
 	 * Switches the running session to the model that was just saved. Without
-	 * it the view is the whole app, and tells the user to start Cline.
+	 * it the view is the whole app, and tells the user to start Goose.
 	 */
 	onUse?: (selection: {
 		providerId: LocalRuntime;
@@ -213,7 +213,7 @@ function LocalModelsContent(
 			? { provider: settings.provider, model: settings.model }
 			: undefined;
 	});
-	/** A model to switch Cline to once its download finishes. */
+	/** A model to switch Goose to once its download finishes. */
 	const switchAfterPullRef = useRef<string | undefined>(undefined);
 	/** Loading takes a while, so only the latest switch takes effect. */
 	const switchAttemptRef = useRef(0);
@@ -332,8 +332,8 @@ function LocalModelsContent(
 			// Worded to fit one line at 80 columns with a short model name.
 			setMessage({
 				text: onUse
-					? `Cline now uses ${row.model}. It stays in memory until you unload it (L).`
-					: `Cline now uses ${row.model} (stays in memory, L unloads). Esc, then run cline.`,
+					? `Goose now uses ${row.model}. It stays in memory until you unload it (L).`
+					: `Goose now uses ${row.model} (stays in memory, L unloads). Esc, then run cline.`,
 			});
 		});
 
@@ -587,7 +587,7 @@ function LocalModelsContent(
 		if (key.name === "d" && selectedRow.installed) {
 			if (!selectedRow.deletable) {
 				setMessage({
-					text: `Cline can't delete this model. Remove it in ${runtimeName}.`,
+					text: `Goose can't delete this model. Remove it in ${runtimeName}.`,
 					error: true,
 				});
 			} else if (confirming === selectedRow.model) {
@@ -632,7 +632,7 @@ function LocalModelsContent(
 								]
 							: selectedRow.installed
 								? [
-										"Enter use with Cline",
+										"Enter use with Goose",
 										"←/→ context",
 										selectedRow.loaded ? "L unload" : "L load",
 										"D delete",

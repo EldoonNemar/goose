@@ -14,7 +14,7 @@ export function toPersistedToolResultContent(
 	}
 	if (Array.isArray(output)) {
 		// Structured local and provider tool outputs are persisted as arrays even
-		// when their entries are not media/text blocks (for example Cline
+		// when their entries are not media/text blocks (for example Goose
 		// ToolOperationResult objects and Anthropic web_search_result objects).
 		return output as ToolResultContent["content"];
 	}

@@ -51,12 +51,12 @@ describe("connector launch command", () => {
 	it("uses compiled CLI subcommands without Bun flags", () => {
 		expect(
 			__test__.buildCliConnectCommand(["telegram", "--bot-token", "token"], {
-				execPath: "/Applications/Cline/bin/cline",
+				execPath: "/Applications/Goose/bin/cline",
 				cliPath: "/repo/apps/cli/src/index.ts",
 				exists: () => true,
 			}),
 		).toEqual({
-			launcher: "/Applications/Cline/bin/cline",
+			launcher: "/Applications/Goose/bin/cline",
 			childArgs: ["connect", "telegram", "--bot-token", "token"],
 		});
 	});

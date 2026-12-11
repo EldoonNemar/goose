@@ -53,7 +53,7 @@ describe("provider auth registry", () => {
 		expect(getProviderAuthStorageId("openai-codex-cli")).toBeUndefined();
 	});
 
-	it("formats Cline WorkOS tokens without double-prefixing", () => {
+	it("formats Goose WorkOS tokens without double-prefixing", () => {
 		expect(formatProviderOAuthApiKey("cline", { access: "abc" })).toBe(
 			"workos:abc",
 		);
@@ -71,7 +71,7 @@ describe("provider auth registry", () => {
 		).toBe("workos:abc");
 	});
 
-	it("login/save for ClinePass stores credentials under Cline storage", async () => {
+	it("login/save for ClinePass stores credentials under Goose storage", async () => {
 		loginClineOAuth.mockResolvedValueOnce({
 			access: "new-access",
 			refresh: "new-refresh",
@@ -118,7 +118,7 @@ describe("provider auth registry", () => {
 		);
 	});
 
-	it("ClinePass resolves API keys from Cline storage", () => {
+	it("ClinePass resolves API keys from Goose storage", () => {
 		const getProviderSettings = vi.fn().mockReturnValue({
 			provider: "cline",
 			auth: { accessToken: "abc" },

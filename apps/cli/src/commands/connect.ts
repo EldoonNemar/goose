@@ -275,7 +275,7 @@ async function runConnectAdapterWithResult(
 		},
 		setPersistenceInstanceId: (instanceId) => {
 			persistenceInstanceId = instanceId;
-			// Adapters report their instance id before they build a Cline core, so
+			// Adapters report their instance id before they build a Goose core, so
 			// this lands in the environment before the hub daemon is spawned and
 			// inherited by it. Without it the daemon's autostart pass cannot tell
 			// that this instance is mid-startup and launches a second copy of it.

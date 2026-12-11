@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse (Block Destructive)
+# Goose Hook: PreToolUse (Block Destructive)
 # Blocks dangerous operations
 # Copy to ~/.cline/hooks/PreToolUse.sh and chmod +x
 

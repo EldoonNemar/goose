@@ -541,7 +541,7 @@ describe("MemoizedMarkdown interactions", () => {
 		});
 		await act(async () => {
 			render.resolve({
-				svg: `<svg xmlns="http://www.w3.org/2000/svg"><a xlink:href="${href}" data-testid="diagram-link"><text>Official Cline Docs</text></a></svg>`,
+				svg: `<svg xmlns="http://www.w3.org/2000/svg"><a xlink:href="${href}" data-testid="diagram-link"><text>Official Goose Docs</text></a></svg>`,
 			});
 			await render.promise;
 		});

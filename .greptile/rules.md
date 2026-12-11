@@ -73,7 +73,7 @@ Emission ownership:
 
 `task.completed` marks the moment the **assistant declared the task done**, not the moment
 the SDK session record was finalized. The local runtime emits it when it observes a successful
-`submit_and_exit` tool call (the SDK analog of original Cline's `attempt_completion`). For
+`submit_and_exit` tool call (the SDK analog of original Goose's `attempt_completion`). For
 non-interactive runs that finish without invoking the explicit completion tool,
 `shutdownSession` emits it as a fallback with `source: "shutdown"`.
 

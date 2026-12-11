@@ -278,7 +278,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 		void commitSelection(currentMode, {
 			providerId: "cline",
 			modelId: newModelId,
-		}).catch((err) => console.error("Failed to commit Cline model selection:", err))
+		}).catch((err) => console.error("Failed to commit Goose model selection:", err))
 
 		void handleModeFieldsChange(
 			{
@@ -315,7 +315,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 							? openAiModelInfoSafeDefaults
 							: committedModelInfo || modeFields.clineModelInfo || selected.selectedModelInfo
 						const liveModelInfo = effectiveClineModels?.[currentClineModelId]
-						// Persisted Cline model info is a snapshot from selection time. When the
+						// Persisted Goose model info is a snapshot from selection time. When the
 						// model is still in the catalog, refresh metadata/capability flags from
 						// the live catalog so UI controls reflect current model support.
 						return liveModelInfo ? { ...persistedModelInfo, ...liveModelInfo } : persistedModelInfo
@@ -374,7 +374,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 		return filterOpenRouterModelIds(unfilteredModelIds, "cline", freeClineModelIds)
 	}, [effectiveClineModels, freeClineModelIds])
 
-	// The local Cline catalog has no ClinePass or ClineFree ids; the cloud offers
+	// The local Goose catalog has no ClinePass or ClineFree ids; the cloud offers
 	// those through the featured lists, so search covers them too. Model info
 	// still comes from the catalog alone (catalogModelIds), as the lists carry none.
 	const modelIds = useMemo(() => {
@@ -647,7 +647,7 @@ const ClineModelPicker: React.FC<ClineModelPickerProps> = ({
 						marginTop: 0,
 						color: "var(--vscode-descriptionForeground)",
 					}}>
-					The extension automatically fetches the latest Cline model list.
+					The extension automatically fetches the latest Goose model list.
 				</p>
 			)}
 		</div>

@@ -15,7 +15,7 @@ const BOOLEAN_FLAGS = new Set(["--allow-unsigned-mac", "--skip-build"]);
 const VALUE_FLAGS = new Set(["--platform", "--target"]);
 const VALID_FLAGS = [...BOOLEAN_FLAGS, ...VALUE_FLAGS];
 
-const APP_NAME = "Cline";
+const APP_NAME = "Goose";
 const APP_ROOT = path.resolve(import.meta.dir, "..");
 const BUNDLE_ROOT = path.join(
 	APP_ROOT,
@@ -140,7 +140,7 @@ const assertCanBuildPlatform = (platform: DesktopPlatform): void => {
 		throw new Error(
 			[
 				`cannot build ${platform} desktop bundles from ${host}.`,
-				"Tauri desktop bundles are produced on the target OS because the native bundle tools and bundled Cline CLI binary are platform-specific.",
+				"Tauri desktop bundles are produced on the target OS because the native bundle tools and bundled Goose CLI binary are platform-specific.",
 				"Run this same package script on macOS, Windows, and Linux runners to produce all three artifact sets.",
 			].join("\n"),
 		);
@@ -285,7 +285,7 @@ const main = async () => {
 
 	if (!skipBuild) {
 		// Linux ships deb and rpm only. The AppImage target is skipped because
-		// linuxdeploy cannot process the Bun-compiled Cline CLI (ldd fails on it
+		// linuxdeploy cannot process the Bun-compiled Goose CLI (ldd fails on it
 		// and patchelf corrupts it), which aborts the whole bundle step.
 		if (platform === "linux") {
 			await $`bun run build:binary --bundles deb,rpm`;

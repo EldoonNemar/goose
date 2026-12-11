@@ -566,12 +566,12 @@ jobs:
                   token: ${{ secrets.SLACK_RELEASE_BOT_TOKEN }}
                   payload: |
                     channel: "C0APVKGGZFC"
-                    text: "Cline v${{ github.event.inputs.version }}"
+                    text: "Goose v${{ github.event.inputs.version }}"
                     blocks:
                       - type: "section"
                         text:
                           type: "mrkdwn"
-                          text: "*Cline v${{ github.event.inputs.version }}*"
+                          text: "*Goose v${{ github.event.inputs.version }}*"
                       - type: "section"
                         text:
                           type: "mrkdwn"

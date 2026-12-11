@@ -15,7 +15,7 @@ The SDK supports running agents on cron schedules. Scheduled agents persist acro
 
 Scheduled agents rely on the [hub-spoke architecture](/sdk/architecture/hub-spoke) that is part of `ClineCore`. The hub runs as a background process on your machine. It starts automatically when needed and persists schedules across restarts.
 
-## Creating Schedules Programmatically with Cline SDK
+## Creating Schedules Programmatically with Goose SDK
 
 ```typescript
 import { ClineCore } from "@cline/sdk"
@@ -32,9 +32,9 @@ const runs = cline.automation.listRuns()
 
 `cline.automation` reads schedule files from `~/.cline/cron/`, reconciles them, ingests events and lists runs. [`sdk/examples/cron`](https://github.com/cline/cline/tree/main/sdk/examples/cron) has sample schedule files.
 
-## Schedule Wizard with Cline CLI
+## Schedule Wizard with Goose CLI
 
-If you have the Cline CLI installed (`npm i -g cline`), run `cline schedule` to open an interactive menu for creating and managing schedules, browsing execution history, and viewing performance statistics.
+If you have the Goose CLI installed (`npm i -g cline`), run `cline schedule` to open an interactive menu for creating and managing schedules, browsing execution history, and viewing performance statistics.
 
 ## Creating Schedules with Flags
 

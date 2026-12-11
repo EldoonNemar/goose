@@ -190,7 +190,7 @@ async function resolveCloudModel(
 	assertHandoffAccount(ctx, cloud, scope);
 	if (!modelId || !models.some((model) => model.id === modelId))
 		throw new Error(
-			`The selected model ${modelId || "(none)"} is not available in Cline Cloud for this account. Select a supported model before continuing.`,
+			`The selected model ${modelId || "(none)"} is not available in Goose Cloud for this account. Select a supported model before continuing.`,
 		);
 	return { modelId, organizationId };
 }
@@ -434,7 +434,7 @@ async function handleHandoffOnce(
 		warning =
 			warningKind === "unconfirmed"
 				? "The cloud session was created, but delivery is unconfirmed. Check the conversation before resending."
-				: "The cloud task was created, but the prompt was not sent. Open it with the draft to retry. Closing Cline or approving another /cloud discards this draft.";
+				: "The cloud task was created, but the prompt was not sent. Open it with the draft to retry. Closing Goose or approving another /cloud discards this draft.";
 		if (failure.detail) warning = `${failure.detail} ${warning}`;
 	}
 	assertHandoffAccount(ctx, cloud, scope);

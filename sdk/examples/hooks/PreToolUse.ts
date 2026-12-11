@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Cline Hook: PreToolUse (TypeScript)
+ * Goose Hook: PreToolUse (TypeScript)
  * Logs and filters tool calls with type safety.
  * Copy to ~/.cline/hooks/PreToolUse.ts and chmod +x
  */

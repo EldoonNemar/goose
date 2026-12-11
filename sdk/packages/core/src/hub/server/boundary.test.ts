@@ -685,7 +685,7 @@ describe("HubServerTransport boundaries", () => {
 					clientContext: {
 						name: "cline-desktop",
 						version: "0.0.23",
-						platform: "Cline Desktop",
+						platform: "Goose Desktop",
 						platformVersion: "0.0.23",
 					},
 					userContext: {
@@ -706,7 +706,7 @@ describe("HubServerTransport boundaries", () => {
 		expect(capturedStartInput?.localRuntime?.extensionContext?.client).toEqual({
 			name: "cline-desktop",
 			version: "0.0.23",
-			platform: "Cline Desktop",
+			platform: "Goose Desktop",
 			platformVersion: "0.0.23",
 		});
 		expect(capturedStartInput?.localRuntime?.extensionContext?.user).toEqual({

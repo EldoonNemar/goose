@@ -22,7 +22,7 @@ function getAccountId(): string | undefined {
 	);
 }
 
-/** Evaluate a boolean rollout flag for the persisted Cline account in any host.
+/** Evaluate a boolean rollout flag for the persisted Goose account in any host.
  * Grants are cached for one minute; only an explicit boolean flag enables access.
  */
 export async function isClineAccountFeatureEnabled(

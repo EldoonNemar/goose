@@ -21,7 +21,7 @@ const PROVIDER_API_KEY_URLS: Record<string, string> = {
 	wandb: "https://wandb.ai/settings",
 };
 
-/** Cline account dashboard, where Cline API keys are created and managed. */
+/** Goose account dashboard, where Goose API keys are created and managed. */
 export const CLINE_DASHBOARD_URL = "https://app.cline.bot";
 
 /**

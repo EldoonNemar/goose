@@ -286,7 +286,7 @@ export async function createOpenAICompatibleProviderModule(
 		// middleware operates on the typed `LanguageModelV4Prompt` BEFORE
 		// the converter runs, so the converter sees only text-only tool
 		// messages with adjacent multimodal user messages — the wire
-		// pattern that classic Cline used in production for years (see
+		// pattern that classic Goose used in production for years (see
 		// `convertToOpenAiMessages` in `src/core/api/transform/openai-format.ts`
 		// on origin/main).
 		operations: {

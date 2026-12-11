@@ -3075,7 +3075,7 @@ describe("SessionRuntime auth retry", () => {
 	const authFailure = {
 		status: "failed",
 		error: new Error(
-			"Unauthorized: Please make sure you're using the latest version of Cline and re-authenticate your Cline account.",
+			"Unauthorized: Please make sure you're using the latest version of Goose and re-authenticate your Goose account.",
 		),
 	} satisfies Partial<AgentRunResult>;
 

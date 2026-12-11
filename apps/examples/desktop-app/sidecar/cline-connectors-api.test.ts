@@ -92,12 +92,12 @@ describe("requestConnectorsApi envelope handling", () => {
 			401,
 			JSON.stringify({
 				error:
-					"Unauthorized: Please make sure you're using the latest version of Cline and re-authenticate your Cline account.",
+					"Unauthorized: Please make sure you're using the latest version of Goose and re-authenticate your Goose account.",
 			}),
 		);
 		await expect(listConnections()).rejects.toMatchObject({
 			message:
-				"Unauthorized: Please make sure you're using the latest version of Cline and re-authenticate your Cline account.",
+				"Unauthorized: Please make sure you're using the latest version of Goose and re-authenticate your Goose account.",
 			status: 401,
 		} satisfies Partial<ConnectorsApiError>);
 	});

@@ -30,11 +30,11 @@ describe("menubar connector CLI launch", () => {
 	it("honors an explicit installed CLI path", () => {
 		expect(
 			resolveMenubarConnectorCliLaunchSpec("/workspace", {
-				env: { CLINE_CLI_PATH: "/Applications/Cline/bin/cline" },
+				env: { CLINE_CLI_PATH: "/Applications/Goose/bin/cline" },
 				exists: () => false,
 			}),
 		).toEqual({
-			launcher: "/Applications/Cline/bin/cline",
+			launcher: "/Applications/Goose/bin/cline",
 			connectArgsPrefix: ["connect"],
 			cwd: "/workspace",
 		});

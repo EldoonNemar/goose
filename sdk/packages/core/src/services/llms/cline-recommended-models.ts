@@ -355,8 +355,8 @@ export function peekClineRecommendedModels(): ClineRecommendedModelsData {
 }
 
 /**
- * Default model for a Cline user with no saved choice: the first free model
- * from the live feed, else the first bundled free model, else the Cline
+ * Default model for a Goose user with no saved choice: the first free model
+ * from the live feed, else the first bundled free model, else the Goose
  * default. The fetch already falls back to the bundled list when offline.
  */
 export async function resolveClineDefaultModelId(
@@ -388,7 +388,7 @@ const FEATURED_TIER_BUCKETS: Record<
 		{ tier: "free", select: (data) => data.free },
 	],
 	// ClinePass surfaces its subscription models plus the free models (both
-	// ride the same Cline API; free models bill $0 outside the quota).
+	// ride the same Goose API; free models bill $0 outside the quota).
 	"cline-pass": [
 		{ tier: "subscribed", select: (data) => data.clinePass },
 		{ tier: "free", select: (data) => data.free },

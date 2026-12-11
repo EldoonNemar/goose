@@ -383,7 +383,7 @@ export function SettingsView({
 				baseUrl: updates.baseUrl,
 				configValues: updates.configValues,
 			}).then((saved) => {
-				// A new Cline key may belong to a different account than the
+				// A new Goose key may belong to a different account than the
 				// stored identity; fetchMe writes the key's own account back
 				// (mirrors onboarding's save-then-verify).
 				if (saved && clineKeyChanged) {
@@ -942,7 +942,7 @@ function GeneralSettingsContent() {
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">App icon</p>
 						<p className="text-sm text-muted-foreground">
-							Pick the icon Cline shows in the {appIconLocation}.
+							Pick the icon Goose shows in the {appIconLocation}.
 						</p>
 						{appIconError ? (
 							<p className="mt-2 text-xs text-destructive" role="alert">
@@ -1013,7 +1013,7 @@ function GeneralSettingsContent() {
 					<div className="flex flex-col gap-1">
 						<p className="text-base font-semibold text-foreground">Telemetry</p>
 						<p className="text-sm text-muted-foreground">
-							Enable error and usage reports to help improve Cline.
+							Enable error and usage reports to help improve Goose.
 						</p>
 						{telemetryError ? (
 							<p className="mt-2 text-xs text-destructive" role="alert">
@@ -1034,7 +1034,7 @@ function GeneralSettingsContent() {
 							New user experience
 						</p>
 						<p className="text-sm text-muted-foreground">
-							Replay the first-run experience new users see when they open Cline
+							Replay the first-run experience new users see when they open Goose
 							for the first time.
 						</p>
 					</div>

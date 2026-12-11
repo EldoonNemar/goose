@@ -12,10 +12,10 @@ export type ConnectorsRequestContext = ClineAuthTelemetryContext & {
 };
 
 /**
- * Client for the Cline API connectors proxy (`/api/v1/connectors/*`).
+ * Client for the Goose API connectors proxy (`/api/v1/connectors/*`).
  *
  * The proxy holds the Composio project API key server-side and derives the
- * Composio `user_id` from the authenticated Cline account on every call —
+ * Composio `user_id` from the authenticated Goose account on every call —
  * the reason this proxy exists: Composio project keys cannot be user-scoped,
  * so any client-held key (however permission-scoped) would allow executing
  * tools as other users. See the backend contract notes on each function.
@@ -83,12 +83,12 @@ async function requestConnectorsApi<T>(
 ): Promise<T> {
 	const accountId = options.ctx?.accountId ?? getClineAccountId();
 	if (!accountId || getClineAccountId() !== accountId) {
-		throw new ConnectorsApiError("The signed-in Cline account changed.", 401);
+		throw new ConnectorsApiError("The signed-in Goose account changed.", 401);
 	}
 	const auth = await resolveConnectorsApiAuth(options.ctx);
 	if (!auth) {
 		throw new ConnectorsApiError(
-			"Sign in to your Cline account to use connectors.",
+			"Sign in to your Goose account to use connectors.",
 			401,
 		);
 	}
@@ -105,7 +105,7 @@ async function requestConnectorsApi<T>(
 	// Auth resolution and flag evaluation can yield while the user signs out
 	// or switches accounts. Never submit an old operation with the new token.
 	if (getClineAccountId() !== accountId || auth.accountId !== accountId) {
-		throw new ConnectorsApiError("The signed-in Cline account changed.", 401);
+		throw new ConnectorsApiError("The signed-in Goose account changed.", 401);
 	}
 	let response: Response;
 	try {
@@ -123,7 +123,7 @@ async function requestConnectorsApi<T>(
 		});
 	} catch (error) {
 		throw new ConnectorsApiError(
-			`Cline API request failed: ${error instanceof Error ? error.message : String(error)}`,
+			`Goose API request failed: ${error instanceof Error ? error.message : String(error)}`,
 		);
 	}
 	const text = await response.text();
@@ -143,7 +143,7 @@ async function requestConnectorsApi<T>(
 				(body as { error: string }).error) ||
 			(typeof (body as { message?: unknown }).message === "string" &&
 				(body as { message: string }).message) ||
-			`Cline API returned HTTP ${response.status} for ${method} ${path}`;
+			`Goose API returned HTTP ${response.status} for ${method} ${path}`;
 		throw new ConnectorsApiError(message, response.status);
 	}
 	if (method === "DELETE" && response.status === 204) {

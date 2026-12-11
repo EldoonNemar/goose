@@ -149,7 +149,7 @@ export async function handleProviderCommand(
 					input.providerId;
 				const stored = manager.getProviderSettings(storageProviderId);
 				const previous = storageProviderId === "cline" ? stored : undefined;
-				// A pasted key replaces browser sign-in, including shared Cline Pass auth.
+				// A pasted key replaces browser sign-in, including shared Goose Pass auth.
 				if (
 					input.apiKey?.trim() &&
 					getProviderAuthHandler(input.providerId) &&
@@ -172,7 +172,7 @@ export async function handleProviderCommand(
 				}
 				const saved = await saveLocalProviderSettings(manager, input);
 				if (!saved.enabled) {
-					// Cline Pass stores its credentials under "cline"; removing just the
+					// Goose Pass stores its credentials under "cline"; removing just the
 					// visible provider would leave the shared account signed in.
 					if (storageProviderId !== saved.providerId) {
 						await saveLocalProviderSettings(manager, {

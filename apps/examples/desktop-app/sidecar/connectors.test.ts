@@ -32,11 +32,11 @@ describe("desktop connector lifecycle", () => {
 	it("runs connector commands through the bundled CLI when the shell provides one", () => {
 		expect(
 			__test__.buildCliConnectCommand("/repo", ["telegram"], {
-				desktopCliPath: "C:\\Program Files\\Cline\\cline-cli.exe",
-				execPath: "C:\\Program Files\\Cline\\cline-cli.exe",
+				desktopCliPath: "C:\\Program Files\\Goose\\cline-cli.exe",
+				execPath: "C:\\Program Files\\Goose\\cline-cli.exe",
 			}),
 		).toEqual({
-			launcher: "C:\\Program Files\\Cline\\cline-cli.exe",
+			launcher: "C:\\Program Files\\Goose\\cline-cli.exe",
 			childArgs: ["connect", "telegram"],
 		});
 	});

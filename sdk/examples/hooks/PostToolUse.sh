@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PostToolUse
+# Goose Hook: PostToolUse
 # Logs tool results after execution
 # Copy to ~/.cline/hooks/PostToolUse.sh and chmod +x
 

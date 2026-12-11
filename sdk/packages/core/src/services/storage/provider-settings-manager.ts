@@ -190,7 +190,7 @@ export class ProviderSettingsManager {
 			mkdirSync(dir, { recursive: true, mode: 0o700 });
 		}
 		// Stage to a pid-unique temp file and rename into place. Concurrent
-		// Cline processes (CLI, extension, hub) share this file; a bare
+		// Goose processes (CLI, extension, hub) share this file; a bare
 		// writeFileSync lets readers catch a partial file, which read() treats
 		// as empty settings — indistinguishable from being logged out.
 		const tempPath = `${this.filePath}.${process.pid}.tmp`;

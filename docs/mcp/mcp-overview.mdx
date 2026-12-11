@@ -1,20 +1,20 @@
 ---
 title: "MCP"
 sidebarTitle: "MCP"
-description: "Add, configure, and use MCP servers in Cline."
+description: "Add, configure, and use MCP servers in Goose."
 ---
 
-MCP (Model Context Protocol) lets Cline use external tools and data sources through MCP servers.
+MCP (Model Context Protocol) lets Goose use external tools and data sources through MCP servers.
 
 ## What MCP gives you
 
-- Connect Cline to external APIs and services
-- Add custom tools beyond built-in Cline tools
+- Connect Goose to external APIs and services
+- Add custom tools beyond built-in Goose tools
 - Use either local servers or remote hosted servers
 
 ## Quick start
 
-1. Open **MCP Servers** in Cline
+1. Open **MCP Servers** in Goose
 2. Add a local server manually, or connect to a hosted remote server
 3. Configure credentials/environment variables
 4. Verify tools appear and test one tool call
@@ -27,7 +27,7 @@ Edit your MCP config file and add either:
 
 - **CLI:** `~/.cline/data/settings/cline_mcp_settings.json` (override with the `CLINE_MCP_SETTINGS_PATH` env var)
 - **IDE extensions:**
-  1. In the Cline panel, click the **MCP Servers** icon (stacked server icon in the top toolbar).
+  1. In the Goose panel, click the **MCP Servers** icon (stacked server icon in the top toolbar).
   2. Open the **Configure** tab.
   3. Click **Configure MCP Servers** (button near the bottom).
   4. This opens the MCP settings JSON used by the extension; add/update entries under `mcpServers`.
@@ -148,7 +148,7 @@ In MCP settings you can:
 
 ## CLI
 
-MCP also works in Cline CLI. Configure servers in CLI MCP settings and use the same server definitions.
+MCP also works in Goose CLI. Configure servers in CLI MCP settings and use the same server definitions.
 
 To list servers without the wizard:
 

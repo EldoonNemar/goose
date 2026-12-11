@@ -484,7 +484,7 @@ describe("hub provider management", () => {
 		expect(settings?.aws).toEqual({ region: "us-east-1" });
 	});
 
-	it("clears shared Cline Pass credentials and legacy secrets on disable", async () => {
+	it("clears shared Goose Pass credentials and legacy secrets on disable", async () => {
 		const manager = new ProviderSettingsManager();
 		manager.saveProviderSettings({
 			provider: "cline",

@@ -3,7 +3,7 @@ title: "Multi-Root Workspaces"
 sidebarTitle: "Multi-Root Workspaces"
 ---
 
-Cline works with VSCode's multi-root workspaces, letting you manage multiple project folders or repositories in a single window. Whether you're working with a monorepo or separate Git repositories, Cline can read files, write code, and run commands across all of them.
+Goose works with VSCode's multi-root workspaces, letting you manage multiple project folders or repositories in a single window. Whether you're working with a monorepo or separate Git repositories, Goose can read files, write code, and run commands across all of them.
 
 <Frame>
   <video
@@ -18,7 +18,7 @@ Cline works with VSCode's multi-root workspaces, letting you manage multiple pro
 
 <Warning>
 Multi-root workspaces have two limitations:
-- **Cline rules** only work in the primary workspace folder
+- **Goose rules** only work in the primary workspace folder
 - **[Checkpoints](/core-workflows/checkpoints)** are disabled (restored when you return to a single folder)
 
 See [Current Limitations](#current-limitations) for details.
@@ -30,7 +30,7 @@ Before diving in, it helps to understand the two common patterns for organizing 
 
 ### Why Use Multi-Root Workspaces?
 
-Cline can complete tasks that span multiple projects or repositories:
+Goose can complete tasks that span multiple projects or repositories:
 
 - **Refactoring**: Update an API contract and fix all consumers across repos
 - **Feature development**: Implement a feature that touches frontend, backend, and shared code
@@ -80,7 +80,7 @@ required field.
     └── .git/
 ```
 
-Cline supports both patterns, as well as hybrid setups where some folders are Git repositories and others are not. The key difference: with multiple repositories, each folder has its own `.git` directory and Cline tracks them independently.
+Goose supports both patterns, as well as hybrid setups where some folders are Git repositories and others are not. The key difference: with multiple repositories, each folder has its own `.git` directory and Goose tracks them independently.
 
 ### Adding Folders to Your Workspace
 
@@ -95,11 +95,11 @@ For detailed instructions, see [Microsoft's multi-root workspace guide](https://
 
 ## Working with Multiple Repositories
 
-When you open separate Git repositories in one workspace, Cline treats each as an independent project with its own version control.
+When you open separate Git repositories in one workspace, Goose treats each as an independent project with its own version control.
 
-### What Cline Tracks Per Repository
+### What Goose Tracks Per Repository
 
-For each workspace folder, Cline detects:
+For each workspace folder, Goose detects:
 
 | Property | Description |
 |----------|-------------|
@@ -108,17 +108,17 @@ For each workspace folder, Cline detects:
 | **VCS Type** | Git, Mercurial, or None |
 | **Commit Hash** | Current HEAD commit (for Git/Mercurial repos) |
 
-This means Cline understands that your frontend and backend might be at different commits, on different branches, or even use different version control systems.
+This means Goose understands that your frontend and backend might be at different commits, on different branches, or even use different version control systems.
 
 <Note>
-While Cline detects VCS information for all workspace folders, certain features only use the **primary workspace** (the first folder): [Cline rules](/customization/cline-rules), [skills](/customization/skills#triggering-skills-with-slash-commands), and [Git-related features](/core-workflows/working-with-files) like `@git` mentions.
+While Goose detects VCS information for all workspace folders, certain features only use the **primary workspace** (the first folder): [Goose rules](/customization/cline-rules), [skills](/customization/skills#triggering-skills-with-slash-commands), and [Git-related features](/core-workflows/working-with-files) like `@git` mentions.
 </Note>
 
 ## Referencing Files Across Workspaces
 
 ### Natural Language References
 
-Cline understands natural references to your workspaces:
+Goose understands natural references to your workspaces:
 
 ```text
 "Read the package.json in the frontend folder"
@@ -145,7 +145,7 @@ For explicit references, use the `@workspace:path` syntax:
 This syntax is especially useful when:
 - Multiple workspaces have files with the same name
 - You want to be explicit about which project you mean
-- Cline needs to resolve ambiguity
+- Goose needs to resolve ambiguity
 
 ### How Workspace Names Work
 
@@ -183,7 +183,7 @@ All folders share one Git history. Changes across packages are atomic.
 └── proto/              (git: github.com/acme/service-protos)
 ```
 
-Each service has its own repository. Cline can update the proto definitions and regenerate clients across all services.
+Each service has its own repository. Goose can update the proto definitions and regenerate clients across all services.
 
 **Example prompt:** *"Add a new field to the UserProfile message in proto, then update user-service and gateway to handle it"*
 
@@ -197,7 +197,7 @@ Each service has its own repository. Cline can update the proto definitions and 
 └── types/          (git: github.com/acme/shared-types)
 ```
 
-The types repository defines interfaces used by both client and server. When you update a type, Cline can fix both consumers.
+The types repository defines interfaces used by both client and server. When you update a type, Goose can fix both consumers.
 
 ### Hybrid Setup
 
@@ -209,21 +209,21 @@ The types repository defines interfaces used by both client and server. When you
 └── scripts/        (no VCS - local automation)
 ```
 
-Mix of repositories and plain folders. Cline adapts to each folder's configuration.
+Mix of repositories and plain folders. Goose adapts to each folder's configuration.
 
 ## Current Limitations
 
 Two features have limitations in multi-root workspace mode:
 
-### Cline Rules
+### Goose Rules
 
-[Cline rules](/customization/cline-rules) (`.clinerules/` directory) only work in the **primary workspace** (the first folder in your workspace). Rules in other workspace folders are ignored.
+[Goose rules](/customization/cline-rules) (`.clinerules/` directory) only work in the **primary workspace** (the first folder in your workspace). Rules in other workspace folders are ignored.
 
-**Workaround:** Place shared rules in the primary workspace, or use global rules (`~/Documents/Cline/Rules/`) which apply everywhere.
+**Workaround:** Place shared rules in the primary workspace, or use global rules (`~/Documents/Goose/Rules/`) which apply everywhere.
 
 ### Checkpoints
 
-[Checkpoints](/core-workflows/checkpoints) are disabled in multi-root workspace mode. Cline displays a warning when this happens.
+[Checkpoints](/core-workflows/checkpoints) are disabled in multi-root workspace mode. Goose displays a warning when this happens.
 
 **Why:** Checkpoints use a shadow Git repository to track changes. With multiple repositories, coordinating checkpoints across independent Git histories adds complexity that isn't yet supported.
 
@@ -238,7 +238,7 @@ Both limitations are restored when you return to a single-folder workspace.
 1. **Group related projects** that often need coordinated changes
 2. **Use a workspace file** for reproducible setups across your team
 3. **Name folders clearly** so workspace hints are intuitive
-4. **Consider the primary workspace** for Cline rules placement
+4. **Consider the primary workspace** for Goose rules placement
 
 ### Effective Prompting
 
@@ -250,4 +250,4 @@ Both limitations are restored when you return to a single-folder workspace.
 ### Working with Large Workspaces
 
 - Break large tasks into workspace-specific operations when possible
-- Use [Plan mode](/core-workflows/plan-and-act) to let Cline understand structure first
+- Use [Plan mode](/core-workflows/plan-and-act) to let Goose understand structure first

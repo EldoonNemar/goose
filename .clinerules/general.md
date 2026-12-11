@@ -163,7 +163,7 @@ const isGenerating = explanationInfo.status === "generating" && !wasCancelled
 
 The debug harness (`apps/vscode/src/dev/debug-harness/server.ts`) launches a child
 VSCode via Playwright's `_electron.launch({ env: { ...process.env, ... } })`. If you
-run the harness from a process that was itself spawned by VSCode (e.g. the Cline
+run the harness from a process that was itself spawned by VSCode (e.g. the Goose
 extension host, an integrated terminal, or an agent running inside VSCode), the
 parent's VSCode/Electron env vars leak into the child and break the launch.
 

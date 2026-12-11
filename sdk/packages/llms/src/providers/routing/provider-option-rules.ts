@@ -153,7 +153,7 @@ const routedAnthropicProviderFallbackRule: ProviderOptionRule = {
 	id: "provider.routed-anthropic.fallbacks",
 	phase: "provider",
 	description:
-		"OpenRouter and Cline enable provider failover for Anthropic models.",
+		"OpenRouter and Goose enable provider failover for Anthropic models.",
 	applies: (input) =>
 		(input.request.providerId === "openrouter" ||
 			isClineProvider(input.request.providerId)) &&
@@ -232,7 +232,7 @@ const genericProviderFanoutRule: ProviderOptionRule = {
 const clineGatewayReasoningRule: ProviderOptionRule = {
 	id: "provider.cline.reasoning",
 	phase: "provider-reasoning",
-	description: "Cline gateway accepts the shared gateway reasoning shape.",
+	description: "Goose gateway accepts the shared gateway reasoning shape.",
 	applies: (input) => isClineProvider(input.request.providerId),
 	build: (input) =>
 		buildReasoningPatchForProvider(
@@ -259,7 +259,7 @@ const clineMiniMaxM3GatewayReasoningRule: ProviderOptionRule = {
 	id: "provider.cline.minimax-m3.gateway-reasoning",
 	phase: "provider-reasoning",
 	description:
-		"Cline-routed MiniMax M3 keeps the gateway reasoning shape instead of leaking generic thinking.",
+		"Goose-routed MiniMax M3 keeps the gateway reasoning shape instead of leaking generic thinking.",
 	applies: (input) =>
 		isClineProvider(input.request.providerId) && isMiniMaxM3(input),
 	suppresses: { genericThinking: true },
@@ -397,7 +397,7 @@ const clineReasoningDisabledThinkingRule: ProviderOptionRule = {
 	id: "provider.cline.disable-thinking",
 	phase: "provider",
 	description:
-		"Cline-routed non-Kimi-K2.6 Moonshot Kimi models use thinking.type=disabled when reasoning is disabled.",
+		"Goose-routed non-Kimi-K2.6 Moonshot Kimi models use thinking.type=disabled when reasoning is disabled.",
 	applies: (input) =>
 		isClineProvider(input.request.providerId) &&
 		isMoonshotKimiModel(input) &&

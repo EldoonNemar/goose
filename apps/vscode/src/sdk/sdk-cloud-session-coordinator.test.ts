@@ -97,7 +97,7 @@ function makeCoordinator(overrides: Partial<SdkCloudSessionCoordinatorOptions> =
 				apiKey: "fixture-key",
 				cwd: "/workspace",
 				workspaceRoot: "/workspace",
-				systemPrompt: "normal Cline guidance",
+				systemPrompt: "normal Goose guidance",
 				enableTools: true,
 				enableSpawnAgent: false,
 				enableAgentTeams: false,
@@ -132,7 +132,7 @@ function makeCoordinator(overrides: Partial<SdkCloudSessionCoordinatorOptions> =
 }
 
 describe("SdkCloudSessionCoordinator ownership", () => {
-	it("starts the sandbox in Act with the Act-mode Cline model while the local UI is in Plan mode", async () => {
+	it("starts the sandbox in Act with the Act-mode Goose model while the local UI is in Plan mode", async () => {
 		const host = { status: "idle", readMessages: async () => [], dispose: async () => {} } as unknown as CloudSessionHost
 		vi.spyOn(CloudSessionHost, "connect").mockResolvedValue(host)
 		const startNewSession = vi.fn(async () => ({ sdkHost: host, startResult: { sessionId: record.id } }))
@@ -168,7 +168,7 @@ describe("SdkCloudSessionCoordinator ownership", () => {
 		await coordinator.dispose()
 	})
 
-	it("starts the sandbox on the cloud model picked in Settings over the Act-mode Cline model", async () => {
+	it("starts the sandbox on the cloud model picked in Settings over the Act-mode Goose model", async () => {
 		const host = { status: "idle", readMessages: async () => [], dispose: async () => {} } as unknown as CloudSessionHost
 		vi.spyOn(CloudSessionHost, "connect").mockResolvedValue(host)
 		const { coordinator, cloudSessions } = makeCoordinator({
@@ -709,7 +709,7 @@ describe("SdkCloudSessionCoordinator ownership", () => {
 			loadCloudModels: () => catalog.promise,
 		})
 
-		// Until the catalog is known, the local Cline model is assumed to be offered.
+		// Until the catalog is known, the local Goose model is assumed to be offered.
 		const shown = coordinator.getCloudModelId()
 		expect(shown).toBe("local/retired")
 		const start = coordinator.beginCloudTask({ prompt: "test", repoUrl: record.repoContext.repoUrl! })()
@@ -729,7 +729,7 @@ describe("SdkCloudSessionCoordinator ownership", () => {
 		await coordinator.dispose()
 	})
 
-	it("falls back to the local model and Cline's default when the cloud catalog cannot load, without refetching", async () => {
+	it("falls back to the local model and Goose's default when the cloud catalog cannot load, without refetching", async () => {
 		const loadCloudModels = vi.fn(async (): Promise<CloudModel[]> => {
 			throw new Error("offline")
 		})
@@ -753,7 +753,7 @@ describe("SdkCloudSessionCoordinator ownership", () => {
 		await coordinator.dispose()
 	})
 
-	it("starts from the saved or local model the catalog offers, else ClinePass for a local ClinePass user, else Cline's default", async () => {
+	it("starts from the saved or local model the catalog offers, else ClinePass for a local ClinePass user, else Goose's default", async () => {
 		const catalog = deferred<CloudModel[]>()
 		const globalState: Record<string, unknown> = { cloudModelId: "usage/retired-pick" }
 		let apiConfig: Record<string, unknown> = { actModeApiProvider: "cline-pass", actModeClinePassModelId: "cline-free/local" }
@@ -791,7 +791,7 @@ describe("SdkCloudSessionCoordinator ownership", () => {
 		await coordinator.dispose()
 	})
 
-	it("sends a local ClinePass user without a plan to Cline's default instead of a ClinePass model", async () => {
+	it("sends a local ClinePass user without a plan to Goose's default instead of a ClinePass model", async () => {
 		const plan = deferred<boolean | undefined>()
 		let apiConfig: Record<string, unknown> = { actModeApiProvider: "cline-pass", actModeClinePassModelId: "cline-free/local" }
 		const { coordinator, options } = makeCoordinator({

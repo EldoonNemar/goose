@@ -122,7 +122,7 @@ describe("SdkTaskHistory", () => {
 		expect(result.ts).toBeGreaterThan(0)
 	})
 
-	it("converts SDK persisted conversation messages to Cline messages", () => {
+	it("converts SDK persisted conversation messages to Goose messages", () => {
 		const result = sdkMessagesToClineMessages([
 			{ role: "user", content: "Build the feature" },
 			{ role: "assistant", content: [{ type: "text", text: "Done" }] },
@@ -187,7 +187,7 @@ describe("SdkTaskHistory", () => {
 						input: {
 							path: "/Users/maxpaulus/c/c2/README.md",
 							old_text: "## License",
-							new_text: "## A Note from Cline\n\n> Why do programmers prefer dark mode?",
+							new_text: "## A Note from Goose\n\n> Why do programmers prefer dark mode?",
 						},
 					},
 				],

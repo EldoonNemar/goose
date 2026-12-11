@@ -1,6 +1,6 @@
 # Plugins
 
-A Cline plugin is a TypeScript module that extends any agent built on the Cline SDK. The same plugin runs in the Cline CLI, VS Code and JetBrains extensions, and any custom app built on `@cline/core`.
+A Goose plugin is a TypeScript module that extends any agent built on the Goose SDK. The same plugin runs in the Goose CLI, VS Code and JetBrains extensions, and any custom app built on `@cline/core`.
 
 A plugin can:
 
@@ -260,7 +260,7 @@ When to use `beforeModel` instead: reach for the `beforeModel` hook only if you 
 
 ## Automation Events
 
-Plugins can declare normalized event types and emit them into Cline automation. Hosts that don't have automation enabled simply ignore both -- feature-detect `ctx.automation`.
+Plugins can declare normalized event types and emit them into Goose automation. Hosts that don't have automation enabled simply ignore both -- feature-detect `ctx.automation`.
 
 ```typescript
 manifest: { capabilities: ["automationEvents"] },
@@ -481,7 +481,7 @@ my-cline-plugin/
 
 Key fields:
 
-- `type: "module"` -- required. Cline plugins are ES modules.
+- `type: "module"` -- required. Goose plugins are ES modules.
 - `cline.plugins` -- the discovery contract. Array of entries, each with `paths` (entry files) and `capabilities` (pre-declared, validated before importing).
 - `peerDependencies` for `@cline/core` -- the host already provides it. Marking it optional lets you typecheck in isolation.
 

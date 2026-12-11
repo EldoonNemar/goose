@@ -1,7 +1,7 @@
 {
 	"name": "@cline/shared",
 	"version": "0.2.2",
-	"description": "Shared utilities, types, and schemas for Cline packages",
+	"description": "Shared utilities, types, and schemas for Goose packages",
 	"repository": {
 		"type": "git",
 		"url": "https://github.com/cline/cline",

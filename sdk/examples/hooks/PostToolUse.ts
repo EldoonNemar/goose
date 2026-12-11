@@ -1,6 +1,6 @@
 #!/usr/bin/env bun
 /**
- * Cline Hook: PostToolUse (TypeScript)
+ * Goose Hook: PostToolUse (TypeScript)
  * Logs tool results with structured output.
  * Copy to ~/.cline/hooks/PostToolUse.ts and chmod +x
  */

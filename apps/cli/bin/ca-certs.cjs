@@ -1,4 +1,4 @@
-// Auto-discovery of OS trust anchors for the Cline CLI.
+// Auto-discovery of OS trust anchors for the Goose CLI.
 //
 // Bun does not read the OS trust store, so the 3.x CLI cannot see corporate
 // MITM / self-signed CAs out of the box. This runs in the Node `bin/cline`

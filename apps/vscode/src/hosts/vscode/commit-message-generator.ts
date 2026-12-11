@@ -243,9 +243,9 @@ export async function performCommitMsgGeneration(controller: Controller, gitDiff
 		// avoids sending both reasoning.effort and reasoning.max_tokens, which
 		// some providers (e.g. OpenRouter) reject.
 		//
-		// Resolve the host client identity so the request carries the same Cline
-		// surface headers as a task: the Cline gateway serves models restricted to
-		// Cline product surfaces (the free models) only to requests that identify
+		// Resolve the host client identity so the request carries the same Goose
+		// surface headers as a task: the Goose gateway serves models restricted to
+		// Goose product surfaces (the free models) only to requests that identify
 		// themselves, and answers anything else with HTTP 403.
 		const apiHandler = await buildApiHandlerWithHostContext(apiConfiguration, currentMode, { disableReasoning: true })
 

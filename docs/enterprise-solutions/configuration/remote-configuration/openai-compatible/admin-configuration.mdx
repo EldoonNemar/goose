@@ -1,18 +1,18 @@
 ---
 title: "Configure OpenAI Compatible Provider (Admin)"
 sidebarTitle: "Configure OpenAI Compatible (Admin)"
-description: "This guide explains how administrators configure an OpenAI-compatible endpoint as the organization-wide LLM provider for Cline."
+description: "This guide explains how administrators configure an OpenAI-compatible endpoint as the organization-wide LLM provider for Goose."
 ---
 
 
-As an administrator, you can add an OpenAI-compatible endpoint as the organization-wide LLM provider for all Cline users through the hosted admin console. This covers any provider that exposes an OpenAI-compatible API, including Azure Foundry (Azure OpenAI), self-hosted inference engines (vLLM, TGI), and other compatible services.
+As an administrator, you can add an OpenAI-compatible endpoint as the organization-wide LLM provider for all Goose users through the hosted admin console. This covers any provider that exposes an OpenAI-compatible API, including Azure Foundry (Azure OpenAI), self-hosted inference engines (vLLM, TGI), and other compatible services.
 
 ## Before You Begin
 
 To get started with setting up an OpenAI-compatible provider for your organization, you'll need a few items in place.
 
-**Administrator access to the Cline Admin console**  
-You need admin privileges to enforce provider settings across your organization. If you can navigate to **Settings → Cline Settings** in the admin console at [app.cline.bot](https://app.cline.bot), you have the right access level.
+**Administrator access to the Goose Admin console**  
+You need admin privileges to enforce provider settings across your organization. If you can navigate to **Settings → Goose Settings** in the admin console at [app.cline.bot](https://app.cline.bot), you have the right access level.
 
 **An OpenAI-compatible API endpoint**  
 You need a running endpoint that implements the OpenAI chat completions API. This could be:
@@ -30,8 +30,8 @@ You'll need the base URL of your endpoint and any required authentication header
 ## Configuration Steps
 
 <Steps>
-<Step title="Access Cline Settings">
-Navigate to [app.cline.bot](https://app.cline.bot) and sign in with your administrator account. Go to **Settings → Cline Settings**.
+<Step title="Access Goose Settings">
+Navigate to [app.cline.bot](https://app.cline.bot) and sign in with your administrator account. Go to **Settings → Goose Settings**.
 
 <Info>
 You should see the provider configuration options if you have the correct admin access level.
@@ -93,10 +93,10 @@ This field is only relevant for Azure Foundry deployments.
 <Step title="Save Configuration">
 After configuring your settings, close the provider configuration panel and click **Save** on the settings page to persist your changes.
 
-Once saved, all organization members signed into the Cline extension will automatically use the OpenAI Compatible provider with your configured settings. In the VS Code and JetBrains extensions, they can't select other providers or switch to their personal Cline accounts.
+Once saved, all organization members signed into the Goose extension will automatically use the OpenAI Compatible provider with your configured settings. In the VS Code and JetBrains extensions, they can't select other providers or switch to their personal Goose accounts.
 
 <Warning>
-In the VS Code and JetBrains extensions, members can't switch to personal Cline accounts or other organizations while remote configuration is enabled. Cline Desktop and the CLI don't enforce these restrictions. See [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
+In the VS Code and JetBrains extensions, members can't switch to personal Goose accounts or other organizations while remote configuration is enabled. Goose Desktop and the CLI don't enforce these restrictions. See [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
 </Warning>
 </Step>
 </Steps>

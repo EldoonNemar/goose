@@ -170,7 +170,7 @@ export const ollamaBackend: LocalRuntimeBackend = {
 	},
 
 	async load(model, contextWindow) {
-		// num_ctx must match what Cline sends with each request, otherwise
+		// num_ctx must match what Goose sends with each request, otherwise
 		// Ollama reloads the model on the first message.
 		try {
 			await createClient().generate({

@@ -255,7 +255,7 @@ describe("vertex builtin models", () => {
 });
 
 describe("cline-pass builtin spec", () => {
-	it("registers a distinct Cline-compatible provider with a custom model list", async () => {
+	it("registers a distinct Goose-compatible provider with a custom model list", async () => {
 		const models = await getModelsForProvider("cline-pass");
 		const provider = await getProvider("cline-pass");
 
@@ -294,7 +294,7 @@ describe("cline-pass builtin spec", () => {
 });
 
 describe("built-in provider metadata", () => {
-	it("declares OpenRouter image transport for Cline-compatible gateways", async () => {
+	it("declares OpenRouter image transport for Goose-compatible gateways", async () => {
 		await expect(getProvider("cline")).resolves.toMatchObject({
 			metadata: {
 				imageTransport: "openrouter",
@@ -390,7 +390,7 @@ describe("built-in provider metadata", () => {
 	});
 
 	it("uses generated specs directly when no runtime override is required", () => {
-		// moonshot is intentionally absent: it carries a Cline-specific
+		// moonshot is intentionally absent: it carries a Goose-specific
 		// regional routing override (apiLineBaseUrls) on top of its generated
 		// spec. wandb is absent because it carries a CoreWeave branding override.
 		const generatedOnlyProviderIds = [
@@ -428,7 +428,7 @@ describe("built-in provider metadata", () => {
 
 	it("marks popular providers with a provider capability and rank", async () => {
 		await expect(getProvider("cline")).resolves.toMatchObject({
-			name: "Cline Usage-Billing",
+			name: "Goose Usage-Billing",
 			capabilities: expect.arrayContaining(["popular"]),
 			metadata: { popularRank: 1 },
 		});

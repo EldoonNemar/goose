@@ -40,7 +40,7 @@ service FileService {
   // Search for files in the workspace with fuzzy matching
   rpc searchFiles(FileSearchRequest) returns (FileSearchResults);
 
-  // Toggle a Cline rule (enable or disable)
+  // Toggle a Goose rule (enable or disable)
   rpc toggleClineRule(ToggleClineRuleRequest) returns (ToggleClineRules);
 
   // Toggle a Cursor rule (enable or disable)
@@ -52,7 +52,7 @@ service FileService {
   // Toggle an Agents rule (enable or disable)
   rpc toggleAgentsRule(ToggleAgentsRuleRequest) returns (ClineRulesToggles);
 
-  // Refreshes all rule toggles (Cline, External, and Workflows)
+  // Refreshes all rule toggles (Goose, External, and Workflows)
   rpc refreshRules(EmptyRequest) returns (RefreshedRules);
 
   // Opens a task's conversation history file on disk
@@ -208,7 +208,7 @@ enum RuleScope {
   REMOTE = 2;
 }
 
-// Request to toggle a Cline rule
+// Request to toggle a Goose rule
 message ToggleClineRuleRequest {
   Metadata metadata = 1;
   RuleScope scope = 2; // Scope of the rule (local, global, or remote)

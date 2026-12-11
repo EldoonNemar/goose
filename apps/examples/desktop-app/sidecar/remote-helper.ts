@@ -6,12 +6,12 @@ import {
 } from "@cline/core";
 import { resolveDesktopCliPath } from "./cli-runtime";
 
-/** Base name of the Cline CLI binary the desktop app bundles (Tauri externalBin). */
+/** Base name of the Goose CLI binary the desktop app bundles (Tauri externalBin). */
 export const DESKTOP_CLI_BINARY_NAME = "cline-cli";
 
 // Tauri's Linux bundles (deb, rpm, AppImage) install binaries under `usr/bin`
 // and resources under `usr/lib/<productName>`. The product name differs per
-// release channel ("Cline", "Cline Beta"), so scan the sibling lib directory.
+// release channel ("Goose", "Goose Beta"), so scan the sibling lib directory.
 export function linuxResourceCandidates(
 	executableDirectory: string,
 	relativePath: string,

@@ -105,7 +105,7 @@ function isHubStartupLockHeld(discoveryPath: string): boolean {
  * transaction is in flight (another client may be mid-replacement), or the
  * running Hub matches this build.
  *
- * A mismatch means another Cline installation replaced the shared Hub with a
+ * A mismatch means another Goose installation replaced the shared Hub with a
  * different build (for example, the CLI was updated while the desktop app
  * kept running). This client can keep talking to it over the compatible wire
  * protocol, but it should prompt the user to update and restart so client
@@ -189,7 +189,7 @@ export interface WatchManagedHubBuildOptions {
 
 /**
  * Periodically watch the managed local Hub for a build-identity mismatch and
- * invoke `onMismatch` when another Cline installation has replaced the Hub
+ * invoke `onMismatch` when another Goose installation has replaced the Hub
  * with a different build. Fires once per observed Hub build (it will fire
  * again only if the Hub changes to yet another mismatched build after a
  * compatible one was seen, or a different mismatch reason appears).

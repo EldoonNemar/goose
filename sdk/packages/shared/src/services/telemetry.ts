@@ -109,7 +109,7 @@ export type CoreSpawnReason = (typeof CORE_SPAWN_REASONS)[number];
 export interface TelemetryMetadata {
 	extension_version: string;
 	/**
-	 * The version of the host-side Cline distribution package: the JetBrains plugin version
+	 * The version of the host-side Goose distribution package: the JetBrains plugin version
 	 * (e.g. 1.1.61) on JetBrains, the extension version on VSCode (where it matches
 	 * `extension_version`). Absent when the host does not report one.
 	 */

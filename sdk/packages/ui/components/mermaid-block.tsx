@@ -45,7 +45,7 @@ import {
  * Streamdown's built-in block so the header shows the diagram's filename,
  * downloads are PNG + MMD only (SVG is not an attachable image type and
  * renders blank without foreignObject support), PNGs get an opaque themed
- * background, and colors follow the Cline design tokens for light/dark/accent.
+ * background, and colors follow the Goose design tokens for light/dark/accent.
  */
 
 type RenderState =

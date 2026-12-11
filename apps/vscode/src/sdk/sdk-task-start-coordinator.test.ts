@@ -128,7 +128,7 @@ describe("SdkTaskStartCoordinator", () => {
 		expect(emitted).not.toHaveProperty("files")
 	})
 
-	it("emits a Cline auth error instead of starting when the cline provider has no token", async () => {
+	it("emits a Goose auth error instead of starting when the cline provider has no token", async () => {
 		const { coordinator, options } = makeCoordinator({ config: { providerId: "cline", modelId: "model", apiKey: "" } })
 
 		const sessionId = await coordinator.initTask("needs auth")
@@ -139,7 +139,7 @@ describe("SdkTaskStartCoordinator", () => {
 		expect(options.sessions.startNewSession).not.toHaveBeenCalled()
 	})
 
-	it("emits a Cline auth error instead of starting when ClinePass has no token", async () => {
+	it("emits a Goose auth error instead of starting when ClinePass has no token", async () => {
 		const { coordinator, options } = makeCoordinator({ config: { providerId: "cline-pass", modelId: "model", apiKey: "" } })
 
 		const sessionId = await coordinator.initTask("needs clinepass auth")
@@ -256,7 +256,7 @@ describe("SdkTaskStartCoordinator", () => {
 		expect(options.sessionConfigBuilder.build).toHaveBeenCalledWith({ cwd: "/workspace", mode: "act" })
 	})
 
-	it("emits Cline auth errors when reinitialization fails due auth", async () => {
+	it("emits Goose auth errors when reinitialization fails due auth", async () => {
 		const { coordinator, options } = makeCoordinator()
 		options.sessionConfigBuilder.build.mockRejectedValue(new Error("missing api key"))
 		options.isClineManagedProviderActive.mockReturnValue(true)

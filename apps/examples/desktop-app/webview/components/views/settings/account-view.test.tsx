@@ -142,10 +142,10 @@ describe("AccountView signed-out state", () => {
 		});
 
 		await vi.waitFor(() => {
-			expect(container.textContent).toContain("Sign in to Cline");
+			expect(container.textContent).toContain("Sign in to Goose");
 		});
 		expect(container.textContent).not.toContain(
-			"No Cline account auth token found",
+			"No Goose account auth token found",
 		);
 		// The auth state gates the rest of the overview: signed out means the
 		// balance/organization commands are never fired.
@@ -179,7 +179,7 @@ describe("AccountView signed-out state", () => {
 						return [
 							{
 								organizationId: "org-1",
-								name: "Cline",
+								name: "Goose",
 								active: true,
 								roles: ["member"],
 							},
@@ -197,7 +197,7 @@ describe("AccountView signed-out state", () => {
 		});
 
 		await vi.waitFor(() => {
-			expect(container.textContent).toContain("Sign in to Cline");
+			expect(container.textContent).toContain("Sign in to Goose");
 		});
 		expect(container.textContent).not.toContain("Beatrix");
 	});
@@ -232,7 +232,7 @@ describe("AccountView signed-out state", () => {
 		await vi.waitFor(() => {
 			expect(container.textContent).toContain("Beatrix");
 		});
-		expect(container.textContent).not.toContain("Sign in to Cline");
+		expect(container.textContent).not.toContain("Sign in to Goose");
 	});
 });
 
@@ -271,7 +271,7 @@ describe("AccountView privacy settings", () => {
 		);
 	}
 
-	it("opens the privacy settings path on the Cline web app", async () => {
+	it("opens the privacy settings path on the Goose web app", async () => {
 		const button = await renderSignedIn("/dashboard/account?tab=privacy");
 
 		await act(async () => button?.click());

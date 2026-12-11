@@ -148,7 +148,7 @@ describe("runLocalSlashCommandAction", () => {
 		expect(settled).toBe(true);
 	});
 
-	it("exits Cline with quit", () => {
+	it("exits Goose with quit", () => {
 		vi.useFakeTimers();
 		const exitCline = vi.fn();
 		const actions = makeActions({ exitCline });

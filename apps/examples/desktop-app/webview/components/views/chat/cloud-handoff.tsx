@@ -39,7 +39,7 @@ export function CloudHandoffGitConfirmation({
 				<AlertDialogHeader>
 					<AlertDialogTitle>Continue in cloud?</AlertDialogTitle>
 					<AlertDialogDescription>
-						Cline will push a snapshot to a new GitHub branch and start a cloud
+						Goose will push a snapshot to a new GitHub branch and start a cloud
 						task with a summary of this conversation. You can keep working
 						locally. Later messages and edits stay local.
 						{plan.commits.length > 0 && (

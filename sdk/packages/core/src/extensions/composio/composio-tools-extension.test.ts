@@ -22,8 +22,8 @@ vi.mock("@cline/llms", () => ({
 }));
 
 /**
- * Connector tools execute through the Cline API connectors proxy, so the
- * extension resolves a Cline account token. Mock the token resolution so
+ * Connector tools execute through the Goose API connectors proxy, so the
+ * extension resolves a Goose account token. Mock the token resolution so
  * tests can drive the signed-in / signed-out cases without a real account.
  */
 const beta = vi.hoisted(() => ({ enabled: true }));

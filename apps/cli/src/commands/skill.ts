@@ -13,10 +13,10 @@ export interface SkillCommandIo {
 const SKILLS_PACKAGE = SKILLS_CLI_PACKAGE;
 
 // Subcommands that write skill files into an agent's skills directory. For a
-// `cline skill` command we default these to Cline unless the user picked their
+// `cline skill` command we default these to Goose unless the user picked their
 // own agent. `use` is intentionally excluded: without --agent it prints the
 // generated prompt to stdout, whereas adding --agent would launch that agent
-// interactively instead — not what someone scoping to Cline would expect.
+// interactively instead — not what someone scoping to Goose would expect.
 const CLINE_SCOPED_SUBCOMMANDS = new Set([
 	"add",
 	"install",

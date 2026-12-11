@@ -28,7 +28,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
 
 export const NIGHTLY_NAME = "cline-nightly";
-export const NIGHTLY_DISPLAY_NAME = "Cline (Nightly)";
+export const NIGHTLY_DISPLAY_NAME = "Goose (Nightly)";
 
 export function nightlifyPackageJson(rawContent, version) {
 	if (!version) {

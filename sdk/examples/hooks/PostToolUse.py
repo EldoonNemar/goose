@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Cline Hook: PostToolUse (Python)
+Goose Hook: PostToolUse (Python)
 Logs tool results after execution and enriches with environment context.
 Copy to ~/.cline/hooks/PostToolUse.py and chmod +x
 """

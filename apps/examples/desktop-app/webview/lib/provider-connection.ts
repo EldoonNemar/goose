@@ -10,7 +10,7 @@ import type { Provider } from "@/lib/provider-schema";
  */
 export const OAUTH_PROVIDER_IDS = new Set([
 	"cline",
-	// ClinePass shares the Cline account OAuth credentials (its auth handler
+	// ClinePass shares the Goose account OAuth credentials (its auth handler
 	// stores under the "cline" provider), so it never has its own API key.
 	"cline-pass",
 	"oca",
@@ -22,7 +22,7 @@ export type ProviderAuthKind = "oauth" | "local" | "api-key";
 /**
  * Client-side deadline for `run_provider_oauth_login` invokes. The browser
  * round-trip legitimately takes minutes — the user may still be choosing a
- * browser or confirming a device code, and Cline device codes stay valid for
+ * browser or confirming a device code, and Goose device codes stay valid for
  * many minutes — so the transport's default 120s command deadline would fail
  * a sign-in that is still perfectly viable (observed while verifying
  * cline/cline#14201). The sidecar already bounds the flow by the device-code

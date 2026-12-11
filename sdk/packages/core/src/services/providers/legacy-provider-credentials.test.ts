@@ -34,7 +34,7 @@ describe("clearLegacyProviderCredentials", () => {
 		});
 	});
 
-	it("removes both Cline account secrets from the legacy secrets file", () => {
+	it("removes both Goose account secrets from the legacy secrets file", () => {
 		const dataDir = mkdtempSync(path.join(os.tmpdir(), "desktop-legacy-"));
 		tempDirs.push(dataDir);
 		const secretsPath = path.join(dataDir, "secrets.json");

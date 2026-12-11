@@ -3,8 +3,8 @@ import { dirname, join, resolve, sep } from "node:path";
 import { resolveClineDataDir, resolveClineDir } from "./paths";
 
 /**
- * Folders the user has agreed to let Cline work in. A workspace can carry
- * rules, skills, hooks, and plugins that Cline picks up automatically, so each
+ * Folders the user has agreed to let Goose work in. A workspace can carry
+ * rules, skills, hooks, and plugins that Goose picks up automatically, so each
  * client asks before starting in a folder that is not listed here. The list is
  * shared by the CLI, the desktop app, and the VS Code extension.
  */
@@ -32,7 +32,7 @@ function readTrustedWorkspaces(): string[] {
 }
 
 /**
- * True when the folder is on the allow list. Folders inside Cline's own
+ * True when the folder is on the allow list. Folders inside Goose's own
  * directories (the no-project chat workspace, task worktrees cut from an
  * already trusted repo) never need a prompt.
  */

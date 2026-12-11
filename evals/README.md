@@ -1,6 +1,6 @@
-# Cline Evaluation Framework
+# Goose Evaluation Framework
 
-A layered testing system for measuring Cline's performance at different levels.
+A layered testing system for measuring Goose's performance at different levels.
 
 > Note: Smoke tests (Layer 2) are partially disabled while the eval framework is repointed at the new SDK CLI. The scenarios under `evals/smoke-tests/` are preserved and `npm run eval:smoke:run` still works against whatever `cline` is on `$PATH` (install with `npm i -g cline`). The old build-and-link helpers and the auto-running `cline-evals-regression.yml` workflow are off until someone wires the build step at the new SDK CLI.
 
@@ -54,7 +54,7 @@ Quick validation across providers with real LLM calls:
 - Runs the `cline` CLI with `--config`, `-y`, `-t`, and `-m`
 
 ```bash
-# Set API key (Cline provider)
+# Set API key (Goose provider)
 export CLINE_API_KEY=sk-...
 
 # Run smoke tests

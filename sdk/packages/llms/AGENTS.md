@@ -10,7 +10,7 @@ alwaysApply: true
 
 - `models.dev` catalog data and AI SDK provider behavior are the default
   sources of truth for general model/provider support.
-- Do not build a broad Cline-maintained model capability or behavior registry.
+- Do not build a broad Goose-maintained model capability or behavior registry.
 - `GatewayModelCapability` is semantic: what the model can do, not provider
   quirks, default behavior, or wire-format details.
 - Stable, reliable known-model facts belong in typed `ModelInfo.metadata`

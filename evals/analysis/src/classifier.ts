@@ -1,5 +1,5 @@
 /**
- * Failure classification system for Cline evaluations
+ * Failure classification system for Goose evaluations
  *
  * Classifies failures by matching log patterns against known issues:
  * - Provider bugs (Gemini #7974, Claude #7998)

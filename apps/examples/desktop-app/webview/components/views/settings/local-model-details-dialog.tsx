@@ -246,7 +246,7 @@ export function LocalModelDetailsDialog({
 							) : null}
 						</Section>
 
-						<Section title="How Cline runs it">
+						<Section title="How Goose runs it">
 							<div className="grid gap-3 sm:grid-cols-2">
 								<ReadOnlyField
 									hint={
@@ -274,7 +274,7 @@ export function LocalModelDetailsDialog({
 									<ReadOnlyField
 										hint="Models LM Studio loads on its own unload after an hour idle."
 										label="Keep loaded"
-										value="Until unloaded, when loaded from Cline"
+										value="Until unloaded, when loaded from Goose"
 									/>
 								)}
 								<ReadOnlyField

@@ -95,7 +95,7 @@ describe("LocalModelsSection", () => {
 
 		expect(await screen.findByText("Apple M4 Max · 16 cores · 64 GB unified memory")).toBeTruthy()
 		expect(screen.getAllByText(/Runs well on this machine/).length).toBeGreaterThan(0)
-		fireEvent.click(screen.getByRole("button", { name: "Use with Cline" }))
+		fireEvent.click(screen.getByRole("button", { name: "Use with Goose" }))
 
 		await waitFor(() => expect(mocks.commitModelSelection).toHaveBeenCalledTimes(2))
 		expect(mocks.updateLocalModel).toHaveBeenCalledWith(
@@ -125,15 +125,15 @@ describe("LocalModelsSection", () => {
 		)
 	})
 
-	it("unloads the model Cline was using before loading the next one", async () => {
+	it("unloads the model Goose was using before loading the next one", async () => {
 		mocks.apiConfiguration = { actModeApiProvider: "ollama", actModeOllamaModelId: "qwen3:8b" }
 		mocks.getLocalModelsStatus.mockResolvedValue({
 			value: JSON.stringify({ ...status, installed: [...status.installed, { ...status.installed[0], name: "qwen3:8b" }] }),
 		})
 		render(<LocalModelsSection renderSectionHeader={() => null} />)
 
-		// The model in use has no Use with Cline button, so this is the other one.
-		fireEvent.click(await screen.findByRole("button", { name: "Use with Cline" }))
+		// The model in use has no Use with Goose button, so this is the other one.
+		fireEvent.click(await screen.findByRole("button", { name: "Use with Goose" }))
 
 		await waitFor(() => expect(mocks.commitModelSelection).toHaveBeenCalled())
 		expect(mocks.updateLocalModel.mock.calls.map(([request]) => [request.action, request.runtime, request.model])).toEqual([
@@ -152,7 +152,7 @@ describe("LocalModelsSection", () => {
 		})
 		render(<LocalModelsSection renderSectionHeader={() => null} />)
 
-		fireEvent.click(await screen.findByRole("button", { name: "Use with Cline" }))
+		fireEvent.click(await screen.findByRole("button", { name: "Use with Goose" }))
 
 		await waitFor(() => expect(mocks.commitModelSelection).toHaveBeenCalledTimes(2))
 		const { contextWindow } = mocks.updateLocalModel.mock.calls[0][0]
@@ -175,7 +175,7 @@ describe("LocalModelsSection", () => {
 		)
 		render(<LocalModelsSection renderSectionHeader={() => null} />)
 
-		const [earlier, latest] = await screen.findAllByRole("button", { name: "Use with Cline" })
+		const [earlier, latest] = await screen.findAllByRole("button", { name: "Use with Goose" })
 		fireEvent.click(earlier)
 		fireEvent.click(latest)
 		await waitFor(() => expect(mocks.commitModelSelection).toHaveBeenCalledTimes(2))
@@ -190,7 +190,7 @@ describe("LocalModelsSection", () => {
 
 		// Options run 16K, 32K, ... up to the model's 256K limit; index 3 is 128K.
 		fireEvent.change(await screen.findByLabelText("Context length for qwen3.8:27b"), { target: { value: "3" } })
-		fireEvent.click(screen.getByRole("button", { name: "Use with Cline" }))
+		fireEvent.click(screen.getByRole("button", { name: "Use with Goose" }))
 
 		await waitFor(() => expect(mocks.commitModelSelection).toHaveBeenCalled())
 		expect(mocks.updateLocalModel).toHaveBeenCalledWith(
@@ -220,7 +220,7 @@ describe("LocalModelsSection", () => {
 
 	it("drops a read of the previous server that lands after the address changed", async () => {
 		render(<LocalModelsSection renderSectionHeader={() => null} />)
-		await screen.findByRole("button", { name: "Use with Cline" })
+		await screen.findByRole("button", { name: "Use with Goose" })
 
 		// A read of the old server is still in flight when the address is saved.
 		let finishOldRead = () => {}
@@ -235,11 +235,11 @@ describe("LocalModelsSection", () => {
 
 		fireEvent.click(screen.getByRole("button", { name: /^Server:/ }))
 		fireEvent.click(screen.getByRole("button", { name: "Change server" }))
-		expect(screen.queryByRole("button", { name: "Use with Cline" })).toBeNull()
+		expect(screen.queryByRole("button", { name: "Use with Goose" })).toBeNull()
 		await screen.findByText("Recommended models")
 		await act(async () => finishOldRead())
 
-		expect(screen.queryByRole("button", { name: "Use with Cline" })).toBeNull()
+		expect(screen.queryByRole("button", { name: "Use with Goose" })).toBeNull()
 	})
 
 	it("starts a download and shows its progress", async () => {

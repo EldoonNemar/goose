@@ -135,7 +135,7 @@ vi.mock("@cline/core", async () => ({
 		providerId === "cline" || providerId === "cline-pass" ? "cline" : undefined,
 }))
 
-// Stateful in-memory provider-settings store. Cline credentials are persisted
+// Stateful in-memory provider-settings store. Goose credentials are persisted
 // to providers.json (via the SDK's ProviderSettingsManager), not to secrets, so
 // the credential round-trip tests exercise this store.
 const mockProviderSettings = new Map<string, Record<string, unknown>>()
@@ -446,7 +446,7 @@ describe("AuthService", () => {
 			expect(response.value).toBe("Enter this code in your browser: ABCD-EFGH")
 		})
 
-		it("persists the session start time in Cline auth metadata", async () => {
+		it("persists the session start time in Goose auth metadata", async () => {
 			mockLoginClineOAuth.mockImplementationOnce(async ({ callbacks }) => {
 				callbacks.onAuth({
 					url: "https://example.com/device?user_code=ABCD-EFGH",
@@ -516,7 +516,7 @@ describe("AuthService", () => {
 			testAccess(authService)._clineAuthInfo = authInfo
 			testAccess(authService)._authenticated = true
 
-			// Seed persisted Cline credentials in providers.json.
+			// Seed persisted Goose credentials in providers.json.
 			mockProviderSettings.set("cline", {
 				provider: "cline",
 				auth: { accessToken: "workos:test-access-token", refreshToken: "test-refresh-token", accountId: "user-123" },
@@ -535,7 +535,7 @@ describe("AuthService", () => {
 	})
 
 	describe("token persistence (providers.json)", () => {
-		// Cline OAuth credentials are persisted to providers.json via the SDK's
+		// Goose OAuth credentials are persisted to providers.json via the SDK's
 		// ProviderSettingsManager, not to VSCode secrets. These tests exercise
 		// the round-trip through the public restore/logout surface.
 
@@ -655,7 +655,7 @@ describe("AuthService", () => {
 			expect(mockLastUsedProvider).toBe("cline")
 		})
 
-		it("sets unauthenticated state when providers.json has no Cline auth", async () => {
+		it("sets unauthenticated state when providers.json has no Goose auth", async () => {
 			await authService.restoreRefreshTokenAndRetrieveAuthInfo()
 
 			expect(testAccess(authService)._authenticated).toBe(false)

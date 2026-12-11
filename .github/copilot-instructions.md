@@ -1,4 +1,4 @@
-# Copilot Instructions for Cline
+# Copilot Instructions for Goose
 
 This is a VS Code extension. Read `.clinerules/general.md` for tribal knowledge and nuanced patterns.
 

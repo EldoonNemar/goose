@@ -1,6 +1,6 @@
 # Tools
 
-Tools are how agents interact with the world. The Cline SDK supports both built-in tools (via ClineCore) and custom tools you define yourself.
+Tools are how agents interact with the world. The Goose SDK supports both built-in tools (via ClineCore) and custom tools you define yourself.
 
 ## Creating Custom Tools
 

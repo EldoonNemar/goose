@@ -52,7 +52,7 @@ describe("extractClinePassLimitMessage", () => {
 	});
 });
 
-describe("Cline free model limit messages", () => {
+describe("Goose free model limit messages", () => {
 	const message =
 		"Daily free limit reached on model deepseek/deepseek-v4-flash. Try again in 23h 59m";
 

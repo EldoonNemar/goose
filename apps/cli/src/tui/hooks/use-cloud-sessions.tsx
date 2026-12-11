@@ -36,19 +36,19 @@ export function describeCloudSessionStatus(
 ): string {
 	if (snapshot.status === "provisioning") {
 		const phase = snapshot.record?.metadata.provisioningPhase;
-		if (phase === "cloning_repo") return "Cloning repository in Cline Cloud…";
-		if (phase === "agent_starting") return "Starting agent in Cline Cloud…";
-		return "Starting sandbox in Cline Cloud…";
+		if (phase === "cloning_repo") return "Cloning repository in Goose Cloud…";
+		if (phase === "agent_starting") return "Starting agent in Goose Cloud…";
+		return "Starting sandbox in Goose Cloud…";
 	}
 	if (snapshot.busy || snapshot.status === "running") {
-		return "Working in Cline Cloud";
+		return "Working in Goose Cloud";
 	}
 	if (snapshot.status === "error" || snapshot.status === "failed") {
-		return "Cline Cloud session failed";
+		return "Goose Cloud session failed";
 	}
-	if (snapshot.status === "aborted") return "Stopped in Cline Cloud";
-	if (snapshot.status === "expired") return "Cline Cloud session expired";
-	return "Ready in Cline Cloud";
+	if (snapshot.status === "aborted") return "Stopped in Goose Cloud";
+	if (snapshot.status === "expired") return "Goose Cloud session expired";
+	return "Ready in Goose Cloud";
 }
 
 function errorMessage(error: unknown): string {
@@ -114,7 +114,7 @@ export function useCloudSessions(input: {
 	inputRef.current = input;
 
 	const loadModels = useCallback(async (): Promise<CloudModel[]> => {
-		if (!client) throw new Error("Cline Cloud is not available");
+		if (!client) throw new Error("Goose Cloud is not available");
 		modelsRef.current ??= await client.listModels();
 		return modelsRef.current;
 	}, [client]);
@@ -124,8 +124,8 @@ export function useCloudSessions(input: {
 		const offered = (id: string | undefined) =>
 			id ? models.find((candidate) => candidate.id === id) : undefined;
 		// An explicit pick wins while the catalog still offers it. Otherwise the
-		// default is recomputed each time: the local Cline/ClinePass model if it's
-		// offered, then ClinePass for ClinePass users, then Cline's default
+		// default is recomputed each time: the local Goose/ClinePass model if it's
+		// offered, then ClinePass for ClinePass users, then Goose's default
 		// usage-billed model.
 		const next =
 			offered(explicitModelId) ??
@@ -199,7 +199,7 @@ export function useCloudSessions(input: {
 						<OAuthLoginContent
 							{...ctx}
 							providerId="cline"
-							providerName="Cline"
+							providerName="Goose"
 						/>
 					),
 				});
@@ -243,7 +243,7 @@ export function useCloudSessions(input: {
 			});
 			if (picked) setSelection(picked);
 		} catch (error) {
-			showToast(`Cline Cloud: ${errorMessage(error)}`, "error");
+			showToast(`Goose Cloud: ${errorMessage(error)}`, "error");
 		} finally {
 			pickingRef.current = false;
 			refocusTextarea();
@@ -282,7 +282,7 @@ export function useCloudSessions(input: {
 				setModel(picked);
 			}
 		} catch (error) {
-			showToast(`Cline Cloud: ${errorMessage(error)}`, "error");
+			showToast(`Goose Cloud: ${errorMessage(error)}`, "error");
 		} finally {
 			refocusTextarea();
 		}
@@ -291,7 +291,7 @@ export function useCloudSessions(input: {
 	const toggleTarget = useCallback(() => {
 		if (sessionIdRef.current || sessionStatus) {
 			showToast(
-				"This chat runs in Cline Cloud. Clear it (Ctrl+L) to work locally.",
+				"This chat runs in Goose Cloud. Clear it (Ctrl+L) to work locally.",
 			);
 			return;
 		}
@@ -312,7 +312,7 @@ export function useCloudSessions(input: {
 		(snapshot: CloudSessionSnapshot) => {
 			setSessionStatus(
 				stoppedBeforeSendRef.current
-					? "Stopped in Cline Cloud"
+					? "Stopped in Goose Cloud"
 					: describeCloudSessionStatus(snapshot),
 			);
 			if (snapshot.messages.length > 0) {
@@ -340,13 +340,13 @@ export function useCloudSessions(input: {
 			if (event.sessionId !== sessionId) return;
 			if (event.type === "snapshot") applySnapshot(event.snapshot);
 			if (event.type === "sync_failed") {
-				showToast(`Cline Cloud: ${event.message}`, "error");
+				showToast(`Goose Cloud: ${event.message}`, "error");
 			}
 			if (event.type === "removed") {
 				// The Hub drops sessions on account changes and deletions.
 				modelsRef.current = undefined;
 				reset();
-				showToast("This Cline Cloud session is no longer available.", "error");
+				showToast("This Goose Cloud session is no longer available.", "error");
 			}
 		});
 		const current = client.getSnapshot(sessionId);
@@ -357,7 +357,7 @@ export function useCloudSessions(input: {
 	const submit = useCallback<TuiProps["onSubmit"]>(
 		async (prompt, _mode, delivery, attachments) => {
 			if (!client || !selection) {
-				throw new Error("Choose a repository for Cline Cloud first (Ctrl+K).");
+				throw new Error("Choose a repository for Goose Cloud first (Ctrl+K).");
 			}
 			const generation = generationRef.current;
 			const current = () => generation === generationRef.current;
@@ -368,7 +368,7 @@ export function useCloudSessions(input: {
 			}
 			// Set before any await so Esc already routes to this cloud submit.
 			if (!sessionIdRef.current) {
-				setSessionStatus("Starting sandbox in Cline Cloud…");
+				setSessionStatus("Starting sandbox in Goose Cloud…");
 			}
 			const aborted = {
 				usage: { inputTokens: 0, outputTokens: 0 },
@@ -380,7 +380,7 @@ export function useCloudSessions(input: {
 				// A prompt the sandbox never accepted produces no later snapshot saying so.
 				if (!delivery && !promptAccepted) {
 					stoppedBeforeSendRef.current = true;
-					setSessionStatus("Stopped in Cline Cloud");
+					setSessionStatus("Stopped in Goose Cloud");
 				}
 				return aborted;
 			};
@@ -390,7 +390,7 @@ export function useCloudSessions(input: {
 				// Follow-ups sent while the sandbox starts wait for the same session.
 				if (!sessionIdRef.current) {
 					creatingRef.current ??= (async () => {
-						setSessionStatus("Starting sandbox in Cline Cloud…");
+						setSessionStatus("Starting sandbox in Goose Cloud…");
 						try {
 							const created = await client.create({
 								repoUrl: selection.repo.url,
@@ -473,7 +473,7 @@ export function useCloudSessions(input: {
 			void client
 				.abort(id)
 				.catch((error) =>
-					showToast(`Cline Cloud: ${errorMessage(error)}`, "error"),
+					showToast(`Goose Cloud: ${errorMessage(error)}`, "error"),
 				);
 		}
 		return true;
@@ -497,7 +497,7 @@ export function useCloudSessions(input: {
 
 	return {
 		statusBar,
-		/** Prompts go to Cline Cloud rather than the local agent. */
+		/** Prompts go to Goose Cloud rather than the local agent. */
 		active: !!client && target === "cloud",
 		hasRepository: !!selection,
 		/** True from the first cloud submit, including while the sandbox is created. */

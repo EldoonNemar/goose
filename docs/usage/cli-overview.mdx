@@ -1,13 +1,13 @@
 ---
 title: "CLI Overview"
 sidebarTitle: "CLI Overview"
-description: "Use Cline CLI for interactive terminal sessions and automated headless workflows."
+description: "Use Goose CLI for interactive terminal sessions and automated headless workflows."
 ---
 
 ## Prerequisites
 
-- Cline CLI installed (install via `npm i -g cline`)
-- Provider authenticated (`cline auth`) — use the Cline Provider, ClinePass, or your own provider key ([Authorization Guide](/getting-started/authorizing-with-cline#cli-setup))
+- Goose CLI installed (install via `npm i -g cline`)
+- Provider authenticated (`cline auth`) — use the Goose Provider, ClinePass, or your own provider key ([Authorization Guide](/getting-started/authorizing-with-cline#cli-setup))
 
 ## Quick Start
 
@@ -101,7 +101,7 @@ Source of truth: [CLI Reference](/cli/cli-reference)
 | `--config <dir>` | Use config directory |
 | `--data-dir <dir>` | Use isolated local state |
 | `--json` | Output newline-delimited JSON messages |
-| `--thinking <level>` | Set reasoning effort: `none\|low\|medium\|high\|xhigh`. Bare `--thinking` uses `medium`. Without the flag, Cline uses the level you last chose with `/model`, or else the provider's default |
+| `--thinking <level>` | Set reasoning effort: `none\|low\|medium\|high\|xhigh`. Bare `--thinking` uses `medium`. Without the flag, Goose uses the level you last chose with `/model`, or else the provider's default |
 | `-t, --timeout <seconds>` | Set task timeout |
 
 ## Automation Patterns
@@ -139,9 +139,9 @@ cline --timeout 600 "run full test suite"
 
 ## JSON Output Schema
 
-When you give Cline a task with `--json`, each line is a JSON object with a `type`. Agent events arrive as `agent_event` lines, and a `run_result` line holds the final `text` when the run finishes. The [CLI Reference](/cli/cli-reference#json-output-for-agent-runs) describes the line types.
+When you give Goose a task with `--json`, each line is a JSON object with a `type`. Agent events arrive as `agent_event` lines, and a `run_result` line holds the final `text` when the run finishes. The [CLI Reference](/cli/cli-reference#json-output-for-agent-runs) describes the line types.
 
 ## Next Steps
 
 - [CLI Reference](/cli/cli-reference)
-- [ACP](/usage/acp) — use Cline as the coding agent in Zed, JetBrains IDEs, Neovim, and other ACP clients
+- [ACP](/usage/acp) — use Goose as the coding agent in Zed, JetBrains IDEs, Neovim, and other ACP clients

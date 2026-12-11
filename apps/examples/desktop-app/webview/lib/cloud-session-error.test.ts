@@ -18,7 +18,7 @@ describe("parseCloudSessionError", () => {
 		});
 	});
 
-	it("accepts connect URLs from every known Cline app environment", () => {
+	it("accepts connect URLs from every known Goose app environment", () => {
 		expect(
 			parseCloudSessionError(
 				'CLOUD_SESSION_ERROR:{"code":"github_not_connected","message":"Connect GitHub","connectUrl":"https://staging-app.cline.bot/dashboard/organization/integrations"}',
@@ -26,7 +26,7 @@ describe("parseCloudSessionError", () => {
 		).toBe("https://staging-app.cline.bot/dashboard/organization/integrations");
 	});
 
-	it("drops connect URLs outside the Cline app origins", () => {
+	it("drops connect URLs outside the Goose app origins", () => {
 		for (const hostile of [
 			"https://attacker.example/github-oauth",
 			"https://app.cline.bot.evil.example/dashboard",
@@ -61,7 +61,7 @@ describe("parseCloudSessionError", () => {
 		).toBe(message);
 	});
 
-	it("reassures handoff users when Cline Cloud is unreachable", () => {
+	it("reassures handoff users when Goose Cloud is unreachable", () => {
 		for (const message of [
 			"fetch failed",
 			"Failed to fetch",

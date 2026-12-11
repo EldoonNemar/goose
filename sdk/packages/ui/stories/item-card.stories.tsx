@@ -216,7 +216,7 @@ export const Compositions: Story = {
 					count={18}
 					trailingItem="icon-button"
 					badges={<Badge variant="ghost">Global</Badge>}
-					footer="Published by the Cline team"
+					footer="Published by the Goose team"
 				/>
 			</LabeledExample>
 		</div>
@@ -345,7 +345,7 @@ export const Responsive: Story = {
 						leadingItem="icon"
 						trailingItem="switch"
 						badges={<Badge variant="ghost">Global</Badge>}
-						footer="Published by the Cline team"
+						footer="Published by the Goose team"
 					/>
 				</div>
 			</div>

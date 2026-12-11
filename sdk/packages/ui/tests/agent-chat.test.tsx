@@ -57,13 +57,13 @@ describe("@cline/ui agent chat primitives", () => {
 	it("marks message roles without requiring a runtime message schema", async () => {
 		await render(
 			<Message from="assistant">
-				<MessageContent>Hello from Cline</MessageContent>
+				<MessageContent>Hello from Goose</MessageContent>
 			</Message>,
 		);
 
 		const message = container.querySelector(".cline-chat-message");
 		expect(message?.getAttribute("data-role")).toBe("assistant");
-		expect(message?.textContent).toContain("Hello from Cline");
+		expect(message?.textContent).toContain("Hello from Goose");
 	});
 
 	it("gives the scrollable conversation log accessible defaults", async () => {

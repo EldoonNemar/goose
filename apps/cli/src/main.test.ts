@@ -1290,7 +1290,7 @@ describe("runCli lightweight command dispatch", () => {
 		);
 	});
 
-	it("does not pass non-Cline provider settings as Cline account options", async () => {
+	it("does not pass non-Goose provider settings as Goose account options", async () => {
 		providerSettingsMocks.getLastUsedProviderSettings.mockReturnValue({
 			provider: "openrouter",
 			baseUrl: "https://openrouter.ai/api/v1",
@@ -1321,7 +1321,7 @@ describe("runCli lightweight command dispatch", () => {
 		);
 	});
 
-	it("passes Cline provider settings as Cline account options", async () => {
+	it("passes Goose provider settings as Goose account options", async () => {
 		const clineSettings = {
 			provider: "cline",
 			baseUrl: "https://api.example.test",
@@ -1351,7 +1351,7 @@ describe("runCli lightweight command dispatch", () => {
 		);
 	});
 
-	it("seeds feature flag identity from persisted Cline account id before refreshing flags", async () => {
+	it("seeds feature flag identity from persisted Goose account id before refreshing flags", async () => {
 		const clineSettings = {
 			provider: "cline",
 			model: "anthropic/claude-sonnet-4.6",
@@ -1381,8 +1381,8 @@ describe("runCli lightweight command dispatch", () => {
 		);
 	});
 
-	it("identifies saved Cline accountId for telemetry before runtime events", async () => {
-		// CLINE-2406: when persisted Cline auth includes an accountId, the
+	it("identifies saved Goose accountId for telemetry before runtime events", async () => {
+		// CLINE-2406: when persisted Goose auth includes an accountId, the
 		// runtime path must call identifyTelemetryAccount(accountContext) so
 		// subsequent task.* and workspace.* events carry user_id.
 		const clineSettings = {
@@ -1410,7 +1410,7 @@ describe("runCli lightweight command dispatch", () => {
 		);
 	});
 
-	it("does not call identifyTelemetryAccount in runtime path when no saved Cline accountId", async () => {
+	it("does not call identifyTelemetryAccount in runtime path when no saved Goose accountId", async () => {
 		// CLINE-2406: when no persisted accountId is found (anonymous/unauthenticated),
 		// identifyTelemetryAccount should not be called from the runtime path.
 		const clineSettings = {
@@ -1435,7 +1435,7 @@ describe("runCli lightweight command dispatch", () => {
 
 	it("does not call identifyTelemetryAccount from runtime path when provider is not cline", async () => {
 		// CLINE-2406: identity identification from saved settings only applies
-		// to Cline-provider sessions; other providers use different auth flows.
+		// to Goose-provider sessions; other providers use different auth flows.
 		providerSettingsMocks.getLastUsedProviderSettings.mockReturnValue({
 			provider: "openrouter",
 			model: "openai/gpt-5",

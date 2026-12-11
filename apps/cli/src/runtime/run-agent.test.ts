@@ -47,8 +47,8 @@ const CLINE_PASS_LIMIT_DETAIL_MESSAGE =
 const CLI_CLINE_PASS_LIMIT_MESSAGE = [
 	"ClinePass limit reached",
 	CLINE_PASS_LIMIT_DETAIL_MESSAGE,
-	"Switch to Cline usage-based billing and retry with the Cline provider.",
-	"Interactive CLI: open the model selector with /model, choose Cline, then retry.",
+	"Switch to Goose usage-based billing and retry with the Goose provider.",
+	"Interactive CLI: open the model selector with /model, choose Goose, then retry.",
 	"Headless CLI: rerun with --provider cline.",
 ].join("\n");
 const CLINE_ORG_INDIVIDUAL_INFERENCE_SUBSCRIPTION_MESSAGE =
@@ -1251,7 +1251,7 @@ describe("runAgent", () => {
 		);
 	});
 
-	it("zeros Cline free model costs in JSON results and agent events", async () => {
+	it("zeros Goose free model costs in JSON results and agent events", async () => {
 		const startedAt = new Date("2026-03-22T00:00:00.000Z");
 		const endedAt = new Date("2026-03-22T00:00:01.000Z");
 		vi.stubGlobal(

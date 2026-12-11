@@ -286,12 +286,12 @@ jobs:
           token: ${{ secrets.SLACK_RELEASE_BOT_TOKEN }}
           payload: |
             channel: "C0APVKGGZFC"
-            text: "Cline CLI v${{ steps.version.outputs.version }}"
+            text: "Goose CLI v${{ steps.version.outputs.version }}"
             blocks:
               - type: "section"
                 text:
                   type: "mrkdwn"
-                  text: "Cline CLI v${{ steps.version.outputs.version }}"
+                  text: "Goose CLI v${{ steps.version.outputs.version }}"
               - type: "section"
                 text:
                   type: "mrkdwn"

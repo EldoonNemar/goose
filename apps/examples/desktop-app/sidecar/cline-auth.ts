@@ -9,7 +9,7 @@ import type { BasicLogger, ITelemetryService } from "@cline/shared";
 import { getClineEnvironmentConfig } from "@cline/shared";
 
 /**
- * Shared Cline-account auth for the sidecar: one refresh-aware OAuth manager
+ * Shared Goose-account auth for the sidecar: one refresh-aware OAuth manager
  * for every caller (account requests, integrations, the connectors proxy).
  * The singleton coalesces local callers; RuntimeOAuthTokenManager also locks
  * refresh/read/save across processes sharing the provider settings file.
@@ -22,7 +22,7 @@ export type ClineAuthTelemetryContext = {
 };
 
 /**
- * Cline access tokens expire between app launches, so callers must resolve
+ * Goose access tokens expire between app launches, so callers must resolve
  * through the refresh-aware manager instead of reading the persisted token
  * directly; the persisted token is only the fallback when a refresh fails.
  */
@@ -52,7 +52,7 @@ export async function resolveFreshClineAuthToken(
 	// existed but yielded nothing — that is the signal a real auth regression
 	// would show up as, so report exactly one event for it.
 	if (!persisted && refreshError) {
-		ctx.logger?.error?.("Cline auth token refresh failed with no fallback", {
+		ctx.logger?.error?.("Goose auth token refresh failed with no fallback", {
 			error: refreshError,
 		});
 		captureAuthRefreshSoftFailure(ctx.telemetry, "cline", {
@@ -71,7 +71,7 @@ export async function resolveFreshClineAuthToken(
 }
 
 /**
- * The signed-in Cline account id, or undefined when signed out. Synchronous
+ * The signed-in Goose account id, or undefined when signed out. Synchronous
  * (persisted provider settings), so identity checks can run inside the
  * no-await state-mutation windows the connector lifecycle relies on.
  */
@@ -82,7 +82,7 @@ export function getClineAccountId(): string | undefined {
 	return accountId || undefined;
 }
 
-/** Base URL of the Cline API (https://api.cline.bot in production), honoring
+/** Base URL of the Goose API (https://api.cline.bot in production), honoring
  * a per-provider baseUrl override and the environment config. */
 export function getClineApiBaseUrl(): string {
 	const override = new ProviderSettingsManager()
@@ -101,7 +101,7 @@ export type ConnectorsApiAuth = {
 };
 
 /**
- * Auth for the Cline API connectors proxy: the account bearer token plus the
+ * Auth for the Goose API connectors proxy: the account bearer token plus the
  * API base URL. Undefined when signed out (or when a refresh fails with no
  * persisted fallback) — connector calls then fail closed.
  */

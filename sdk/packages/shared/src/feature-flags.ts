@@ -1,11 +1,11 @@
 export const FeatureFlag = {
 	/** Enables ClinePass provider/model list exposure in supported clients. */
 	CLINE_PASS: "ext-cline-pass",
-	/** Enables Cloud sessions in the Cline Code desktop app. */
+	/** Enables Cloud sessions in the Goose Code desktop app. */
 	CODE_CLOUD_AGENTS: "code-cloud-agents",
 	/** Shows the GitHub integration step in the desktop app */
 	CODE_ONBOARDING_GITHUB: "code-onboarding-github",
-	/** Enables Composio connectors for the signed-in Cline account. */
+	/** Enables Composio connectors for the signed-in Goose account. */
 	CLINE_COMPOSIO_BETA: "CLINE_COMPOSIO_BETA",
 	/** Tells new cloud session agents to verify visual changes with computer use. */
 	CLOUD_COMPUTER_USE: "cloud-computer-use",
@@ -32,7 +32,7 @@ export type FeatureFlagsAndPayloads = {
 export interface FeatureFlagsContext {
 	/** Stable SDK/client/user identifier used by providers that evaluate per identity. */
 	distinctId?: string;
-	/** Authenticated Cline account/user ID, when available. */
+	/** Authenticated Goose account/user ID, when available. */
 	userId?: string | null;
 	/**
 	 * Authenticated account email, when available. Providers do not send it anywhere.

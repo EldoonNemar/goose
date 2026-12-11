@@ -335,11 +335,11 @@ export async function loadProviderModelCatalog(options?: {
 				(provider.modelList ?? []).map((model) => [model.id, model] as const),
 			),
 		);
-		// Cloud catalogs are billing choices on the same Cline transport. Only
+		// Cloud catalogs are billing choices on the same Goose transport. Only
 		// the account-scoped cloud response determines which models are offered.
 		return buildProviderModelCatalog(
 			Object.entries({
-				cline: "Cline Usage-Billing",
+				cline: "Goose Usage-Billing",
 				"cline-pass": "ClinePass",
 				"cline-cloud": "ClineFree",
 			}).map(([id, name]) => ({

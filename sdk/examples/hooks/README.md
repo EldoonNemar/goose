@@ -82,7 +82,7 @@ echo ".env" >> .clineignore
 cline -i "read the .env file"  # The read is cancelled before it runs
 ```
 
-For the VS Code extension, copy it to `.clinerules/hooks/PreToolUse` (no file extension) instead and check "Enable Hooks" in Cline's feature settings.
+For the VS Code extension, copy it to `.clinerules/hooks/PreToolUse` (no file extension) instead and check "Enable Hooks" in Goose's feature settings.
 
 #### `PreToolUse_RequireReview.sh`
 

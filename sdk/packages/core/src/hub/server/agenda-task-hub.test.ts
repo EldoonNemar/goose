@@ -37,7 +37,7 @@ describe("Hub agenda task vertical slice", () => {
 		mkdirSync(chatWorkspace);
 		const canonicalChatWorkspace = realpathSync.native(chatWorkspace);
 		// Agent-created schedules anchor in the ~/.cline/schedules home; point
-		// the Cline dir at the test root so that home stays inside this test.
+		// the Goose dir at the test root so that home stays inside this test.
 		// Restore via onTestFinished so an early throw (before the try below)
 		// cannot leave the override behind for later tests in this worker.
 		const clineHome = join(root, "cline-home");

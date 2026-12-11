@@ -114,7 +114,7 @@ export type TelemetryMetadata = {
 	 */
 	cline_type: string
 	/**
-	 * The version of the host-side Cline distribution package: the JetBrains plugin version
+	 * The version of the host-side Goose distribution package: the JetBrains plugin version
 	 * (e.g. 1.1.61) on JetBrains, the extension version on VSCode (where it matches
 	 * `extension_version`). Absent when the host does not report one (e.g. CLI).
 	 */
@@ -145,7 +145,7 @@ export type TelemetryMetadata = {
 const MAX_ERROR_MESSAGE_LENGTH = 500
 
 /**
- * TelemetryService handles telemetry event tracking for the Cline extension
+ * TelemetryService handles telemetry event tracking for the Goose extension
  * Uses an abstracted telemetry provider to support multiple analytics backends
  * Respects user privacy settings and VSCode's global telemetry configuration
  */
@@ -225,17 +225,17 @@ export class TelemetryService {
 			RESPONSE_SIZE_BYTES: "cline.grpc.response.size_bytes",
 		},
 		MIGRATION: {
-			// Fires whenever Cline checks an old pre-SDK task and decides whether/how to migrate it.
+			// Fires whenever Goose checks an old pre-SDK task and decides whether/how to migrate it.
 			LEGACY_TASK_ATTEMPTS_TOTAL: "cline.migration.legacy_task.attempts.total",
-			// Fires when the user opens an old task and Cline successfully copies it into SDK session storage.
+			// Fires when the user opens an old task and Goose successfully copies it into SDK session storage.
 			LEGACY_TASK_SUCCESS_TOTAL: "cline.migration.legacy_task.success.total",
-			// Fires when Cline tried to migrate an old task but failed while building or writing the SDK session.
+			// Fires when Goose tried to migrate an old task but failed while building or writing the SDK session.
 			LEGACY_TASK_FAILURES_TOTAL: "cline.migration.legacy_task.failures.total",
 			// Fires when no migration happens because it is unnecessary or impossible, e.g. already migrated or missing old messages.
 			LEGACY_TASK_SKIPPED_TOTAL: "cline.migration.legacy_task.skipped.total",
 			// Fires for every migration decision; measures how long the check/migration took.
 			LEGACY_TASK_DURATION_SECONDS: "cline.migration.legacy_task.duration.seconds",
-			// Fires when Cline finds old conversation messages; records how many old messages were found.
+			// Fires when Goose finds old conversation messages; records how many old messages were found.
 			LEGACY_TASK_LEGACY_MESSAGES_COUNT: "cline.migration.legacy_task.legacy_messages.count",
 			// Fires after conversion; records how many messages made it into SDK-compatible form.
 			LEGACY_TASK_CONVERTED_MESSAGES_COUNT: "cline.migration.legacy_task.converted_messages.count",
@@ -294,7 +294,7 @@ export class TelemetryService {
 			SLASH_COMMAND_USED: "task.slash_command_used",
 			// Tracks when a feature is toggled on/off
 			FEATURE_TOGGLED: "task.feature_toggled",
-			// Tracks when individual Cline rules are toggled on/off
+			// Tracks when individual Goose rules are toggled on/off
 			RULE_TOGGLED: "task.rule_toggled",
 			// Tracks when auto condense setting is toggled on/off
 			AUTO_CONDENSE_TOGGLED: "task.auto_condense_toggled",
@@ -321,7 +321,7 @@ export class TelemetryService {
 			MODEL_FAVORITE_TOGGLED: "ui.model_favorite_toggled",
 			// Tracks when a button is clicked
 			BUTTON_CLICKED: "ui.button_clicked",
-			// Tracks when the Cline panel becomes visible; `source` (PanelOpenedSource) says
+			// Tracks when the Goose panel becomes visible; `source` (PanelOpenedSource) says
 			// which hook fired. On JetBrains "webview_initialized" also fires on every webview
 			// reload, e.g. after a core restart, so a crash-restart loop emits one per restart.
 			PANEL_OPENED: "ui.panel_opened",
@@ -408,13 +408,13 @@ export class TelemetryService {
 		// We only enable telemetry if global host telemetry is enabled
 		const hostSetting = await HostProvider.env.getTelemetrySettings({})
 		if (hostSetting.isEnabled === Setting.DISABLED) {
-			// Only show warning if user has opted in to Cline telemetry but host telemetry is disabled
+			// Only show warning if user has opted in to Goose telemetry but host telemetry is disabled
 			if (didUserOptIn) {
 				void HostProvider.window
 					.showMessage({
 						type: ShowMessageType.WARNING,
 						message:
-							"Cline error and usage reporting is enabled, but IDE telemetry is disabled. To enable error and usage reporting for this extension, enable telemetry in IDE settings.",
+							"Goose error and usage reporting is enabled, but IDE telemetry is disabled. To enable error and usage reporting for this extension, enable telemetry in IDE settings.",
 						options: {
 							items: ["Open Settings"],
 						},
@@ -1057,7 +1057,7 @@ export class TelemetryService {
 	}
 
 	/**
-	 * Records when individual Cline rules are toggled on/off
+	 * Records when individual Goose rules are toggled on/off
 	 * @param ulid Unique identifier for the task (to track rule changes within task context)
 	 * @param ruleFileName The filename of the rule (sanitized to exclude full path)
 	 * @param enabled Whether the rule is being enabled (true) or disabled (false)

@@ -49,7 +49,7 @@ describe("workspace trust", () => {
 		).toEqual({ trustedWorkspaces: [repo] });
 	});
 
-	it("never prompts for Cline's own directories", () => {
+	it("never prompts for Goose's own directories", () => {
 		expect(isWorkspaceTrusted(join(dataDir, "workspaces", "chat"))).toBe(true);
 		expect(
 			isWorkspaceTrusted(join(resolveClineDir(), "worktrees", "repo", "abc")),

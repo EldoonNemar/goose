@@ -4,7 +4,7 @@ import { setPackageVersion } from "./set-version.mjs";
 const fixture = JSON.stringify(
 	{
 		name: "claude-dev",
-		displayName: "Cline",
+		displayName: "Goose",
 		publisher: "saoudrizwan",
 		version: "4.0.0",
 		contributes: {
@@ -20,7 +20,7 @@ describe("setPackageVersion", () => {
 		const pkg = JSON.parse(setPackageVersion(fixture, "4.1.0"));
 		expect(pkg.version).toBe("4.1.0");
 		expect(pkg.name).toBe("claude-dev");
-		expect(pkg.displayName).toBe("Cline");
+		expect(pkg.displayName).toBe("Goose");
 		expect(pkg.publisher).toBe("saoudrizwan");
 		expect(pkg.contributes.commands[0].command).toBe(
 			"cline.plusButtonClicked",

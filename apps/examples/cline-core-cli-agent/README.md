@@ -1,6 +1,6 @@
-# Cline Core CLI Agent
+# Goose Core CLI Agent
 
-An interactive terminal chat agent powered by the `ClineCore` runtime. This example is similar in spirit to [`cli-agent`](../cli-agent), but uses stateful ClineCore sessions and built-in runtime tools instead of the stateless `Agent` class, to leverage Cline's internal agent harness.
+An interactive terminal chat agent powered by the `ClineCore` runtime. This example is similar in spirit to [`cli-agent`](../cli-agent), but uses stateful ClineCore sessions and built-in runtime tools instead of the stateless `Agent` class, to leverage Goose's internal agent harness.
 
 ## Getting started
 
@@ -27,7 +27,7 @@ Type any message at the `you:` prompt to see a streaming response. Type `exit` t
 
 ## Optional model configuration
 
-The example defaults to Cline's gateway provider and Claude Sonnet:
+The example defaults to Goose's gateway provider and Claude Sonnet:
 
 ```bash
 export CLINE_PROVIDER_ID="cline"

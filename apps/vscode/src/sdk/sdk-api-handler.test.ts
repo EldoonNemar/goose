@@ -28,7 +28,7 @@ describe("buildSdkProviderConfig", () => {
 		vi.clearAllMocks()
 	})
 
-	it("uses shared Cline OAuth credentials for ClinePass direct handlers", () => {
+	it("uses shared Goose OAuth credentials for ClinePass direct handlers", () => {
 		mocks.providerSettingsManager.getProviderSettings.mockImplementation((providerId: string) => {
 			if (providerId !== "cline") {
 				return undefined
@@ -106,7 +106,7 @@ describe("buildSdkProviderConfig", () => {
 		})
 	})
 
-	it("attaches the Cline surface headers for Cline billing providers", () => {
+	it("attaches the Goose surface headers for Goose billing providers", () => {
 		mocks.providerSettingsManager.getProviderSettings.mockReturnValue({
 			provider: "cline",
 			apiKey: "cline-token",
@@ -131,8 +131,8 @@ describe("buildSdkProviderConfig", () => {
 
 		expect(providerConfig.headers).toMatchObject({
 			"HTTP-Referer": "https://cline.bot",
-			"X-Title": "Cline",
-			"User-Agent": "Cline/4.1.16",
+			"X-Title": "Goose",
+			"User-Agent": "Goose/4.1.16",
 			"X-IS-MULTIROOT": "false",
 			"X-CLIENT-TYPE": "VSCode Extension",
 			"X-CLIENT-VERSION": "4.1.16",
@@ -143,7 +143,7 @@ describe("buildSdkProviderConfig", () => {
 		expect(providerConfig.headers && "X-Task-ID" in providerConfig.headers).toBe(false)
 	})
 
-	it("attaches the Cline surface headers for ClinePass", () => {
+	it("attaches the Goose surface headers for ClinePass", () => {
 		mocks.providerSettingsManager.getProviderSettings.mockReturnValue({
 			provider: "cline",
 			auth: { accessToken: "workos:shared-cline-token" },
@@ -162,11 +162,11 @@ describe("buildSdkProviderConfig", () => {
 			"X-CLIENT-TYPE": "VSCode Extension",
 			"X-CLIENT-VERSION": extensionVersion,
 			"X-CORE-VERSION": CORE_BUILD_VERSION,
-			"User-Agent": `Cline/${extensionVersion}`,
+			"User-Agent": `Goose/${extensionVersion}`,
 		})
 	})
 
-	it("does not attach Cline surface headers to other providers, but keeps their stored headers", () => {
+	it("does not attach Goose surface headers to other providers, but keeps their stored headers", () => {
 		mocks.providerSettingsManager.getProviderSettings.mockReturnValue({
 			provider: "anthropic",
 			apiKey: "sk-ant",

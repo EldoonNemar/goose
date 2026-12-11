@@ -136,7 +136,7 @@ const signedInUser = {
 		{
 			active: true,
 			memberId: "member-1",
-			name: "Cline Bot Inc",
+			name: "Goose Bot Inc",
 			organizationId: "org-1",
 			roles: ["admin"],
 		},
@@ -153,7 +153,7 @@ beforeEach(() => {
 	}
 	window.localStorage.clear();
 	invoke.mockReset();
-	invoke.mockRejectedValue(new Error("No Cline account auth token found"));
+	invoke.mockRejectedValue(new Error("No Goose account auth token found"));
 	desktopMocks.subscribe.mockReset();
 	desktopMocks.subscribe.mockImplementation(() => () => undefined);
 	desktopMocks.subscribeTransportState.mockReset();
@@ -971,9 +971,9 @@ describe("AgentSidebar session organization", () => {
 
 		await vi.waitFor(() => {
 			expect(container.textContent).toContain("Beatrix");
-			expect(container.textContent).toContain("Cline Bot Inc");
+			expect(container.textContent).toContain("Goose Bot Inc");
 		});
-		expect(container.textContent).not.toContain("Cline Desktop");
+		expect(container.textContent).not.toContain("Goose Desktop");
 		expect(container.textContent).not.toContain("Local");
 		const accountButton = container.querySelector(
 			'[aria-label="Account settings"]',
@@ -986,7 +986,7 @@ describe("AgentSidebar session organization", () => {
 		].find((element) => element.textContent === "Beatrix");
 		const organizationName = [
 			...(accountButton?.querySelectorAll("span") ?? []),
-		].find((element) => element.textContent === "Cline Bot Inc");
+		].find((element) => element.textContent === "Goose Bot Inc");
 		expect(accountName?.nextElementSibling).toBe(organizationName);
 		expect(accountName?.parentElement?.className).toContain("flex-col");
 	});
@@ -1082,7 +1082,7 @@ describe("AgentSidebar session organization", () => {
 					},
 				};
 			}
-			throw new Error("No Cline account auth token found");
+			throw new Error("No Goose account auth token found");
 		});
 
 		await act(async () => {
@@ -1103,7 +1103,7 @@ describe("AgentSidebar session organization", () => {
 			);
 		});
 
-		const logoButton = container.querySelector('[aria-label="Cline home"]');
+		const logoButton = container.querySelector('[aria-label="Goose home"]');
 		expect(logoButton).not.toBeNull();
 		expect(document.body.textContent).not.toContain("Version 1.2.3");
 
@@ -1111,7 +1111,7 @@ describe("AgentSidebar session organization", () => {
 
 		await vi.waitFor(() => {
 			expect(document.body.textContent).toContain("Version 1.2.3");
-			expect(document.body.textContent).toContain("Cline Hub @25463");
+			expect(document.body.textContent).toContain("Goose Hub @25463");
 			expect(document.body.textContent).not.toContain(
 				"ws://127.0.0.1:25463/hub",
 			);
@@ -1151,12 +1151,12 @@ describe("AgentSidebar session organization", () => {
 			);
 		});
 
-		const logoButton = container.querySelector('[aria-label="Cline home"]');
+		const logoButton = container.querySelector('[aria-label="Goose home"]');
 		expect(logoButton).not.toBeNull();
 		await hover(logoButton as Element);
 
 		await vi.waitFor(() => {
-			expect(document.body.textContent).toContain("Cline Hub @25463");
+			expect(document.body.textContent).toContain("Goose Hub @25463");
 			expect(document.body.textContent).toContain(
 				"Hub connection closed (code=1006)",
 			);
@@ -1191,7 +1191,7 @@ describe("AgentSidebar session organization", () => {
 
 		const titleBar = container.querySelector("[data-tauri-drag-region]");
 		expect(titleBar).not.toBeNull();
-		expect(titleBar?.textContent).not.toContain("Cline");
+		expect(titleBar?.textContent).not.toContain("Goose");
 
 		await click(
 			container.querySelector('[aria-label="Previous page"]') as Element,
@@ -1222,7 +1222,7 @@ describe("AgentSidebar session organization", () => {
 			);
 		});
 
-		const logo = container.querySelector('[aria-label="Cline home"]');
+		const logo = container.querySelector('[aria-label="Goose home"]');
 		const actionsNav = container.querySelector(
 			'[aria-label="Sidebar actions"]',
 		);
@@ -1304,7 +1304,7 @@ describe("AgentSidebar session organization", () => {
 		).toBeNull();
 	});
 
-	it("groups Cline Account, Local, and BYOK under a Provider row", async () => {
+	it("groups Goose Account, Local, and BYOK under a Provider row", async () => {
 		const onSettingsSectionChange = vi.fn();
 		const renderSidebar = async (
 			section: "General" | "Local Models",
@@ -1434,7 +1434,7 @@ describe("AgentSidebar session organization", () => {
 		expect(document.querySelector('[data-slot="command-input"]')).toBeNull();
 	});
 
-	it("uses only the Cline logo for home in the collapsed sidebar", async () => {
+	it("uses only the Goose logo for home in the collapsed sidebar", async () => {
 		await act(async () => {
 			root.render(
 				<AccountProvider>
@@ -1453,7 +1453,7 @@ describe("AgentSidebar session organization", () => {
 			);
 		});
 
-		expect(container.querySelector('[aria-label="Cline home"]')).not.toBeNull();
+		expect(container.querySelector('[aria-label="Goose home"]')).not.toBeNull();
 		expect(
 			container.querySelector('[aria-label="Sidebar actions"]'),
 		).toBeNull();
@@ -1492,7 +1492,7 @@ describe("AgentSidebar session organization", () => {
 			container.querySelector('[aria-label="Settings sections"]'),
 		).not.toBeNull();
 		const leftAlignedButtons = [
-			"Cline home",
+			"Goose home",
 			"General",
 			"Account",
 			"Expand sidebar",

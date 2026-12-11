@@ -5,7 +5,7 @@ export type ReasoningEffort = NonNullable<CoreSessionConfig["reasoningEffort"]>
 export type ProviderReasoningSettings = NonNullable<ProviderSettings["reasoning"]>
 export type SessionReasoningConfig = Pick<CoreSessionConfig, "thinking" | "reasoningEffort">
 
-/** The effort levels Cline's reasoning controls offer and persist. */
+/** The effort levels Goose's reasoning controls offer and persist. */
 export type SupportedReasoningEffort = Extract<ReasoningEffort, "low" | "medium" | "high" | "xhigh">
 
 export function isReasoningEffort(value: unknown): value is SupportedReasoningEffort {

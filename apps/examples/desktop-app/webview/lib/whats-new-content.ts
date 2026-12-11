@@ -9,7 +9,7 @@ import {
 /**
  * "What's new" catch-up highlights.
  *
- * Cline Desktop ships every couple of days, so individual releases are not
+ * Goose Desktop ships every couple of days, so individual releases are not
  * announced in-app; the About page always has the full changelog. Every so
  * often, once enough notable features have accumulated, we publish a catch-up
  * here and the app shows it once, as a dialog on the next launch.
@@ -45,7 +45,7 @@ export type WhatsNewRelease =
 export const WHATS_NEW_RELEASES: WhatsNewRelease[] = [
 	{
 		id: "2026-10-connectors",
-		title: "Connect Cline to your apps",
+		title: "Connect Goose to your apps",
 		spotlight: "connectors",
 	},
 	{
@@ -55,7 +55,7 @@ export const WHATS_NEW_RELEASES: WhatsNewRelease[] = [
 			{
 				title: "SSH remotes",
 				description:
-					"The app stays on your laptop while Cline works on any machine you can SSH into.",
+					"The app stays on your laptop while Goose works on any machine you can SSH into.",
 				icon: Network,
 			},
 			{

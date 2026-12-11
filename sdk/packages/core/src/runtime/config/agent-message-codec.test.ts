@@ -102,7 +102,7 @@ describe("agent message codec", () => {
 					toolCallId: "search_1",
 					toolName: "web_search",
 					execution: "client",
-					input: { query: "Cline" },
+					input: { query: "Goose" },
 					output: { results: [] },
 				},
 			],

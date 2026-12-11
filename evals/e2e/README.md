@@ -4,9 +4,9 @@ Full end-to-end tests using real-world tasks from cline-bench.
 
 ## Overview
 
-These tests run Cline against production-grade coding problems derived from actual user sessions. Each task:
+These tests run Goose against production-grade coding problems derived from actual user sessions. Each task:
 - Starts with a broken codebase in Docker
-- Gives Cline the task description
+- Gives Goose the task description
 - Verifies the fix with pytest
 
 ## Prerequisites

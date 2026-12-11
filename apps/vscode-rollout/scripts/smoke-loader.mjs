@@ -534,7 +534,7 @@ await runScenario(
 		assert.equal(statusBarItems.length, 1);
 		const [item] = statusBarItems;
 		assert.equal(item.shown, true);
-		assert.equal(item.text, "Cline: Next");
+		assert.equal(item.text, "Goose: Next");
 		assert.match(item.tooltip, /bundleOverride setting/);
 		assert.ok(
 			context.subscriptions.includes(item),

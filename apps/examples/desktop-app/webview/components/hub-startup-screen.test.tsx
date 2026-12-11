@@ -35,7 +35,7 @@ it("shows only a spinner while the Hub is starting", () => {
 			<HubStartupScreen transport="connected" hub={{ state: "starting" }} />,
 		),
 	);
-	expect(container.textContent).toContain("Starting Cline…");
+	expect(container.textContent).toContain("Starting Goose…");
 	expect(buttons()).toEqual([]);
 	// The window stays draggable (and closable on frameless Windows) without the app.
 	expect(
@@ -49,11 +49,11 @@ it("offers Retry and diagnostics export when the Hub fails", async () => {
 		root.render(
 			<HubStartupScreen
 				transport="connected"
-				hub={{ state: "failed", error: "Cline couldn't start its Hub." }}
+				hub={{ state: "failed", error: "Goose couldn't start its Hub." }}
 			/>,
 		),
 	);
-	expect(container.textContent).toContain("Cline couldn't connect to its Hub");
+	expect(container.textContent).toContain("Goose couldn't connect to its Hub");
 	expect(buttons()).toEqual(["Retry", "Export diagnostics"]);
 
 	const [retry, exportButton] = container.querySelectorAll("button");
@@ -73,10 +73,10 @@ it("calls out an unreachable desktop backend after 30 seconds", () => {
 			<HubStartupScreen transport="reconnecting" hub={{ state: "starting" }} />,
 		),
 	);
-	expect(container.textContent).toContain("Starting Cline…");
+	expect(container.textContent).toContain("Starting Goose…");
 	act(() => vi.advanceTimersByTime(30_000));
 	expect(container.textContent).toContain(
-		"Cline's desktop backend isn't responding",
+		"Goose's desktop backend isn't responding",
 	);
 	expect(buttons()).toEqual(["Reload"]);
 });

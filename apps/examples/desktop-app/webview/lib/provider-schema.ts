@@ -6,7 +6,7 @@ import type {
 	ProviderAuthInfo,
 } from "@cline/shared/browser";
 
-/** Which tier of the Cline recommended-models feed featured a model. */
+/** Which tier of the Goose recommended-models feed featured a model. */
 export type ProviderModelFeaturedTier = "recommended" | "free" | "subscribed";
 
 export interface ProviderModelFeatured {

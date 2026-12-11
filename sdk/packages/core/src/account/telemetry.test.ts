@@ -20,7 +20,7 @@ function createUser(
 	};
 }
 
-describe("Cline account telemetry identity", () => {
+describe("Goose account telemetry identity", () => {
 	it("resolves the active organization", () => {
 		const identity = resolveClineAccountTelemetryIdentity(
 			createUser({

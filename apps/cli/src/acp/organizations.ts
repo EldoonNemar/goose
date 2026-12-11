@@ -27,7 +27,7 @@ interface ClineAccountInput {
 	providerSettingsManager: ProviderSettingsManager;
 }
 
-// Cline access tokens expire between runs, so account requests resolve
+// Goose access tokens expire between runs, so account requests resolve
 // through the refresh-aware OAuth manager. A single shared instance keeps
 // refreshes single-flight; the refresh token is single-use, so parallel
 // refreshes would invalidate each other.
@@ -93,7 +93,7 @@ export function buildOrganizationConfigOption(
 		id: ORGANIZATION_CONFIG_ID,
 		name: "Account",
 		description:
-			"The Cline account usage is billed to — your personal account or an organization",
+			"The Goose account usage is billed to — your personal account or an organization",
 		category: "_account",
 		currentValue: state.activeOrganizationId ?? PERSONAL_ACCOUNT_VALUE,
 		options: [
@@ -149,6 +149,6 @@ export function getAcpOrgSubscriptionMessage(): string {
 	return [
 		"Organization accounts cannot use ClinePass subscriptions.",
 		'Switch the "Account" session option to Personal to keep using ClinePass,',
-		'or switch the "Provider" option to Cline to bill your organization.',
+		'or switch the "Provider" option to Goose to bill your organization.',
 	].join(" ");
 }

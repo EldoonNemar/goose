@@ -76,9 +76,9 @@ async function main(desktopCliPath?: string) {
 		pid: process.pid,
 	});
 
-	// Web search is opt-in elsewhere in Cline, but the desktop app defaults
+	// Web search is opt-in elsewhere in Goose, but the desktop app defaults
 	// it to on. Seed the shared setting only when the user has never set it,
-	// so an explicit off (from any Cline app) stays off. Best-effort: an
+	// so an explicit off (from any Goose app) stays off. Best-effort: an
 	// unwritable settings file must not block startup over a default.
 	try {
 		if (readGlobalSettings().tools?.web_search === undefined) {
@@ -107,9 +107,9 @@ async function main(desktopCliPath?: string) {
 					desktopCliPath,
 					workspaceRoot,
 				);
-				observability.logger.log("Hub ready via Cline CLI", { url: hub.url });
+				observability.logger.log("Hub ready via Goose CLI", { url: hub.url });
 			} catch (error) {
-				observability.logger.error?.("Cline CLI hub ensure failed", { error });
+				observability.logger.error?.("Goose CLI hub ensure failed", { error });
 			}
 		}
 		await initializeSessionManager(ctx);
@@ -191,7 +191,7 @@ async function main(desktopCliPath?: string) {
 		mode: SIDECAR_MODE,
 	});
 
-	// Another Cline installation (e.g. an updated CLI) can replace the shared
+	// Another Goose installation (e.g. an updated CLI) can replace the shared
 	// Hub daemon while this app is running. Surface that to the webview so it
 	// can prompt the user to update and restart.
 	watchManagedHubBuildMismatch({

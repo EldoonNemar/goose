@@ -4,7 +4,7 @@ import type { ModelInfo } from "./types";
  * Remove models that declare image output from a model catalog.
  *
  * This includes both dedicated image-generation models and language models
- * that can return mixed text-and-image output. Cline deliberately applies
+ * that can return mixed text-and-image output. Goose deliberately applies
  * this temporary backend limitation in both `buildClineModels` (the bundled
  * catalog) and `mergeKnownModels` (the merged runtime sources, including
  * user model overrides — the backend rejects image output regardless of

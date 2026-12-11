@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse (Inject File Context)
+# Goose Hook: PreToolUse (Inject File Context)
 # Extracts and injects file context before tool execution
 # Copy to ~/.cline/hooks/PreToolUse.sh and chmod +x
 

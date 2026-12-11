@@ -2436,7 +2436,7 @@ function ChatThreadPane({
 			if (isCloudSession) {
 				setPromptInput(commandDraft);
 				toast({
-					title: "Already in Cline Cloud",
+					title: "Already in Goose Cloud",
 					description: "Handoff is available from local sessions.",
 				});
 				return;

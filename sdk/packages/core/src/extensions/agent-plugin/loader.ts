@@ -340,7 +340,7 @@ function parseManifest(
 	let extensions: Record<string, unknown> | undefined;
 	if (value.extensions !== undefined) {
 		if (isRecord(value.extensions)) {
-			// Cline currently implements no Agent Plugins client-extension
+			// Goose currently implements no Agent Plugins client-extension
 			// namespace. Per the spec, leave every value wholly unvalidated.
 			extensions = { ...value.extensions };
 		} else {

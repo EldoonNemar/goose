@@ -2,7 +2,7 @@ import { isWorkspaceTrusted, trustWorkspace } from "@cline/shared/storage";
 import { writeErr } from "./output";
 
 /**
- * Checks the allow list before Cline starts in a folder, since the folder's
+ * Checks the allow list before Goose starts in a folder, since the folder's
  * rules, skills, hooks, and plugins load automatically. In a terminal an
  * untrusted folder is asked about; with nobody there to answer it is refused.
  * `CLINE_TRUST_WORKSPACE=1` opts a run in without either. Resolves to false
@@ -28,7 +28,7 @@ export async function ensureWorkspaceTrusted(
 	p.intro(workspaceRoot);
 	p.log.message(
 		[
-			"Cline automatically loads rules, skills, hooks, and plugins from this",
+			"Goose automatically loads rules, skills, hooks, and plugins from this",
 			"folder, and can read, edit, and run its files. Only continue if you",
 			"trust where it came from.",
 		].join("\n"),

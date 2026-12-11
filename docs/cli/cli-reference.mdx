@@ -1,6 +1,6 @@
 ---
 title: "CLI Reference"
-description: "Complete command reference for Cline CLI including all commands, flags, and configuration options."
+description: "Complete command reference for Goose CLI including all commands, flags, and configuration options."
 ---
 
 ```bash
@@ -21,7 +21,7 @@ This is the output of `cline --help`. Run it to see the options in your version.
 ```text
 Usage: cline [options] [command] [prompt]
 
-Cline CLI - AI coding assistant in your terminal
+Goose CLI - AI coding assistant in your terminal
 
 Arguments:
   prompt                        Your prompt. Runs in yolo mode by default; pass --auto-approve false (or --act/--plan) to opt out.
@@ -56,8 +56,8 @@ Options:
 Commands:
   auth [options] [provider]     Authenticate a provider and configure what model is used
   config [options]              Show current configuration
-  plugin                        Manage Cline Plugins
-  skill [args...]               Manage Cline Skills via the open skills CLI (npx skills)
+  plugin                        Manage Goose Plugins
+  skill [args...]               Manage Goose Skills via the open skills CLI (npx skills)
   connect [options] [channel]   Connect to an external channel
   mcp                           Manage MCP servers
   doctor                        Diagnose and fix configuration issues
@@ -67,7 +67,7 @@ Commands:
   schedule                      Manage scheduled tasks
   hub                           Manage the local hub daemon
   update [options]              Check for updates and install if available
-  version                       Show Cline CLI version number
+  version                       Show Goose CLI version number
   kanban                        Run the kanban app
 ```
 
@@ -85,7 +85,7 @@ Commands:
 | `-c, --cwd <path>` | Working directory |
 | `--config <path>` | Configuration directory (default: `~/.cline`) |
 | `--data-dir <path>` | Use isolated local state at this directory path (default: `~/.cline/data`) |
-| `--thinking <level>` | Set reasoning effort: `none\|low\|medium\|high\|xhigh`. Bare `--thinking` uses `medium`. Without the flag, Cline uses the level you last chose with `/model`, or else the provider's default |
+| `--thinking <level>` | Set reasoning effort: `none\|low\|medium\|high\|xhigh`. Bare `--thinking` uses `medium`. Without the flag, Goose uses the level you last chose with `/model`, or else the provider's default |
 | `--compaction <mode>` | Context compaction mode: `agentic`, `basic` or `off` (default: `agentic`) |
 | `--retries <count>` | Maximum consecutive mistakes (retries) before exiting (default: `3`) |
 | `--hooks-dir <path>` | Directory path to additional hooks for runtime hook injection (default: `~/.cline/hooks`) |
@@ -147,7 +147,7 @@ cline config tools --json
 
 ### `connect [options] [channel]`
 
-Connect Cline to a messaging channel: `telegram`, `slack`, `discord`, `gchat`, `whatsapp` or `linear`. Without a channel, `cline connect` opens a setup wizard. See [Connectors](/cli/connectors).
+Connect Goose to a messaging channel: `telegram`, `slack`, `discord`, `gchat`, `whatsapp` or `linear`. Without a channel, `cline connect` opens a setup wizard. See [Connectors](/cli/connectors).
 
 ```bash
 cline connect
@@ -181,7 +181,7 @@ Diagnose and fix configuration issues.
 
 ```bash
 cline doctor
-cline doctor fix    # Kill all running Cline processes
+cline doctor fix    # Kill all running Goose processes
 cline doctor log    # Open the CLI log file
 ```
 
@@ -218,14 +218,14 @@ cline local --json
 
 | Option | Description |
 |--------|-------------|
-| `--runtime <runtime>` | Runtime to show: `ollama` or `lmstudio`. Defaults to the one Cline already uses, then whichever is running |
+| `--runtime <runtime>` | Runtime to show: `ollama` or `lmstudio`. Defaults to the one Goose already uses, then whichever is running |
 | `--json` | Print the hardware, runtimes and models as JSON |
 
 | Key | Action |
 |-----|--------|
 | `↑` / `↓` | Select a model. Moving up past the first model selects a runtime |
 | `←` / `→` | Change the context length a downloaded model is loaded with |
-| `Enter` | Use the model with Cline. Downloads it first if needed, unloads the local model Cline was using, loads the new one, and saves it as your provider and model with the context length shown. The model stays in memory until you unload it with `L`. On a runtime, shows that runtime's models |
+| `Enter` | Use the model with Goose. Downloads it first if needed, unloads the local model Goose was using, loads the new one, and saves it as your provider and model with the context length shown. The model stays in memory until you unload it with `L`. On a runtime, shows that runtime's models |
 | `P` | Download the model without switching to it |
 | `C` | Cancel the download (Ollama only) |
 | `L` | Load the model into memory, or unload it |
@@ -246,7 +246,7 @@ cat payload.json | cline hook
 
 ### `plugin`
 
-Manage Cline plugins. Install plugins from file URLs, npm, git repositories, or local paths. See [Plugins](/customization/plugins) for full details and the plugin manifest format.
+Manage Goose plugins. Install plugins from file URLs, npm, git repositories, or local paths. See [Plugins](/customization/plugins) for full details and the plugin manifest format.
 
 ```bash
 cline plugin install <source>  # Install a plugin
@@ -277,7 +277,7 @@ cline schedule
 
 ### `skill [args...]`
 
-Manage skills through the open [skills CLI](https://www.npmjs.com/package/skills) (`npx skills`). `add` and `remove` install into Cline unless you pass your own `--agent`. See [Skills](/customization/skills).
+Manage skills through the open [skills CLI](https://www.npmjs.com/package/skills) (`npx skills`). `add` and `remove` install into Goose unless you pass your own `--agent`. See [Skills](/customization/skills).
 
 ```bash
 cline skill add <owner/repo>
@@ -287,7 +287,7 @@ cline skill remove
 
 ### `hub`
 
-Manage the local hub daemon. The hub starts automatically when Cline needs it. Running `cline hub` without a subcommand prints help.
+Manage the local hub daemon. The hub starts automatically when Goose needs it. Running `cline hub` without a subcommand prints help.
 
 ```bash
 cline hub status     # Show whether the hub is running
@@ -301,7 +301,7 @@ cline hub dashboard  # Open the hub dashboard in a browser
 
 #### `hub dashboard [options]`
 
-Start the Cline Hub browser dashboard to view connected clients and sessions, send messages, and restart the hub. The command opens your default browser and stays running until you press Ctrl+C.
+Start the Goose Hub browser dashboard to view connected clients and sessions, send messages, and restart the hub. The command opens your default browser and stays running until you press Ctrl+C.
 
 ```bash
 cline hub dashboard
@@ -334,7 +334,7 @@ cline update
 
 ### `version`
 
-Show Cline CLI version number.
+Show Goose CLI version number.
 
 ```bash
 cline version
@@ -370,7 +370,7 @@ The CLI has no allow or deny list for shell commands. To block commands, use a `
 
 ## JSON Output for Agent Runs
 
-When you give Cline a task with `--json`, the CLI prints one JSON object per line. Every line has a `type` and a `ts` (an ISO 8601 timestamp). Other commands print their own JSON shapes: for example, `cline history --json` prints one array of sessions, and `cline config <target> --json` prints that target's entries.
+When you give Goose a task with `--json`, the CLI prints one JSON object per line. Every line has a `type` and a `ts` (an ISO 8601 timestamp). Other commands print their own JSON shapes: for example, `cline history --json` prints one array of sessions, and `cline config <target> --json` prints that target's entries.
 
 ```json
 {"ts":"2026-10-07T04:49:43.041Z","type":"agent_event","event":{"type":"done","reason":"completed","text":"Hello!","iterations":1}}
@@ -423,4 +423,4 @@ cline --json "summarize this changelog" | jq -r 'select(.type == "run_result") |
   plugins/                       # Project plugins
 ```
 
-[Config](/getting-started/config#configuration-directory-layout) lists every location Cline reads.
+[Config](/getting-started/config#configuration-directory-layout) lists every location Goose reads.

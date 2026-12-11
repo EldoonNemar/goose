@@ -36,7 +36,7 @@ outside transport wiring:
 
 - chat runtime payloads (`ChatStartSessionRequest`, `ChatRunTurnRequest`, `ChatTurnResult`)
 - provider runtime payloads (`ProviderActionRequest`, `ProviderCatalogResponse`, `ProviderOAuthLoginResponse`)
-- Cline account action payloads (`ClineAccountActionRequest`)
+- Goose account action payloads (`ClineAccountActionRequest`)
 - provider action requests include provider catalog/model operations plus provider add/save operations for settings hosts
 - provider action payloads now expose granular request/type contracts for reuse:
   `AddProviderActionRequest`, `SaveProviderSettingsActionRequest`,

@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { safeParseSettings, toProviderConfig } from "./provider-settings";
 
 describe("provider settings", () => {
-	it("formats Cline OAuth access tokens for runtime API keys", () => {
+	it("formats Goose OAuth access tokens for runtime API keys", () => {
 		const config = toProviderConfig({
 			provider: "cline",
 			model: "anthropic/claude-sonnet-4.6",

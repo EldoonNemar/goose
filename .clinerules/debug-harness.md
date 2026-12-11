@@ -40,7 +40,7 @@ The debugee runs with `CLINE_CAPTURE_BROWSER=1`, which intercepts `openExternal(
 
 ### OAuth testing flow
 
-For **Cline OAuth** (SDK local callback): The SDK starts a local HTTP server, the auth URL
+For **Goose OAuth** (SDK local callback): The SDK starts a local HTTP server, the auth URL
 is captured. To complete: open the captured URL in a real browser (it redirects back to the
 SDK's callback server), OR extract the callback port and `curl http://127.0.0.1:PORT/callback?code=...`.
 
@@ -78,7 +78,7 @@ All via `POST localhost:19229/api` with `{"method":"...", "params":{...}}`:
 
 - **`launch`** / **`shutdown`** — lifecycle
 - **`ui.screenshot`** — screenshot to `/tmp/cline-debug/`; returns `{path}` — **use `read_file` on the path to examine, do NOT `open` the file** (Preview.app covers the VSCode window)
-- **`ui.open_sidebar`** — open the Cline sidebar
+- **`ui.open_sidebar`** — open the Goose sidebar
 - **`ext.set_breakpoint`** `{file, line, condition?}` — breakpoint by source file (sourcemap-resolved)
 - **`ext.evaluate`** `{expression, callFrameId?}` — eval in extension host
 - **`ext.resume`** / **`ext.step_over`** / **`ext.step_into`** — stepping

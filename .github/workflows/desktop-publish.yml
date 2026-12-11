@@ -125,7 +125,7 @@ jobs:
             echo "ref=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
             echo "version=${VERSION}" >> "$GITHUB_OUTPUT"
             echo "channel=nightly" >> "$GITHUB_OUTPUT"
-            echo "product=Cline Nightly" >> "$GITHUB_OUTPUT"
+            echo "product=Goose Nightly" >> "$GITHUB_OUTPUT"
             exit 0
           fi
 
@@ -137,7 +137,7 @@ jobs:
               fi
               ANCESTOR_REF=main
               FEED=desktop-latest
-              PRODUCT="Cline"
+              PRODUCT="Goose"
               ;;
             beta)
               if ! printf "%s\n" "$TAG" | grep -Eq '^desktop-v[0-9]+\.[0-9]+\.[0-9]+-beta\.[0-9]+$'; then
@@ -146,7 +146,7 @@ jobs:
               fi
               ANCESTOR_REF=desktop-experimental
               FEED=desktop-beta
-              PRODUCT="Cline Beta"
+              PRODUCT="Goose Beta"
               ;;
             *)
               echo "unknown channel: ${CHANNEL}"
@@ -336,7 +336,7 @@ jobs:
         run: bunx tauri build --target universal-apple-darwin $CONFIG_ARGS
         env:
           CONFIG_ARGS: ${{ needs.validate.outputs.channel == 'nightly' && '--config src-tauri/tauri.release.conf.json --config src-tauri/tauri.nightly.conf.json' || needs.validate.outputs.channel == 'beta' && '--config src-tauri/tauri.release.conf.json --config src-tauri/tauri.beta.conf.json' || '--config src-tauri/tauri.release.conf.json' }}
-          # Telemetry config for the desktop backend and bundled Cline CLI.
+          # Telemetry config for the desktop backend and bundled Goose CLI.
           # Tauri's beforeBuildCommand (`bun run build` -> build:runtime)
           # builds both during this step and inlines these values via
           # `--define` (scripts/telemetry-define-args.ts); a packaged app
@@ -370,7 +370,7 @@ jobs:
           # bare DMG. macOS runners have a GUI session, so opt out of the skip.
           TAURI_BUNDLER_DMG_IGNORE_CI: "true"
 
-      # Tauri lipos the main binary itself but the bundled Cline CLI is merged
+      # Tauri lipos the main binary itself but the bundled Goose CLI is merged
       # by our own build-desktop-runtime.ts, so assert every Mach-O in the
       # bundle really carries both slices before anything is published. A
       # single-arch CLI would otherwise ship fine and only crash on the other
@@ -486,7 +486,7 @@ jobs:
             fi
           done
 
-      # Boot the Cline CLI and desktop backend that will actually ship — built
+      # Boot the Goose CLI and desktop backend that will actually ship — built
       # with the production --target, --minify and telemetry defines, on the
       # OS they will run on — against an isolated Hub started by
       # `cline hub ensure`, and require the backend's ready line plus a
@@ -516,7 +516,7 @@ jobs:
           OUT="dist/publish"
           mkdir -p "$OUT"
 
-          # "Cline" -> Cline, "Cline Beta" -> Cline-Beta
+          # "Goose" -> Goose, "Goose Beta" -> Goose-Beta
           PREFIX="${PRODUCT// /-}"
 
           DMG=$(find "$BUNDLE_DIR/dmg" -name '*.dmg' -print -quit)
@@ -709,7 +709,7 @@ jobs:
       - name: Prime Azure Trusted Signing token
         run: az account get-access-token --resource https://codesigning.azure.net --query expiresOn --output tsv
 
-      # Tauri invokes signCommand once per staged binary (main exe, Cline CLI,
+      # Tauri invokes signCommand once per staged binary (main exe, Goose CLI,
       # NSIS uninstaller, and the installer itself). The overlay is generated
       # here rather than committed because signCommand needs an absolute path
       # to the signing script on this runner.
@@ -854,7 +854,7 @@ jobs:
           OUT="dist/publish"
           mkdir -p "$OUT"
 
-          # "Cline" -> Cline, "Cline Beta" -> Cline-Beta
+          # "Goose" -> Goose, "Goose Beta" -> Goose-Beta
           PREFIX="${PRODUCT// /-}"
 
           SETUP=$(find "$BUNDLE_DIR/nsis" -name '*-setup.exe' -print -quit)
@@ -880,11 +880,11 @@ jobs:
         shell: pwsh
         working-directory: apps/examples/desktop-app
         run: |
-          # The Tauri bundler signs the bundled Cline CLI in place, so check it
+          # The Tauri bundler signs the bundled Goose CLI in place, so check it
           # here too; a WDAC-locked machine blocks the app at runtime if the
           # CLI it spawns is unsigned, even when the installer itself is fine.
           $files = @(Get-ChildItem dist/publish/*.exe) + @(Get-Item src-tauri/bin/cline-cli-x86_64-pc-windows-msvc.exe)
-          if ($files.Count -lt 2) { throw "expected at least the installer and the Cline CLI to verify" }
+          if ($files.Count -lt 2) { throw "expected at least the installer and the Goose CLI to verify" }
           foreach ($file in $files) {
             $sig = Get-AuthenticodeSignature $file.FullName
             if ($sig.Status -ne "Valid") {
@@ -1025,7 +1025,7 @@ jobs:
       - name: Build desktop bundles
         working-directory: apps/examples/desktop-app
         # deb and rpm only. The AppImage target is excluded because linuxdeploy
-        # cannot process the Bun-compiled Cline CLI (ldd fails on it and patchelf
+        # cannot process the Bun-compiled Goose CLI (ldd fails on it and patchelf
         # corrupts it), which aborts the bundle step. $CONFIG_ARGS is
         # deliberately unquoted: it must word-split into separate flags.
         run: bunx tauri build --bundles deb,rpm $CONFIG_ARGS
@@ -1120,7 +1120,7 @@ jobs:
           CLINE_TEST_DESKTOP_BACKEND_BUNDLE: src-tauri/bin/desktop-backend/index.js
         run: bun test scripts/desktop-startup.test.ts
 
-      # Run the Linux Cline CLI this job bundles for SSH remotes (same arch as
+      # Run the Linux Goose CLI this job bundles for SSH remotes (same arch as
       # the runner) through the exact `hub ensure` / `hub stop` the desktop
       # sends over SSH. Desktop 0.0.38 through 0.0.44 shipped remote binaries
       # that printed --help fine but crashed on every ensure, because UPX
@@ -1158,7 +1158,7 @@ jobs:
           OUT="dist/publish"
           mkdir -p "$OUT"
 
-          # "Cline" -> Cline, "Cline Beta" -> Cline-Beta
+          # "Goose" -> Goose, "Goose Beta" -> Goose-Beta
           PREFIX="${PRODUCT// /-}"
 
           # The packages are the updater artifacts; the .sig is the minisign
@@ -1338,14 +1338,14 @@ jobs:
           if ! gh release view "$FEED" >/dev/null 2>&1; then
             if [ "$CHANNEL" != "stable" ]; then
               gh release create "$FEED" \
-                --title "Cline desktop ${CHANNEL} (auto-update feed)" \
+                --title "Goose desktop ${CHANNEL} (auto-update feed)" \
                 --notes "Rolling release backing the ${CHANNEL} desktop app auto-updater. Only ${CHANNEL} installs poll this feed. Do not delete." \
                 --latest=false \
                 --prerelease \
                 --target "$(git rev-parse HEAD)"
             else
               gh release create "$FEED" \
-                --title "Cline desktop (auto-update feed)" \
+                --title "Goose desktop (auto-update feed)" \
                 --notes "Rolling release backing the desktop app auto-updater. The latest.json asset points at the newest desktop-vX.Y.Z release. Do not delete." \
                 --latest=false \
                 --target "$(git rev-parse HEAD)"
@@ -1359,7 +1359,7 @@ jobs:
           TAG: ${{ needs.validate.outputs.tag }}
           FEED: ${{ needs.validate.outputs.feed }}
         run: |
-          echo "Published Cline desktop v${VERSION}"
+          echo "Published Goose desktop v${VERSION}"
           echo "Release: https://github.com/${GITHUB_REPOSITORY}/releases/tag/${TAG}"
           echo "Auto-update feed refreshed: https://github.com/${GITHUB_REPOSITORY}/releases/download/${FEED}/latest.json"
 
@@ -1370,12 +1370,12 @@ jobs:
           token: ${{ secrets.SLACK_RELEASE_BOT_TOKEN }}
           payload: |
             channel: "C0APVKGGZFC"
-            text: "Cline desktop v${{ needs.validate.outputs.version }}${{ needs.validate.outputs.channel == 'beta' && ' (beta)' || '' }}"
+            text: "Goose desktop v${{ needs.validate.outputs.version }}${{ needs.validate.outputs.channel == 'beta' && ' (beta)' || '' }}"
             blocks:
               - type: "section"
                 text:
                   type: "mrkdwn"
-                  text: "Cline desktop v${{ needs.validate.outputs.version }}${{ needs.validate.outputs.channel == 'beta' && ' (beta)' || '' }}"
+                  text: "Goose desktop v${{ needs.validate.outputs.version }}${{ needs.validate.outputs.channel == 'beta' && ' (beta)' || '' }}"
               - type: "section"
                 text:
                   type: "mrkdwn"
@@ -1408,7 +1408,7 @@ jobs:
           # Nightlies have no changelog, so the announcement lists the commits
           # since the nearest desktop tag - the previous nightly or the last
           # release, whichever is closer - scoped to what ships in the app
-          # (the app bundles sdk/packages and the Cline CLI). Runs before this build is
+          # (the app bundles sdk/packages and the Goose CLI). Runs before this build is
           # tagged below so it never compares against itself.
           STAMP=${VERSION#*-nightly.}
           TAG="desktop-nightly-${STAMP%%.*}"
@@ -1466,12 +1466,12 @@ jobs:
           errors: true
           payload: |
             channel: "C0APVKGGZFC"
-            text: "Cline desktop nightly ${{ needs.validate.outputs.version }}"
+            text: "Goose desktop nightly ${{ needs.validate.outputs.version }}"
             blocks:
               - type: "section"
                 text:
                   type: "mrkdwn"
-                  text: "*Cline desktop nightly* `${{ needs.validate.outputs.version }}`"
+                  text: "*Goose desktop nightly* `${{ needs.validate.outputs.version }}`"
               - type: "section"
                 text:
                   type: "mrkdwn"
@@ -1479,4 +1479,4 @@ jobs:
               - type: "context"
                 elements:
                   - type: "mrkdwn"
-                    text: "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Download installers> (Actions artifacts, 30-day retention) — installs side by side as Cline Nightly and never auto-updates | tagged `${{ steps.changes.outputs.tag }}`"
+                    text: "<${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}|Download installers> (Actions artifacts, 30-day retention) — installs side by side as Goose Nightly and never auto-updates | tagged `${{ steps.changes.outputs.tag }}`"

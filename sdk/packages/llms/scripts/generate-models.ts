@@ -71,7 +71,7 @@ function renderGeneratedProviderSpecs(
  *
  * To generate a models.dev provider, ensure its upstream entry uses an AI SDK
  * package supported by catalog-live.ts. Add an ID mapping in provider-keys.ts
- * when Cline's generated ID differs from the models.dev key, and ensure the ID
+ * when Goose's generated ID differs from the models.dev key, and ensure the ID
  * is not in MODELS_DEV_BLOCKED_PROVIDER_IDS. Then run:
  *   bun run build:models
  *

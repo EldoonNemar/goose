@@ -1,10 +1,10 @@
-# Cline-specific failure patterns for classification
+# Goose-specific failure patterns for classification
 # Version 1.0
 
 version: "1.0"
 
 patterns:
-  # Provider-specific bugs (Cline integration issues)
+  # Provider-specific bugs (Goose integration issues)
   - name: "gemini_signature"
     pattern: "missing.?signature|thoughtSignature"
     category: "provider_bug"

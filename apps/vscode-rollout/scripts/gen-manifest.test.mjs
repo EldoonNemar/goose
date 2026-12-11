@@ -6,7 +6,7 @@ const shared = {
 	publisher: "saoudrizwan",
 	main: "./dist/extension.js",
 	engines: { vscode: "^1.84.0" },
-	displayName: "Cline",
+	displayName: "Goose",
 };
 
 function pkg(overrides) {
@@ -15,7 +15,7 @@ function pkg(overrides) {
 		activationEvents: ["onStartupFinished"],
 		contributes: {
 			viewsContainers: {
-				activitybar: [{ id: "c", title: "Cline", icon: "assets/icon.svg" }],
+				activitybar: [{ id: "c", title: "Goose", icon: "assets/icon.svg" }],
 			},
 			views: { c: [{ type: "webview", id: "claude-dev.SidebarProvider" }] },
 			commands: [],
@@ -198,7 +198,7 @@ describe("generateManifest", () => {
 				walkthroughs: [
 					{
 						id: "ClineWalkthrough",
-						title: "Meet Cline",
+						title: "Meet Goose",
 						steps: [{ id: stepId, title: "Start here", media }],
 					},
 				],
@@ -226,7 +226,7 @@ describe("generateManifest", () => {
 				walkthroughs: [
 					{
 						id: "ClineWalkthrough",
-						title: "Meet Cline",
+						title: "Meet Goose",
 						steps: [
 							{
 								id: "welcome",
@@ -253,7 +253,7 @@ describe("generateManifest", () => {
 		const next = pkg({
 			contributes: {
 				configuration: {
-					title: "Cline",
+					title: "Goose",
 					properties: {
 						"cline.enabled": { type: "boolean", default: false },
 					},
@@ -263,7 +263,7 @@ describe("generateManifest", () => {
 		const legacy = pkg({
 			contributes: {
 				configuration: {
-					title: "Cline",
+					title: "Goose",
 					properties: {
 						"cline.enabled": { type: "boolean", default: 0 },
 					},
@@ -291,7 +291,7 @@ describe("generateManifest", () => {
 		const withClash = {
 			contributes: {
 				configuration: {
-					title: "Cline",
+					title: "Goose",
 					properties: { "cline.rollout.bundleOverride": { type: "string" } },
 				},
 			},
@@ -305,7 +305,7 @@ describe("generateManifest", () => {
 		const nightly = (overrides) => ({
 			...pkg(overrides),
 			name: "cline-nightly",
-			displayName: "Cline (Nightly)",
+			displayName: "Goose (Nightly)",
 		});
 		const next = nightly({
 			contributes: {

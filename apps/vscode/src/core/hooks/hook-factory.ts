@@ -198,11 +198,11 @@ export abstract class HookRunner<Name extends HookName> {
 	 *
 	 * This method enriches the hook-specific input (like preToolUse or postToolUse data)
 	 * with standard information that all hooks receive:
-	 * - clineVersion: Current Cline extension version
+	 * - clineVersion: Current Goose extension version
 	 * - hookName: The type of hook being executed (e.g., "PreToolUse")
 	 * - timestamp: Execution time in milliseconds since epoch
 	 * - workspaceRoots: Array of workspace folder paths
-	 * - userId: Cline user ID, machine ID, or generated UUID
+	 * - userId: Goose user ID, machine ID, or generated UUID
 	 *
 	 * This separation allows hook scripts to receive consistent metadata without
 	 * requiring callers to manually provide it each time.
@@ -223,7 +223,7 @@ export abstract class HookRunner<Name extends HookName> {
 			hookName: this.hookName,
 			timestamp: Date.now().toString(),
 			workspaceRoots,
-			userId: getDistinctId(), // Always available: Cline User ID, machine ID, or generated UUID
+			userId: getDistinctId(), // Always available: Goose User ID, machine ID, or generated UUID
 			...params,
 			model,
 		}
@@ -654,7 +654,7 @@ class StdioHookRunner<Name extends HookName> extends HookRunner<Name> {
 /**
  * Combines multiple hook runners and executes them in parallel.
  *
- * Used in multi-root workspaces where both global hooks (from ~/Documents/Cline/Hooks/)
+ * Used in multi-root workspaces where both global hooks (from ~/Documents/Goose/Hooks/)
  * and workspace-specific hooks (from each workspace's .clinerules/hooks/) exist for the
  * same hook type.
  *
@@ -876,7 +876,7 @@ export class HookFactory {
 
 	/**
 	 * Checks if a hooks directory is a global hooks directory.
-	 * Global hooks are located in paths containing "Cline/Hooks" or "cline/hooks".
+	 * Global hooks are located in paths containing "Goose/Hooks" or "cline/hooks".
 	 */
 	private static isGlobalHooksDir(dir: string): boolean {
 		return /[/\\][Cc]line[/\\][Hh]ooks/i.test(dir)
@@ -896,7 +896,7 @@ export class HookFactory {
 	/**
 	 * Determines the working directory for a hook script based on its location.
 	 *
-	 * - Global hooks (from ~/Documents/Cline/Hooks/): run from the primary workspace root
+	 * - Global hooks (from ~/Documents/Goose/Hooks/): run from the primary workspace root
 	 * - Workspace hooks (from workspaceRoot/.clinerules/hooks/): run from that specific workspace root
 	 *
 	 * This ensures workspace-specific hooks can use relative paths that are meaningful
@@ -931,7 +931,7 @@ export class HookFactory {
 
 	/**
 	 * Categorizes hook scripts by their location (global vs workspace).
-	 * Global hooks are located in ~/Documents/Cline/Hooks/
+	 * Global hooks are located in ~/Documents/Goose/Hooks/
 	 * Workspace hooks are located in workspace .clinerules/hooks/ directories
 	 *
 	 * @param scripts Array of hook script paths

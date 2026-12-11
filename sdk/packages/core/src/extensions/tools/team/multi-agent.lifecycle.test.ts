@@ -950,7 +950,7 @@ describe("AgentTeamsRuntime run failure reporting", () => {
 			return {
 				abort: vi.fn(),
 				run: vi.fn(async () => ({
-					text: "Unauthorized: Please re-authenticate your Cline account.",
+					text: "Unauthorized: Please re-authenticate your Goose account.",
 					iterations: 8,
 					finishReason: "error",
 					durationMs: 100,

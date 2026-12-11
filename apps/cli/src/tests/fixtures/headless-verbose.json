@@ -16,14 +16,14 @@
 					{
 						"memberId": "REDACTED",
 						"organizationId": "REDACTED",
-						"name": "Cline Bot Inc",
+						"name": "Goose Bot Inc",
 						"roles": ["admin"],
 						"active": true
 					},
 					{
 						"memberId": "REDACTED",
 						"organizationId": "REDACTED",
-						"name": "Cline Internal Testing Org",
+						"name": "Goose Internal Testing Org",
 						"roles": ["member"],
 						"active": false
 					}

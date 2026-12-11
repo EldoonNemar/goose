@@ -1,7 +1,7 @@
 /*
- * Cline-owned light/dark solid and alpha palettes.
+ * Goose-owned light/dark solid and alpha palettes.
  *
- * Iris, Vermilion, and Emerald use Cline brand scales. Neutral scales began
+ * Iris, Vermilion, and Emerald use Goose brand scales. Neutral scales began
  * with Radix Colors 3.0.0. Solid OKLCH values are authored and may exceed sRGB.
  * Edit solids, then run `bun run generate:theme` to derive all alpha values.
  * The generator clips solids to 8-bit sRGB, matching the color renderer, and

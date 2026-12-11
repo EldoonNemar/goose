@@ -684,7 +684,7 @@ describe("ensureDetachedHubServer", () => {
 			const pending = expect(
 				ensureDetachedHubServer("/workspace"),
 			).rejects.toThrow(
-				"An incompatible Cline Hub is already running at ws://127.0.0.1:25463/hub and could not be retired automatically.",
+				"An incompatible Goose Hub is already running at ws://127.0.0.1:25463/hub and could not be retired automatically.",
 			);
 			await vi.runAllTimersAsync();
 
@@ -757,7 +757,7 @@ describe("ensureDetachedHubServer", () => {
 
 		const { ensureDetachedHubServer } = await import(".");
 		await expect(ensureDetachedHubServer("/workspace")).rejects.toThrow(
-			"A compatible Cline Hub is already running at ws://127.0.0.1:25463/hub, but its discovery record is missing or unreadable and no usable auth token is available.",
+			"A compatible Goose Hub is already running at ws://127.0.0.1:25463/hub, but its discovery record is missing or unreadable and no usable auth token is available.",
 		);
 		expect(spawn).not.toHaveBeenCalled();
 	});
@@ -1411,12 +1411,12 @@ describe("setHubDaemonLauncher", () => {
 
 	it("launches the daemon through the configured CLI binary", async () => {
 		const { __test__, setHubDaemonLauncher } = await import(".");
-		setHubDaemonLauncher({ command: "/Applications/Cline.app/cline-cli" });
+		setHubDaemonLauncher({ command: "/Applications/Goose.app/cline-cli" });
 		const command = __test__.resolveLaunchCommand("/work", {
 			port: 0,
 			manageConnectors: false,
 		});
-		expect(command.launcher).toBe("/Applications/Cline.app/cline-cli");
+		expect(command.launcher).toBe("/Applications/Goose.app/cline-cli");
 		expect(command.args).toEqual([
 			"--cline-hub-daemon",
 			"--cwd",

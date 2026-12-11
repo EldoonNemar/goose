@@ -40,7 +40,7 @@ export interface StorageContext {
 
 export interface StorageContextOptions {
 	/**
-	 * Override the Cline home directory. When set, the data directory is always
+	 * Override the Goose home directory. When set, the data directory is always
 	 * `<clineDir>/data`. Defaults to env-based resolution: CLINE_DATA_DIR, then
 	 * CLINE_DIR + "/data", then ~/.cline/data.
 	 */
@@ -80,7 +80,7 @@ function hashString(str: string): string {
 }
 
 /**
- * Resolve the Cline data directory from the environment:
+ * Resolve the Goose data directory from the environment:
  * CLINE_DATA_DIR (trimmed) > CLINE_DIR + "/data" > ~/.cline/data.
  *
  * Single source of truth shared by createStorageContext and the SDK adapter's

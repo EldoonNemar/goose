@@ -22,7 +22,7 @@ on:
     branches: ["**"]
     paths:
       # Anything that lands inside the shipped bundle: the app itself, the
-      # bundled Cline CLI, the SDK packages it imports, and the lockfile that
+      # bundled Goose CLI, the SDK packages it imports, and the lockfile that
       # pins both.
       - "apps/examples/desktop-app/**"
       - "apps/cli/**"
@@ -194,7 +194,7 @@ jobs:
         run: bun run build:sdk
 
       # deb + rpm only, same as the release pipeline: linuxdeploy cannot
-      # process the Bun-compiled Cline CLI, so AppImage is excluded.
+      # process the Bun-compiled Goose CLI, so AppImage is excluded.
       - name: Build desktop bundles
         working-directory: apps/examples/desktop-app
         run: bunx tauri build --bundles deb,rpm

@@ -9,10 +9,10 @@ export enum FeatureFlag {
 	// Feature flag for DB-backed welcome banners (What's New modal)
 	// When off, hardcoded welcome items are shown instead
 	REMOTE_WELCOME_BANNERS = "remote-welcome-banners",
-	// Rollout flag for Cline provider model sourcing:
-	// off => OpenRouter model list, on => Cline endpoint model list.
+	// Rollout flag for Goose provider model sourcing:
+	// off => OpenRouter model list, on => Goose endpoint model list.
 	EXTENSION_CLINE_MODELS_ENDPOINT = "extension_cline_models_endpoint",
-	// Rollout flag for fetching recommended Cline models from the upstream endpoint.
+	// Rollout flag for fetching recommended Goose models from the upstream endpoint.
 	CLINE_RECOMMENDED_MODELS_UPSTREAM = "cline_recommended_models_upstream",
 	// Use the websocket mode for OpenAI native Responses API format
 	OPENAI_RESPONSES_WEBSOCKET_MODE = "openai-responses-websocket-mode",

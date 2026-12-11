@@ -587,7 +587,7 @@ describe("cline_account keeps feature-flag identity in sync", () => {
 		);
 	});
 
-	it("forwards Cline Pass sign-out to the hub and updates the cloud view", async () => {
+	it("forwards Goose Pass sign-out to the hub and updates the cloud view", async () => {
 		const { ctx } = createContext();
 		const dispose = vi.fn().mockResolvedValue(undefined);
 		ctx.cloudSessionManager = { dispose } as unknown as NonNullable<
@@ -631,7 +631,7 @@ describe("cline_account keeps feature-flag identity in sync", () => {
 			api_key: "sk-test",
 		});
 
-		// Saving an unrelated provider must not disturb the Cline identity.
+		// Saving an unrelated provider must not disturb the Goose identity.
 		expect(await currentFlagsUserId()).toBe("acct-1");
 	});
 

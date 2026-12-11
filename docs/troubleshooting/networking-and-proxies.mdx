@@ -1,23 +1,23 @@
 ---
 title: "Networking and Proxies"
 sidebarTitle: "Networking & Proxies"
-description: "Configure Cline to work behind firewalls and proxies"
+description: "Configure Goose to work behind firewalls and proxies"
 ---
 
 If you're working behind a corporate proxy or firewall, you'll need to configure
-proxy settings for Cline to connect to AI providers. The configuration varies
-depending on which version of Cline you're using.
+proxy settings for Goose to connect to AI providers. The configuration varies
+depending on which version of Goose you're using.
 
 ## VSCode Extension
 
 The VSCode extension automatically uses VSCode's built-in proxy settings. See
 [Network Connections in Visual Studio Code, Proxy server support](https://code.visualstudio.com/docs/setup/network#_proxy-server-support)
 for instructions on how to set up proxies in VSCode. No additional configuration
-is needed for Cline itself.
+is needed for Goose itself.
 
 ## CLI
 
-The Cline CLI uses standard HTTP proxy environment variables. Configure these before running `cline` commands.
+The Goose CLI uses standard HTTP proxy environment variables. Configure these before running `cline` commands.
 
 ### Basic Configuration
 
@@ -105,7 +105,7 @@ export NODE_EXTRA_CA_CERTS=/path/to/ca-certificate.pem
 
 ### Known Limitations
 
-Cline CLI only supports HTTP proxies. It does not support SOCKS proxies,
+Goose CLI only supports HTTP proxies. It does not support SOCKS proxies,
 proxy autoconfiguration (PAC) scripts, or HTTP proxies which require
 authentication beyond a basic username and password.
 
@@ -142,9 +142,9 @@ The JetBrains plugin uses the IDE's HTTP proxy settings.
 
 ### Test Connection
 
-After configuring the proxy, test that Cline can connect to your AI provider:
+After configuring the proxy, test that Goose can connect to your AI provider:
 
-1. Open the Cline panel
+1. Open the Goose panel
 2. Try sending a simple message
 3. If connection fails, check the IDE's Event Log for error messages
 
@@ -159,12 +159,12 @@ If your proxy uses a custom CA:
 
 ### Known Limitations
 
-Cline in JetBrains only supports HTTP proxies. It does not support SOCKS
+Goose in JetBrains only supports HTTP proxies. It does not support SOCKS
 proxies, proxy autoconfiguration (PAC) scripts, or HTTP proxies which require
 authentication beyond a basic username and password.
 
-Cline does not pick up changed proxy settings dynamically. After changing proxy
-settings, restart the IDE for Cline to use the new settings.
+Goose does not pick up changed proxy settings dynamically. After changing proxy
+settings, restart the IDE for Goose to use the new settings.
 
 ## Troubleshooting
 
@@ -187,7 +187,7 @@ If you see certificate-related errors:
 
 ### Testing Proxy Configuration
 
-If you encounter problems with Cline networking, first verify your proxy
+If you encounter problems with Goose networking, first verify your proxy
 configuration works using curl:
 
 ```bash
@@ -208,7 +208,7 @@ network-related errors:
 - **CLI**: `~/.cline/data/logs/cline.log`, or the file `CLINE_LOG_PATH` names.
   `cline doctor log` opens it. If the hub is involved, also check
   `~/.cline/data/logs/hub-daemon.log`.
-- **JetBrains IDEs**: `~/.cline/cline-core-service.log`. Cline's process for
+- **JetBrains IDEs**: `~/.cline/cline-core-service.log`. Goose's process for
   every open project writes to this one file.
 
 ## Common Proxy Patterns

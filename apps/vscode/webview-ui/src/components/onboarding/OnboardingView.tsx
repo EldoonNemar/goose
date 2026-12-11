@@ -371,7 +371,7 @@ const OnboardingStepContent = ({
 const OnboardingViewContent = ({ onboardingModels }: { onboardingModels: OnboardingModelGroup }) => {
 	const { handleFieldsChange } = useApiConfigurationHandlers()
 	const { openRouterModels, hideSettings, hideAccount, setShowWelcome, apiConfiguration, mode } = useExtensionState()
-	// Only Use with Cline sets the provider, so finishing before it would leave Cline without one.
+	// Only Use with Goose sets the provider, so finishing before it would leave Goose without one.
 	const localModelChosen = isLocalRuntime(getModeSpecificFields(apiConfiguration, mode).apiProvider)
 	const { models: clineModels } = useProviderModels("cline")
 	const { commitSelection } = useProviderConfig("cline")
@@ -694,7 +694,7 @@ const OnboardingViewContent = ({ onboardingModels }: { onboardingModels: Onboard
 						<div className="items-center justify-center flex text-sm text-foreground gap-2 mb-3 text-pretty">
 							<AlertCircleIcon className="shrink-0 size-2" />{" "}
 							{currentPage === "local_models" && !localModelChosen
-								? "Choose Use with Cline on a model to continue"
+								? "Choose Use with Goose on a model to continue"
 								: "You can change this later in settings"}
 						</div>
 					)}

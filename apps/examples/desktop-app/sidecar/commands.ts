@@ -972,7 +972,7 @@ async function listGitBranches(
 	return { current, branches };
 }
 
-/** Where task worktrees live; honors `CLINE_DIR` like the rest of the Cline dir. */
+/** Where task worktrees live; honors `CLINE_DIR` like the rest of the Goose dir. */
 function taskWorktreesRoot(): string {
 	return join(resolveClineDir(), "worktrees");
 }
@@ -1971,7 +1971,7 @@ export async function handleCommand(
 		// Its close cleanup already ran, so nothing could cancel work (such as a
 		// browser sign-in) started for a connection that left while waiting.
 		if (options?.connection && !ctx.wsClients.has(options.connection)) {
-			throw new Error("The connection closed while Cline Hub was starting.");
+			throw new Error("The connection closed while Goose Hub was starting.");
 		}
 	}
 	const explicitEnvironment = requestedEnvironmentId(args);
@@ -2258,7 +2258,7 @@ export async function handleCommand(
 		// A busy older Hub stays running during upgrades; do not interrupt its sessions.
 		const checkAccount = () => {
 			if (!accountId || getClineAccountId() !== accountId) {
-				throw new Error("Cline account changed during artifact access");
+				throw new Error("Goose account changed during artifact access");
 			}
 		};
 		checkAccount();
@@ -2436,16 +2436,16 @@ export async function handleCommand(
 		const result = await upgradeManagedHub({
 			workspaceRoot: ctx.localWorkspaceRoot,
 			force: true,
-			reason: "Cline Desktop hub update",
+			reason: "Goose Desktop hub update",
 		});
 		if (result.outcome === "hub_not_older") {
 			throw new Error(
-				"The running Cline Hub is newer than this app, so it was not replaced. Update Cline instead.",
+				"The running Goose Hub is newer than this app, so it was not replaced. Update Goose instead.",
 			);
 		}
 		if (result.outcome === "still_busy") {
 			throw new Error(
-				"The running Cline Hub picked up new sessions before it could be replaced, so it was left running. Try again.",
+				"The running Goose Hub picked up new sessions before it could be replaced, so it was left running. Try again.",
 			);
 		}
 		// The mismatch is resolved: a null broadcast closes the dialog in
@@ -2960,7 +2960,7 @@ export async function handleCommand(
 		return { opened: true };
 	}
 
-	// ── Cline account ──────────────────────────────────────────────────
+	// ── Goose account ──────────────────────────────────────────────────
 	if (command === "cline_account") {
 		const operation = String(args?.operation ?? "").trim();
 		if (!operation) throw new Error("operation is required");
@@ -3005,7 +3005,7 @@ export async function handleCommand(
 		return result;
 	}
 
-	// ── Cline integrations (GitHub App) ────────────────────────────────
+	// ── Goose integrations (GitHub App) ────────────────────────────────
 	if (command === "cline_integrations") {
 		const operation = String(args?.operation ?? "").trim();
 		if (!operation) throw new Error("operation is required");
@@ -3031,7 +3031,7 @@ export async function handleCommand(
 				return await resolveGitHubInstallUrl(requestOptions);
 			default:
 				throw new Error(
-					`Unsupported Cline integrations operation: ${operation}`,
+					`Unsupported Goose integrations operation: ${operation}`,
 				);
 		}
 	}

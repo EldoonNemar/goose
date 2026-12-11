@@ -1253,7 +1253,7 @@ export function normalizeUsage(
 		REASONING_TOKEN_PATHS,
 	);
 	const pricing = pricingValue as Record<string, unknown> | undefined;
-	// Cline's included models have no per-request charge, even when the
+	// Goose's included models have no per-request charge, even when the
 	// response includes the upstream inference or market cost.
 	const includedClineUsage =
 		selection?.providerId === "cline-pass" ||

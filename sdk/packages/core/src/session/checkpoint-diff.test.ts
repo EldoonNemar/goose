@@ -24,7 +24,7 @@ describe("checkpoint workspace comparison", () => {
 		dir = mkdtempSync(join(tmpdir(), "core-checkpoint-diff-"));
 		mkdirSync(dir, { recursive: true });
 		git(dir, ["init"]);
-		git(dir, ["config", "user.name", "Cline Test"]);
+		git(dir, ["config", "user.name", "Goose Test"]);
 		git(dir, ["config", "user.email", "cline@example.com"]);
 		writeFileSync(join(dir, "tracked.txt"), "base\n", "utf8");
 		writeFileSync(join(dir, "deleted.txt"), "delete me\n", "utf8");

@@ -5,7 +5,7 @@
 // single source of truth for credentials.
 //
 // User profile info (email, displayName, organizations) is NOT stored on
-// disk — it's fetched from the Cline API on startup and cached in memory.
+// disk — it's fetched from the Goose API on startup and cached in memory.
 // This matches the CLI's pattern (see apps/cli/src/runtime/interactive-welcome.ts).
 
 import type { ITelemetryService, OAuthCredentials, ProviderSettings } from "@cline/core"
@@ -105,7 +105,7 @@ function readSessionStartedAtMs(metadata: AuthMetadata | undefined): number | un
 // ---------------------------------------------------------------------------
 
 /**
- * Read Cline OAuth credentials from providers.json.
+ * Read Goose OAuth credentials from providers.json.
  * Returns { accessToken, refreshToken, expiresAt, accountId } or null.
  */
 function readClineCredentials(): {
@@ -147,7 +147,7 @@ function readClineCredentials(): {
 }
 
 /**
- * Write Cline OAuth credentials to providers.json.
+ * Write Goose OAuth credentials to providers.json.
  */
 function writeClineCredentials(credentials: {
 	accessToken: string
@@ -212,7 +212,7 @@ function writeClineCredentials(credentials: {
 }
 
 /**
- * Clear Cline OAuth credentials from providers.json.
+ * Clear Goose OAuth credentials from providers.json.
  */
 function clearClineCredentials(): void {
 	try {
@@ -281,7 +281,7 @@ export class AuthService {
 
 	/**
 	 * Convert SDK OAuthCredentials to our ClineAuthInfo format.
-	 * Also fetches full user info from the Cline API.
+	 * Also fetches full user info from the Goose API.
 	 */
 	private async credentialsToAuthInfo(credentials: OAuthCredentials, provider: string): Promise<ClineAuthInfo> {
 		// Fetch full user info from the API using the access token
@@ -304,7 +304,7 @@ export class AuthService {
 	}
 
 	/**
-	 * Fetch user info from the Cline API using an access token.
+	 * Fetch user info from the Goose API using an access token.
 	 */
 	private async fetchUserInfoFromApi(accessToken: string): Promise<ClineAccountUserInfo | null> {
 		try {
@@ -396,7 +396,7 @@ export class AuthService {
 	}
 
 	/**
-	 * Refresh the access token using the SDK's shared Cline credential validator.
+	 * Refresh the access token using the SDK's shared Goose credential validator.
 	 * Persists refreshed credentials to providers.json when credentials change.
 	 */
 	private async refreshAccessToken(): Promise<boolean> {
@@ -548,7 +548,7 @@ export class AuthService {
 	}
 
 	/**
-	 * Initiate Cline OAuth login.
+	 * Initiate Goose OAuth login.
 	 * Uses SDK's loginClineOAuth() which spawns a local callback server.
 	 * Persists credentials to providers.json.
 	 */
@@ -625,7 +625,7 @@ export class AuthService {
 				})
 			} catch (error) {
 				rejectAuthMessage(error)
-				Logger.error("[SdkAuthService] Cline OAuth login failed:", error)
+				Logger.error("[SdkAuthService] Goose OAuth login failed:", error)
 			}
 		})()
 
@@ -872,7 +872,7 @@ export class AuthService {
 	 */
 	async handleAuthCallback(authorizationCode: string, provider: string): Promise<void> {
 		try {
-			// Exchange the authorization code for tokens using the Cline API
+			// Exchange the authorization code for tokens using the Goose API
 			const apiBaseUrl = ClineEnv.config().apiBaseUrl
 			const callbackUrl = await HostProvider.get().getCallbackUrl("/auth")
 

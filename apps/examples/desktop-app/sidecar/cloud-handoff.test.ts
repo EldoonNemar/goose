@@ -846,7 +846,7 @@ describe("summary cloud handoff", () => {
 			warning: expect.stringContaining(
 				dispatched !== false
 					? "delivery is unconfirmed"
-					: "Closing Cline or approving another /cloud discards this draft",
+					: "Closing Goose or approving another /cloud discards this draft",
 			),
 		});
 		expect(completed).toEqual([expect.objectContaining(result)]);

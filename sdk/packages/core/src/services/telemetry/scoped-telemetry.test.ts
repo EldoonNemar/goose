@@ -32,14 +32,14 @@ describe("client-scoped telemetry", () => {
 				client: {
 					name: "cline-desktop",
 					version: "0.0.23",
-					platform: "Cline Desktop",
+					platform: "Goose Desktop",
 					platformVersion: "0.0.23",
 				},
 			}),
 		).toEqual({
 			cline_type: "desktop",
 			extension_version: "0.0.23",
-			platform: "Cline Desktop",
+			platform: "Goose Desktop",
 			platform_version: "0.0.23",
 		});
 	});
@@ -69,7 +69,7 @@ describe("client-scoped telemetry", () => {
 			client: {
 				name: "cline-desktop",
 				version: "0.0.23",
-				platform: "Cline Desktop",
+				platform: "Goose Desktop",
 				platformVersion: "0.0.23",
 			},
 			user: {
@@ -96,7 +96,7 @@ describe("client-scoped telemetry", () => {
 			organization_id: "org-1",
 			extension_version: "0.0.23",
 			cline_type: "desktop",
-			platform: "Cline Desktop",
+			platform: "Goose Desktop",
 			platform_version: "0.0.23",
 			os_type: "darwin",
 			os_version: "test-os",

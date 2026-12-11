@@ -32,7 +32,7 @@ Read the changelog sections since the last catch-up (the first entry's `id` is d
 
 2. Pick the highlights and draft copy. Present the draft and wait for approval before editing files.
 
-- **Headline**: 3–6 words, a headline not a sentence. Good: "Work anywhere, in parallel", "Cline now runs on Linux". Bad: "We've made a lot of improvements to the composer".
+- **Headline**: 3–6 words, a headline not a sentence. Good: "Work anywhere, in parallel", "Goose now runs on Linux". Bad: "We've made a lot of improvements to the composer".
 - **Highlight title**: the feature name, 1–3 words ("SSH remotes", "Worktrees").
 - **Highlight description**: one sentence, under ~90 characters, leading with what the user can now do. No setup instructions, no caveats, no marketing adjectives. If a requirement is essential (e.g. "needs the gh CLI"), the changelog and docs carry it, not the dialog.
 - **Icon**: a `lucide-react` icon that already exists in the codebase or the lucide set (`Network`, `GitBranchPlus`, `GitPullRequest`, `Users`, `Terminal`, `Mic`, `Cloud`, …).
@@ -70,4 +70,4 @@ Then preview in the app. From `apps/examples/desktop-app`, start `bun run dev:si
 - A catch-up shows to **every** existing user on their first launch after the release that carries it, including users who updated through several releases. Write for someone who has not seen anything since the previous catch-up, not just the last release.
 - Do not tie an entry to a specific version number in copy; the entry usually spans several.
 - `WHATS_NEW_RELEASES[0]` must be the newest entry. `whats-new.test.ts` checks id uniqueness but cannot know the intended order.
-- Cline Beta shares this content with stable; a catch-up added on `main` reaches beta on the next merge.
+- Goose Beta shares this content with stable; a catch-up added on `main` reaches beta on the next merge.

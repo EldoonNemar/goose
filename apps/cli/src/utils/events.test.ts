@@ -255,7 +255,7 @@ describe("handleEvent text formatting", () => {
 		);
 
 		expect(errorOutput).toContain("ClinePass limit reached");
-		expect(errorOutput).toContain("Switch to Cline usage-based billing");
+		expect(errorOutput).toContain("Switch to Goose usage-based billing");
 		expect(errorOutput).toContain("--provider cline");
 	});
 

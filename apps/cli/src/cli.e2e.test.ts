@@ -474,14 +474,14 @@ Review checklist.`,
 		expect(parsed.some((workflow) => workflow.name === "review")).toBe(true);
 	});
 
-	it("includes Documents/Cline workflows", () => {
+	it("includes Documents/Goose workflows", () => {
 		const homeDir = mkdtempSync(path.join(os.tmpdir(), "cli-e2e-home-"));
 		const workspace = mkdtempSync(path.join(os.tmpdir(), "cli-e2e-workspace-"));
 		tempDirs.push(homeDir, workspace);
 		const docsWorkflowsDir = path.join(
 			homeDir,
 			"Documents",
-			"Cline",
+			"Goose",
 			"Workflows",
 		);
 		mkdirSync(docsWorkflowsDir, { recursive: true });
@@ -553,15 +553,15 @@ Create a concise commit message.`,
 		expect(asText(result.stdout)).toContain(path.join(skillsDir, "SKILL.md"));
 	});
 
-	it("includes Documents/Cline rules and skills", () => {
+	it("includes Documents/Goose rules and skills", () => {
 		const homeDir = mkdtempSync(path.join(os.tmpdir(), "cli-e2e-home-"));
 		const workspace = mkdtempSync(path.join(os.tmpdir(), "cli-e2e-workspace-"));
 		tempDirs.push(homeDir, workspace);
-		const docsRulesDir = path.join(homeDir, "Documents", "Cline", "Rules");
+		const docsRulesDir = path.join(homeDir, "Documents", "Goose", "Rules");
 		const docsSkillsDir = path.join(
 			homeDir,
 			"Documents",
-			"Cline",
+			"Goose",
 			"Skills",
 			"review",
 		);
@@ -683,7 +683,7 @@ Break work into clear steps.`,
 		const documentsPluginsDir = path.join(
 			homeDir,
 			"Documents",
-			"Cline",
+			"Goose",
 			"Plugins",
 		);
 		mkdirSync(workspacePluginsDir, { recursive: true });
@@ -763,7 +763,7 @@ Break work into clear steps.`,
 		expect(
 			parsed.some((plugin) =>
 				plugin.path.endsWith(
-					path.join("Documents", "Cline", "Plugins", "docs-plugin.ts"),
+					path.join("Documents", "Goose", "Plugins", "docs-plugin.ts"),
 				),
 			),
 		).toBe(true);

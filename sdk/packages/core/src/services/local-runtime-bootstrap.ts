@@ -127,7 +127,7 @@ function logAgentPluginDiagnostics(
 }
 
 /**
- * Recover client identity from the Cline request headers baked into the
+ * Recover client identity from the Goose request headers baked into the
  * session config. Current Hub clients transport the serializable identity
  * explicitly; these headers preserve attribution for older clients and other
  * transport implementations that only forward the neutral session config.

@@ -33,11 +33,11 @@ import { getProviderSettingsManager } from "./provider-migration"
  * Resolve the request headers for a standalone handler.
  *
  * Delegates to the same `resolveProviderRequestHeaders` policy the session path
- * uses (see `local-runtime-bootstrap.ts` in `@cline/core`), so the Cline surface
+ * uses (see `local-runtime-bootstrap.ts` in `@cline/core`), so the Goose surface
  * identity headers — `X-CLIENT-TYPE`, `X-CLIENT-VERSION`, `X-PLATFORM`,
  * `User-Agent`, … — are identical whether a request comes from a task or from a
- * one-shot utility caller. Without them the Cline gateway rejects requests for
- * models restricted to Cline product surfaces (free models) with HTTP 403.
+ * one-shot utility caller. Without them the Goose gateway rejects requests for
+ * models restricted to Goose product surfaces (free models) with HTTP 403.
  *
  * No `sessionId` is passed: a standalone handler is not a task, so `X-Task-ID`
  * is omitted rather than sent empty (the pre-SDK extension sent an empty value
@@ -90,7 +90,7 @@ export interface BuildApiHandlerOptions {
 	 */
 	disableReasoning?: boolean
 	/**
-	 * Host client identity used to build the Cline surface headers. Resolving it
+	 * Host client identity used to build the Goose surface headers. Resolving it
 	 * needs an async hostbridge round-trip, so callers that can await should use
 	 * `buildApiHandlerWithHostContext`; when omitted we fall back to the
 	 * extension's own identity.
@@ -197,7 +197,7 @@ export function buildApiHandler(configuration: ApiConfiguration, mode: Mode, opt
  * Build an SDK-backed `ApiHandler` with the host's client identity resolved.
  *
  * Prefer this over `buildApiHandler` wherever the caller can await: resolving
- * the host identity takes a hostbridge round-trip, and without it the Cline
+ * the host identity takes a hostbridge round-trip, and without it the Goose
  * surface headers fall back to the extension's own identity.
  */
 export async function buildApiHandlerWithHostContext(

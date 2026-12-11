@@ -50,7 +50,7 @@ const LOADED_ACTIONS: AccountAction[] = [
 	{
 		id: "change-model",
 		label: "Change model",
-		description: "Open the Cline model selector",
+		description: "Open the Goose model selector",
 		enabled: true,
 	},
 	{
@@ -71,7 +71,7 @@ const UNAUTHENTICATED_ACTIONS: AccountAction[] = [
 	{
 		id: "login",
 		label: "Sign in or create account",
-		description: "Use Cline OAuth",
+		description: "Use Goose OAuth",
 		enabled: true,
 	},
 	{
@@ -220,7 +220,7 @@ function accountActions(snapshot: ClineAccountSnapshot): AccountAction[] {
 		actions.push({
 			id: "privacy-settings",
 			label: "Privacy settings",
-			description: "Manage data sharing in the Cline web app",
+			description: "Manage data sharing in the Goose web app",
 			enabled: true,
 		});
 	}
@@ -442,7 +442,7 @@ export function AccountDialogContent(
 	if (state.status === "loading") {
 		return (
 			<box flexDirection="column" paddingX={1} gap={1}>
-				<text fg={palette.act}>Cline Account</text>
+				<text fg={palette.act}>Goose Account</text>
 				<text fg="gray">{state.message}</text>
 				<text fg="gray">Esc to close</text>
 			</box>
@@ -452,7 +452,7 @@ export function AccountDialogContent(
 	if (state.status === "error") {
 		return (
 			<box flexDirection="column" paddingX={1} gap={1}>
-				<text fg={palette.act}>Cline Account</text>
+				<text fg={palette.act}>Goose Account</text>
 				<text fg="red">{state.message}</text>
 				<text fg="gray">Esc to close</text>
 			</box>
@@ -462,8 +462,8 @@ export function AccountDialogContent(
 	if (state.status === "unauthenticated") {
 		return (
 			<box flexDirection="column" paddingX={1} gap={1}>
-				<text fg={palette.act}>Cline Account</text>
-				<text>Sign in or create a Cline account.</text>
+				<text fg={palette.act}>Goose Account</text>
+				<text>Sign in or create a Goose account.</text>
 				<text fg="gray">
 					Get access to the latest models with regular free promos and
 					discounts.
@@ -516,12 +516,12 @@ export function AccountDialogContent(
 	const displayName =
 		loaded.user.displayName?.trim() ||
 		loaded.user.email?.trim() ||
-		"Cline user";
+		"Goose user";
 	const activeAccount = loaded.activeOrganization?.name ?? "Personal account";
 
 	return (
 		<box flexDirection="column" paddingX={1} gap={1}>
-			<text fg={palette.act}>Cline Account</text>
+			<text fg={palette.act}>Goose Account</text>
 
 			<box flexDirection="row" gap={2}>
 				<box

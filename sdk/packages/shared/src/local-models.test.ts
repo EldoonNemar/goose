@@ -140,7 +140,7 @@ describe("local model downloads and context windows", () => {
 		expect(getLocalContextWindowOptions(0).at(-1)).toBe(131072);
 	});
 
-	it("unloads the local model Cline was using before switching to another", () => {
+	it("unloads the local model Goose was using before switching to another", () => {
 		const next = { runtime: "ollama" as const, model: "qwen3:4b" };
 		expect(
 			getLocalModelToUnload({ provider: "ollama", model: "qwen3" }, next),
@@ -227,7 +227,7 @@ describe("buildLocalModelRows", () => {
 		).toEqual(["qwen3.8:27b"]);
 	});
 
-	it("marks the model Cline last ran with, matching untagged names", () => {
+	it("marks the model Goose last ran with, matching untagged names", () => {
 		const rows = buildLocalModelRows(
 			status({
 				installed: [installed("my-model:latest"), installed("other")],

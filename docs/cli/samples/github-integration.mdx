@@ -1,27 +1,27 @@
 ---
 title: "GitHub Actions Integration"
-description: "Automatically respond to GitHub issues by mentioning @cline in comments using Cline CLI in GitHub Actions."
+description: "Automatically respond to GitHub issues by mentioning @cline in comments using Goose CLI in GitHub Actions."
 ---
 
 Automate GitHub issue analysis with AI. Mention `@cline` in any issue comment to trigger an autonomous investigation that reads files, analyzes code, and provides actionable insights - all running automatically in GitHub Actions.
 
 
 <Note>
-**New to Cline CLI?** This sample assumes you understand Cline CLI basics and have completed the [Installation Guide](https://docs.cline.bot/getting-started/installing-cline). If you're new to Cline CLI, we recommend starting with the [GitHub RCA sample](./github-issue-rca) first, as it's simpler and will help you understand the fundamentals before setting up GitHub Actions.
+**New to Goose CLI?** This sample assumes you understand Goose CLI basics and have completed the [Installation Guide](https://docs.cline.bot/getting-started/installing-cline). If you're new to Goose CLI, we recommend starting with the [GitHub RCA sample](./github-issue-rca) first, as it's simpler and will help you understand the fundamentals before setting up GitHub Actions.
 </Note>
 
 ## The Workflow
 
-Trigger Cline by mentioning `@cline` in any issue comment:
+Trigger Goose by mentioning `@cline` in any issue comment:
 
 <Frame>
   <img src="https://storage.googleapis.com/cline_public_images/ss0a-comment.png" alt="Issue comment with @cline mention" width="600" />
 </Frame>
 
-Cline's automated analysis appears as a new comment, with insights drawn from your actual codebase:
+Goose's automated analysis appears as a new comment, with insights drawn from your actual codebase:
 
 <Frame>
-  <img src="https://storage.googleapis.com/cline_public_images/ss0b-final.png" alt="Automated analysis response from Cline" width="600" />
+  <img src="https://storage.googleapis.com/cline_public_images/ss0b-final.png" alt="Automated analysis response from Goose" width="600" />
 </Frame>
 
 The entire investigation runs autonomously in GitHub Actions - from file exploration to posting results.
@@ -32,7 +32,7 @@ Let's configure your repository.
 
 Before you begin, you'll need:
 
-- **Cline CLI knowledge** - Completed the [Installation Guide](https://docs.cline.bot/getting-started/installing-cline) and understand basic usage
+- **Goose CLI knowledge** - Completed the [Installation Guide](https://docs.cline.bot/getting-started/installing-cline) and understand basic usage
 - **GitHub repository** - With admin access to configure Actions and secrets
 - **GitHub Actions familiarity** - Basic understanding of workflows and CI/CD
 - **API provider account** - OpenRouter, Anthropic, or similar with API key
@@ -47,7 +47,7 @@ GitHub Actions runs workflow files in the `.github/workflows/` directory of your
 
 <Accordion title="Click to view the complete cline-responder.yml workflow">
 ```yaml
-name: Cline Issue Assistant
+name: Goose Issue Assistant
 
 on:
   issue_comment:
@@ -74,7 +74,7 @@ jobs:
 
     steps:
       # Checks the comment's author, not whoever edited it last, so that
-      # editing someone else's comment doesn't start Cline on their text.
+      # editing someone else's comment doesn't start Goose on their text.
       - name: Check that the comment's author can write to the repository
         id: check
         env:
@@ -94,7 +94,7 @@ jobs:
     environment: cline-actions
     timeout-minutes: 30
 
-    # Read-only: Cline runs in this job.
+    # Read-only: Goose runs in this job.
     permissions:
       contents: read
       issues: read
@@ -110,10 +110,10 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install Cline CLI
+      - name: Install Goose CLI
         run: npm install -g cline
 
-      - name: Configure Cline Authentication
+      - name: Configure Goose Authentication
         env:
           OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
         run: |
@@ -142,7 +142,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
 
-    # Can write issues, but runs no code from the repository or from Cline.
+    # Can write issues, but runs no code from the repository or from Goose.
     permissions:
       issues: write
 
@@ -162,11 +162,11 @@ jobs:
 ```
 </Accordion>
 
-The workflow has three jobs, so that only people who can write to the repository can start Cline, and the job that runs Cline can't change your repository or your issues:
+The workflow has three jobs, so that only people who can write to the repository can start Goose, and the job that runs Goose can't change your repository or your issues:
 
 1. **`authorize`** runs when someone mentions `@cline` in an issue comment. It looks up the comment author's permission on the repository, and the workflow stops unless they can write to it. GitHub reports the maintain role as write.
-2. **`analyze`** gets a read-only token, runs the analysis script from your repository, and saves Cline's answer to a file.
-3. **`post`** gets permission to write issues, but doesn't check out code or run Cline. It posts the file as a comment on the issue.
+2. **`analyze`** gets a read-only token, runs the analysis script from your repository, and saves Goose's answer to a file.
+3. **`post`** gets permission to write issues, but doesn't check out code or run Goose. It posts the file as a comment on the issue.
 
 ### 2. Configure API Keys
 
@@ -196,7 +196,7 @@ Add your AI provider API keys as repository secrets:
      <img src="https://storage.googleapis.com/cline_public_images/ss03-ready.png" alt="API key configured" width="600" />
    </Frame>
 
-Now you're ready to supply Cline with the credentials it needs in a GitHub Action.
+Now you're ready to supply Goose with the credentials it needs in a GitHub Action.
 
 ### 3. Add Analysis Script
 
@@ -212,7 +212,7 @@ nano git-scripts/analyze-issue.sh  # or use vim, code, etc.
 <Accordion title="Click to view the complete analyze-issue.sh script">
 ```bash
 #!/bin/bash
-# Analyze a GitHub issue using Cline CLI
+# Analyze a GitHub issue using Goose CLI
 
 if [ -z "$1" ]; then
     echo "Usage: $0 <github-issue-url> [prompt]"
@@ -225,10 +225,10 @@ fi
 ISSUE_URL="$1"
 PROMPT="${2:-What is the root cause of this issue?}"
 
-# Fail if Cline fails, not only if jq does
+# Fail if Goose fails, not only if jq does
 set -o pipefail
 
-# Ask Cline for its analysis, showing only the summary
+# Ask Goose for its analysis, showing only the summary
 cline --auto-approve true --json "$PROMPT: $ISSUE_URL" | \
     jq -r 'select(.type == "run_result") | .text'
 ```
@@ -239,15 +239,15 @@ chmod +x git-scripts/analyze-issue.sh
 ```
 </Accordion>
 
-This analysis script calls Cline to execute a prompt on a GitHub issue and
-prints Cline's final answer, which becomes the reply to the issue.
+This analysis script calls Goose to execute a prompt on a GitHub issue and
+prints Goose's final answer, which becomes the reply to the issue.
 
 ### 4. Commit and Push
 
 ```bash
 git add .github/workflows/cline-responder.yml
 git add git-scripts/analyze-issue.sh
-git commit -m "Add Cline issue assistant workflow"
+git commit -m "Add Goose issue assistant workflow"
 git push
 ```
 
@@ -272,14 +272,14 @@ The workflow (`cline-responder.yml`):
 
 1. **Triggers** on issue comments (created or edited) that mention `@cline`
 2. **Checks** that the comment's author can write to the repository
-3. **Installs** Cline CLI globally using npm
+3. **Installs** Goose CLI globally using npm
 4. **Configures** authentication using `cline auth --provider openrouter --apikey ... --modelid ...`
-5. **Runs** `git-scripts/analyze-issue.sh` from your repository, which runs Cline in yolo mode with auto-approval
-6. **Posts** the analysis as a comment, from a separate job that doesn't run Cline
+5. **Runs** `git-scripts/analyze-issue.sh` from your repository, which runs Goose in yolo mode with auto-approval
+6. **Posts** the analysis as a comment, from a separate job that doesn't run Goose
 
 ## What the Analysis Job Can Still Do
 
-With `--auto-approve true`, Cline can run any shell command in the `analyze` job. Text in the issue or the comment could persuade Cline to do something other than analyze it. The read-only token stops Cline from changing your repository or issues, but the job can still read your code and your provider API key, and it can reach the internet. Use a provider key with a spending limit, and don't give the job any other secrets.
+With `--auto-approve true`, Goose can run any shell command in the `analyze` job. Text in the issue or the comment could persuade Goose to do something other than analyze it. The read-only token stops Goose from changing your repository or issues, but the job can still read your code and your provider API key, and it can reach the internet. Use a provider key with a spending limit, and don't give the job any other secrets.
 
 ## Related Samples
 

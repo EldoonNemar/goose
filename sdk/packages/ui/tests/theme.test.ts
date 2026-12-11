@@ -242,7 +242,7 @@ function contrastRatio(first: number[], second: number[]): number {
 }
 
 describe("@cline/ui theme contract", () => {
-	it("owns complete Cline brand and Radix solid and alpha palettes", () => {
+	it("owns complete Goose brand and Radix solid and alpha palettes", () => {
 		const palette = read("palette.css");
 		const light = block(palette, ":root");
 		const dark = block(palette, ".dark");

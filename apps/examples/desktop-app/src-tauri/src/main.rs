@@ -209,7 +209,7 @@ fn running_sessions_text(running_sessions: u32) -> String {
 }
 
 // app_name is package_info().name (the configured productName), so beta
-// builds ("Cline Beta") identify themselves in the tooltip too.
+// builds ("Goose Beta") identify themselves in the tooltip too.
 fn tray_tooltip_text(app_name: &str, running_sessions: u32) -> String {
     if running_sessions == 0 {
         app_name.to_string()
@@ -463,7 +463,7 @@ fn resolve_desktop_backend_script_path(context: &AppContext) -> Option<PathBuf> 
     candidates.into_iter().find(|path| path.exists())
 }
 
-/// The bundled Cline CLI (a Tauri `externalBin`). It starts or reuses the
+/// The bundled Goose CLI (a Tauri `externalBin`). It starts or reuses the
 /// shared Hub, runs as the Hub daemon, and is the runtime the packaged
 /// desktop backend script executes on, so the app needs no Node or Bun.
 fn desktop_cli_binary_names() -> Vec<String> {
@@ -574,7 +574,7 @@ fn spawn_desktop_backend_process(context: &AppContext) -> Result<Child, String> 
         command
     } else {
         return Err(format!(
-            "desktop backend not found: needs the bundled Cline CLI ({}) and backend bundle. checked under workspace_root={} and launch_cwd={}",
+            "desktop backend not found: needs the bundled Goose CLI ({}) and backend bundle. checked under workspace_root={} and launch_cwd={}",
             if cli_path.is_some() { "found" } else { "missing" },
             context.workspace_root,
             context.launch_cwd
@@ -978,7 +978,7 @@ fn apply_staged_update(app: &tauri::AppHandle) {
 }
 
 /// Relaunch the current version of the app. Used after the sidecar replaces
-/// the shared Cline Hub under the running app (the "Cline Hub update
+/// the shared Goose Hub under the running app (the "Goose Hub update
 /// required" flow): a fresh launch attaches everything to the new Hub instead
 /// of trying to migrate live connections. restart() never returns, so the
 /// run-loop Exit handler cannot stop the sidecar; do it explicitly first.
@@ -1008,7 +1008,7 @@ fn set_quit_shortcut_native(app: tauri::AppHandle, enabled: bool) -> Result<(), 
     }
 }
 
-/// Quit the app. Used by the "Cline Hub update required" flow when the user
+/// Quit the app. Used by the "Goose Hub update required" flow when the user
 /// chooses to keep the older running Hub (and its live sessions) and update
 /// later. The run-loop Exit handler stops the sidecar.
 #[tauri::command]
@@ -1018,7 +1018,7 @@ fn quit_app(app: tauri::AppHandle) {
 
 /// Run one updater check/download/stage cycle immediately instead of waiting
 /// for the next background interval, and report the resulting status. Used by
-/// flows that need an update staged right now (e.g. the "Cline Hub was
+/// flows that need an update staged right now (e.g. the "Goose Hub was
 /// updated" prompt), where restarting without a staged update would just
 /// relaunch the same version.
 #[tauri::command]
@@ -1499,7 +1499,7 @@ fn setup_tray_icon(
         .text(
             TRAY_OPEN_MENU_ID,
             // package_info().name is the configured productName, so beta
-            // builds ("Cline Beta") identify themselves in the tray too.
+            // builds ("Goose Beta") identify themselves in the tray too.
             format!(
                 "{} v{}",
                 app.package_info().name,
@@ -1609,7 +1609,7 @@ fn main() {
         // Start used to start another full copy (tray icon, sidecar) instead
         // of showing this one. Must be the first plugin so the duplicate exits
         // before setup creates the tray icon or spawns the sidecar. Keyed on
-        // the bundle identifier, so Cline and Cline Beta still run side by side.
+        // the bundle identifier, so Goose and Goose Beta still run side by side.
         .plugin(tauri_plugin_single_instance::init(|app, _argv, _cwd| {
             show_main_window(app);
         }))
@@ -1763,11 +1763,11 @@ mod tests {
     fn backend_bundle_uses_only_the_running_apps_resource_directory() {
         let relative = Path::new("bin").join("desktop-backend").join("index.js");
         for resource_dir in [
-            Path::new("/Applications/Cline.app/Contents/Resources"),
-            Path::new("C:/Program Files/Cline"),
-            Path::new("/usr/lib/Cline"),
-            Path::new("/usr/lib/Cline Beta"),
-            Path::new("/usr/lib/Cline Nightly"),
+            Path::new("/Applications/Goose.app/Contents/Resources"),
+            Path::new("C:/Program Files/Goose"),
+            Path::new("/usr/lib/Goose"),
+            Path::new("/usr/lib/Goose Beta"),
+            Path::new("/usr/lib/Goose Nightly"),
         ] {
             assert_eq!(
                 desktop_backend_bundle_candidates(resource_dir),
@@ -1969,11 +1969,11 @@ mod tests {
         assert_eq!(running_sessions_text(0), "0 sessions running");
         assert_eq!(running_sessions_text(1), "1 session running");
         assert_eq!(running_sessions_text(3), "3 sessions running");
-        assert_eq!(tray_tooltip_text("Cline", 0), "Cline");
-        assert_eq!(tray_tooltip_text("Cline", 3), "Cline — 3 sessions running");
+        assert_eq!(tray_tooltip_text("Goose", 0), "Goose");
+        assert_eq!(tray_tooltip_text("Goose", 3), "Goose — 3 sessions running");
         assert_eq!(
-            tray_tooltip_text("Cline Beta", 2),
-            "Cline Beta — 2 sessions running"
+            tray_tooltip_text("Goose Beta", 2),
+            "Goose Beta — 2 sessions running"
         );
         assert_eq!(tray_badge_text(0), None);
         assert_eq!(tray_badge_text(3), Some("3".to_string()));

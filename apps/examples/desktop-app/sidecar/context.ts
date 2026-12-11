@@ -202,7 +202,7 @@ export function syncSidecarApprovalReadiness(
 								{
 									name: HUB_CLIENT_TOOL_APPROVAL_CAPABILITY,
 									description:
-										"Cline Code has a live user surface for tool review.",
+										"Goose Code has a live user surface for tool review.",
 								},
 							]
 						: [],
@@ -1320,7 +1320,7 @@ export async function initializeSessionManager(
 			workspaceRoot: ctx.localWorkspaceRoot,
 			cwd: ctx.localWorkspaceRoot,
 			clientType: "code-sidecar",
-			displayName: "Cline Desktop sidecar",
+			displayName: "Goose Desktop sidecar",
 		},
 	});
 
@@ -1528,13 +1528,13 @@ export async function ensureSharedHubClient(
 				cwd: ctx.localWorkspaceRoot,
 			}));
 		if (!url) {
-			throw new Error("Unable to start or connect to the shared Cline Hub.");
+			throw new Error("Unable to start or connect to the shared Goose Hub.");
 		}
 
 		const client = new NodeHubClient({
 			url,
 			clientType: "code-sidecar-observer",
-			displayName: "Cline Desktop observer",
+			displayName: "Goose Desktop observer",
 			workspaceRoot: ctx.localWorkspaceRoot,
 			cwd: ctx.localWorkspaceRoot,
 		});

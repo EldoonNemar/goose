@@ -209,7 +209,7 @@ export interface TuiProps {
 	onExit: () => void;
 	/**
 	 * Exit the TUI and run the CLI self-update afterwards. Invoked when the
-	 * user accepts the "Hub was updated by another Cline installation" dialog.
+	 * user accepts the "Hub was updated by another Goose installation" dialog.
 	 */
 	onHubUpdateRestart?: () => void;
 	onRunningChange: (isRunning: boolean) => void;

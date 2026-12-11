@@ -229,7 +229,7 @@ describe("storage path resolution", () => {
 				// xdg-user-dir's unconfigured Documents fallback (cline/cline#13542)
 				join(
 					dirname(dirname(resolveGlobalAgentsRulesPath())),
-					"Cline",
+					"Goose",
 					"Rules",
 				),
 			]),
@@ -265,11 +265,11 @@ describe("storage path resolution", () => {
 				globalPaths.filter(
 					(candidate) =>
 						candidate ===
-						join("/tmp", "user", "OneDrive", "Documents", "Cline", "Rules"),
+						join("/tmp", "user", "OneDrive", "Documents", "Goose", "Rules"),
 				),
 			).toHaveLength(1);
 			expect(resolveRulesConfigSearchPaths("/repo/demo")).toContain(
-				join("/tmp", "user", "OneDrive", "Documents", "Cline", "Rules"),
+				join("/tmp", "user", "OneDrive", "Documents", "Goose", "Rules"),
 			);
 		} finally {
 			process.env.OneDrive = previousOneDrive;
@@ -305,7 +305,7 @@ describe("storage path resolution", () => {
 
 		expect(paths).toEqual([
 			join(workspacePath, ".clinerules", "workflows"),
-			expect.stringContaining(join("Documents", "Cline", "Workflows")),
+			expect.stringContaining(join("Documents", "Goose", "Workflows")),
 			join("/tmp/home", ".cline", "workflows"),
 			join(workspacePath, ".cline", "workflows"),
 		]);
@@ -453,7 +453,7 @@ describe("getPluginDisplayName", () => {
 	});
 });
 
-describe("Cline plugin discovery boundary", () => {
+describe("Goose plugin discovery boundary", () => {
 	const tempRoots: string[] = [];
 
 	function createTempRoot(): string {
@@ -471,7 +471,7 @@ describe("Cline plugin discovery boundary", () => {
 	/**
 	 * A minimal conformant Agent Plugin: a skill with an executable script, a
 	 * second vendor's extension directory, and a vendored dependency. None of it
-	 * is a Cline plugin module.
+	 * is a Goose plugin module.
 	 */
 	function writeAgentPlugin(pluginRoot: string): void {
 		writeFile(
@@ -520,7 +520,7 @@ describe("Cline plugin discovery boundary", () => {
 		}
 	});
 
-	it("claims nothing from an Agent Plugin dropped into a Cline plugin root", () => {
+	it("claims nothing from an Agent Plugin dropped into a Goose plugin root", () => {
 		const root = createTempRoot();
 		writeAgentPlugin(join(root, "summarizer"));
 
@@ -559,7 +559,7 @@ describe("Cline plugin discovery boundary", () => {
 		expect(discoverPluginModulePaths(root)).toEqual([entryPath]);
 	});
 
-	it("still discovers bare Cline plugin modules", () => {
+	it("still discovers bare Goose plugin modules", () => {
 		const root = createTempRoot();
 		const first = writeFile(join(root, "alpha.ts"), "export default {};");
 		const second = writeFile(
@@ -570,7 +570,7 @@ describe("Cline plugin discovery boundary", () => {
 		expect(discoverPluginModulePaths(root)).toEqual([first, second]);
 	});
 
-	it("still honors package.json-declared Cline plugin entries", () => {
+	it("still honors package.json-declared Goose plugin entries", () => {
 		const root = createTempRoot();
 		const packageDir = join(root, "declared");
 		writeFile(
@@ -589,7 +589,7 @@ describe("Cline plugin discovery boundary", () => {
 	it("resolves no module entries for an Agent Plugin directory", () => {
 		const root = createTempRoot();
 		writeAgentPlugin(root);
-		// An index.ts at the root would otherwise be claimed as the Cline plugin
+		// An index.ts at the root would otherwise be claimed as the Goose plugin
 		// entry point, so this asserts the manifest wins over the index fallback.
 		writeFile(join(root, "index.ts"), "export default {};");
 

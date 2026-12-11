@@ -1,17 +1,17 @@
 ---
 name: cline-sdk
-description: Comprehensive Cline SDK skill for building AI agents. Covers the Agent runtime, ClineCore sessions, custom tools, plugins, events, LLM providers, scheduling, multi-agent teams, and production deployment. Use for any task involving @cline/sdk or its sub-packages.
+description: Comprehensive Goose SDK skill for building AI agents. Covers the Agent runtime, ClineCore sessions, custom tools, plugins, events, LLM providers, scheduling, multi-agent teams, and production deployment. Use for any task involving @cline/sdk or its sub-packages.
 metadata:
    references: agent, clinecore
 ---
 
-# Cline SDK Skill
+# Goose SDK Skill
 
-Consolidated skill for building AI agents with the Cline SDK. Use the decision trees below to find the right entry point and API surface, then load detailed references.
+Consolidated skill for building AI agents with the Goose SDK. Use the decision trees below to find the right entry point and API surface, then load detailed references.
 
 ## Critical Rules
 
-Follow these rules in all Cline SDK code:
+Follow these rules in all Goose SDK code:
 
 1. Install with `npm install @cline/sdk`. The `@cline/sdk` package re-exports everything from `@cline/core`, `@cline/agents`, `@cline/llms`, and `@cline/shared`.
 2. Requires Node.js 22 or later.

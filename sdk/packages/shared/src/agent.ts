@@ -557,7 +557,7 @@ export interface AgentRuntimeConfig {
 	clientName?: string;
 	/** Calling client version, such as the VS Code extension version. */
 	clientVersion?: string;
-	/** Version of the Cline Core SDK executing the runtime. */
+	/** Version of the Goose Core SDK executing the runtime. */
 	clineCoreVersion?: string;
 	/**
 	 * Core/hub runtime session identifier.

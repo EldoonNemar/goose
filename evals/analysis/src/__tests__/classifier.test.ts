@@ -19,7 +19,7 @@ describe("FailureClassifier", () => {
 		})
 
 		it("detects Claude tool format issue", () => {
-			const logs = `Cline tried to use write_to_file without value for required parameter 'content'`
+			const logs = `Goose tried to use write_to_file without value for required parameter 'content'`
 			const failures = classifier.classify(logs)
 
 			expect(failures.length).toBeGreaterThan(0)

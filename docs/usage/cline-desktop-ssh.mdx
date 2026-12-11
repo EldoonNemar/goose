@@ -1,27 +1,27 @@
 ---
 title: "Remote Development over SSH"
 sidebarTitle: "Remote over SSH"
-description: "Run Cline Desktop against a dev box, build server, or cloud VM over SSH. The app stays on your computer; the agent, its tools, and your code live on the remote machine."
+description: "Run Goose Desktop against a dev box, build server, or cloud VM over SSH. The app stays on your computer; the agent, its tools, and your code live on the remote machine."
 ---
 
-Cline Desktop can work on a machine other than the one it is installed on. You add an SSH host once, pick it from the environment selector, and every session you start runs on that host: file edits, terminal commands, Git, and MCP servers all execute remotely, while the chat, approvals, and live output stay in the app on your computer.
+Goose Desktop can work on a machine other than the one it is installed on. You add an SSH host once, pick it from the environment selector, and every session you start runs on that host: file edits, terminal commands, Git, and MCP servers all execute remotely, while the chat, approvals, and live output stay in the app on your computer.
 
-You do not install anything on the remote machine. On first connect, Cline copies a small self-contained helper to `~/.cline/remote/` on the host, starts it, and talks to it through an SSH tunnel. No `apt`, `npm`, root access, or open ports are needed.
+You do not install anything on the remote machine. On first connect, Goose copies a small self-contained helper to `~/.cline/remote/` on the host, starts it, and talks to it through an SSH tunnel. No `apt`, `npm`, root access, or open ports are needed.
 
 <Note>
-This page assumes you have never used SSH. If you already log in to the machine with `ssh user@host` and it does not ask for a password, skip ahead to [Add the host in Cline](#step-1-add-the-host-in-cline).
+This page assumes you have never used SSH. If you already log in to the machine with `ssh user@host` and it does not ask for a password, skip ahead to [Add the host in Goose](#step-1-add-the-host-in-cline).
 </Note>
 
 ## What you need
 
-- **Cline Desktop** on macOS, Windows, or Linux.
+- **Goose Desktop** on macOS, Windows, or Linux.
 - An **SSH client** on your computer. macOS, Linux, and Windows 10/11 include one; open a terminal and run `ssh -V` to confirm.
-- A **remote machine running Linux (x64 or arm64) or macOS** that you can reach over the network, with an account on it. Connecting to a Mac requires running Cline Desktop on a Mac. Windows hosts and 32-bit Raspberry Pi operating systems are not supported.
+- A **remote machine running Linux (x64 or arm64) or macOS** that you can reach over the network, with an account on it. Connecting to a Mac requires running Goose Desktop on a Mac. Windows hosts and 32-bit Raspberry Pi operating systems are not supported.
 - **Key-based login** to that machine, with the host already trusted by your SSH client. The next section walks through both.
 
 ## SSH in two minutes
 
-SSH is a secure way to run commands on another computer. Two things have to be true before Cline can use it. Cline runs `ssh` in the background with no way to answer prompts, so both must be set up ahead of time from a normal terminal.
+SSH is a secure way to run commands on another computer. Two things have to be true before Goose can use it. Goose runs `ssh` in the background with no way to answer prompts, so both must be set up ahead of time from a normal terminal.
 
 <Steps>
   <Step title="Create a key pair (once per computer)">
@@ -63,10 +63,10 @@ SSH is a secure way to run commands on another computer. Two things have to be t
 </Steps>
 
 <Tip>
-**The one-line test:** if `ssh dev@dev.example.com` puts you on the remote machine with no password prompt and no yes/no question, Cline can connect to it. If it asks for anything, Cline will not be able to.
+**The one-line test:** if `ssh dev@dev.example.com` puts you on the remote machine with no password prompt and no yes/no question, Goose can connect to it. If it asks for anything, Goose will not be able to.
 </Tip>
 
-## Step 1: Add the host in Cline
+## Step 1: Add the host in Goose
 
 Open **Settings → Remote** and click **New Host**.
 
@@ -74,7 +74,7 @@ Open **Settings → Remote** and click **New Host**.
   <video
     style={{ width: "100%" }}
     src="/assets/desktop/desktop-ssh-add-host.mp4"
-    aria-label="Adding an SSH host in Cline Desktop settings and running Test Connection"
+    aria-label="Adding an SSH host in Goose Desktop settings and running Test Connection"
     autoPlay
     muted
     loop
@@ -93,12 +93,12 @@ Fill in the form:
 | **Port** | Leave blank unless the server listens on a port other than 22. Blank means "whatever my SSH config says". |
 | **Identity file (optional)** | The path to your private key, for example `~/.ssh/id_ed25519`. Leave blank if you have one key or your SSH config already picks one. |
 
-Click **Test Connection**. Cline logs in over SSH and reports the host's platform. A green **Passed** badge means your key and host trust are set up correctly. Testing also saves the host to the list on the left.
+Click **Test Connection**. Goose logs in over SSH and reports the host's platform. A green **Passed** badge means your key and host trust are set up correctly. Testing also saves the host to the list on the left.
 
 <Frame>
   <img
     src="/assets/desktop/desktop-ssh-remote-settings-host.png"
-    alt="Cline Desktop Remote settings showing a saved host with a passed connection test"
+    alt="Goose Desktop Remote settings showing a saved host with a passed connection test"
   />
 </Frame>
 
@@ -113,11 +113,11 @@ Go back to the new-session screen. The **environment selector** is the small lap
 <Frame>
   <img
     src="/assets/desktop/desktop-ssh-environment-selector.png"
-    alt="The environment selector in Cline Desktop listing Local, Cloud, and a saved SSH host"
+    alt="The environment selector in Goose Desktop listing Local, Cloud, and a saved SSH host"
   />
 </Frame>
 
-The first connection takes a few seconds while Cline uploads its helper to the host. Once connected, the icon changes to a server and the workspace picker shows your remote home directory. Open the workspace picker and choose **Open folder...** to browse the remote machine and pick a project, then click **Use this folder**.
+The first connection takes a few seconds while Goose uploads its helper to the host. Once connected, the icon changes to a server and the workspace picker shows your remote home directory. Open the workspace picker and choose **Open folder...** to browse the remote machine and pick a project, then click **Use this folder**.
 
 <Frame>
   <video
@@ -132,7 +132,7 @@ The first connection takes a few seconds while Cline uploads its helper to the h
   />
 </Frame>
 
-Cline remembers recent workspaces separately for each host, so on later connections the project appears in the picker's list.
+Goose remembers recent workspaces separately for each host, so on later connections the project appears in the picker's list.
 
 ## Step 3: Work as usual
 
@@ -141,7 +141,7 @@ Start a session the same way you would locally. Every tool call runs on the remo
 <Frame>
   <img
     src="/assets/desktop/desktop-ssh-remote-task.png"
-    alt="A Cline Desktop session on an SSH host where whoami, hostname, and pwd show the remote account and project directory"
+    alt="A Goose Desktop session on an SSH host where whoami, hostname, and pwd show the remote account and project directory"
   />
 </Frame>
 
@@ -161,7 +161,7 @@ To go back to your own machine, open the environment selector and choose **Local
 
 ## Behind a proxy or jump host
 
-SSH does not use your system's HTTP(S) proxy, even when the rest of Cline Desktop does. If the host is only reachable through a proxy or a bastion, tell your SSH client how to get there and Cline follows along, because it runs your own `ssh` and reads your `~/.ssh/config`.
+SSH does not use your system's HTTP(S) proxy, even when the rest of Goose Desktop does. If the host is only reachable through a proxy or a bastion, tell your SSH client how to get there and Goose follows along, because it runs your own `ssh` and reads your `~/.ssh/config`.
 
 Define an alias with the route, then enter the alias in the **SSH host** field:
 
@@ -187,20 +187,20 @@ Host build-box-via-socks
 
 `%h` and `%p` expand to the host and port. On Windows, `nc` is not included; use `connect.exe` from Git for Windows instead, for example `ProxyCommand connect -H proxy.example.com:3128 %h %p`.
 
-Test it from a terminal first: `ssh build-box` should log you in with no prompts. Then add `build-box` as the **SSH host** in Cline and leave **User** and **Port** blank so the alias supplies them.
+Test it from a terminal first: `ssh build-box` should log you in with no prompts. Then add `build-box` as the **SSH host** in Goose and leave **User** and **Port** blank so the alias supplies them.
 
 ## Limitations
 
 - **Key-based login only.** Password prompts are never shown, so password-only accounts cannot connect.
-- **The host must already be trusted.** Cline refuses unknown or changed host keys rather than prompting. Log in once from a terminal first.
-- **Remote hosts:** Linux x64 and arm64, and macOS when Cline Desktop is running on a Mac. Windows hosts are not supported.
+- **The host must already be trusted.** Goose refuses unknown or changed host keys rather than prompting. Log in once from a terminal first.
+- **Remote hosts:** Linux x64 and arm64, and macOS when Goose Desktop is running on a Mac. Windows hosts are not supported.
 - **One host at a time.** Switching hosts disconnects from the current one.
 - **Not available in remote sessions yet:** attaching files from your computer, and opening a remote file in a local editor.
 - If the network drops, the tunnel closes after about 45 seconds and you reconnect by selecting the host again.
 
 ## Troubleshooting
 
-Cline shows the SSH client's own error in the **Environment status** panel. The common ones:
+Goose shows the SSH client's own error in the **Environment status** panel. The common ones:
 
 | Message | What it means | Fix |
 |---|---|---|
@@ -208,21 +208,21 @@ Cline shows the SSH client's own error in the **Environment status** panel. The 
 | `Permission denied (publickey)` | The host did not accept your key. | Run `ssh-copy-id user@host` (step 2 above), double-check the **User** field, and make sure **Identity file** points at the private key, not the `.pub` file. |
 | `Host key verification failed` or `No ... host key is known` | The host is not in your `known_hosts` yet, or its key changed. | Run `ssh user@host` in a terminal and answer `yes`. If the key changed unexpectedly, confirm with whoever manages the machine before trusting it. |
 | `Identity file ... not accessible` | The path in **Identity file** does not exist. | Fix the path, or leave the field blank to let SSH choose. |
-| `Remote target ... is unsupported` | Test passed, but the host's OS or architecture has no Cline helper. | Windows hosts, 32-bit ARM, and Mac hosts from a Windows or Linux desktop are not supported. |
-| Works from a terminal but not in Cline, and your key has a passphrase | Cline cannot type the passphrase for you. | Load the key into your SSH agent: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` on macOS or `ssh-add ~/.ssh/id_ed25519` elsewhere. On Linux, make sure the agent is started for your desktop session, not only your terminal. |
+| `Remote target ... is unsupported` | Test passed, but the host's OS or architecture has no Goose helper. | Windows hosts, 32-bit ARM, and Mac hosts from a Windows or Linux desktop are not supported. |
+| Works from a terminal but not in Goose, and your key has a passphrase | Goose cannot type the passphrase for you. | Load the key into your SSH agent: `ssh-add --apple-use-keychain ~/.ssh/id_ed25519` on macOS or `ssh-add ~/.ssh/id_ed25519` elsewhere. On Linux, make sure the agent is started for your desktop session, not only your terminal. |
 
 ## How it works
 
 For those who want the details:
 
-1. Cline runs your system `ssh` with `BatchMode=yes` and `StrictHostKeyChecking=yes`, plus `-i <identity file>` and `-p <port>` if you filled those in. It never stores passwords or private-key contents; host settings live in `~/.cline/data/settings/remote-environments.json` with owner-only permissions.
-2. On connect it checks the host's OS and architecture, then uploads a matching, self-contained Cline helper to `~/.cline/remote/` (about 30 MB for Linux, sent once per Cline version and cached).
-3. The helper starts a Cline Hub bound to the host's loopback interface. Cline forwards it to a random local port with `ssh -L`, so nothing on the host is exposed to the network.
-4. Only Cline's authenticated protocol crosses the tunnel. Tool execution and session storage happen on the host; the app is a client.
+1. Goose runs your system `ssh` with `BatchMode=yes` and `StrictHostKeyChecking=yes`, plus `-i <identity file>` and `-p <port>` if you filled those in. It never stores passwords or private-key contents; host settings live in `~/.cline/data/settings/remote-environments.json` with owner-only permissions.
+2. On connect it checks the host's OS and architecture, then uploads a matching, self-contained Goose helper to `~/.cline/remote/` (about 30 MB for Linux, sent once per Goose version and cached).
+3. The helper starts a Goose Hub bound to the host's loopback interface. Goose forwards it to a random local port with `ssh -L`, so nothing on the host is exposed to the network.
+4. Only Goose's authenticated protocol crosses the tunnel. Tool execution and session storage happen on the host; the app is a client.
 
-A Cline CLI already running on the same remote account is left untouched; the desktop's helper uses its own isolated Hub.
+A Goose CLI already running on the same remote account is left untouched; the desktop's helper uses its own isolated Hub.
 
 ## Related
 
-- [Cline Desktop](/usage/cline-desktop)
-- [Cline CLI](/usage/cli-overview)
+- [Goose Desktop](/usage/cline-desktop)
+- [Goose CLI](/usage/cli-overview)

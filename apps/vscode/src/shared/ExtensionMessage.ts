@@ -86,7 +86,7 @@ export interface ExtensionState {
 	enableCheckpointsSetting?: boolean
 	platform: Platform
 	environment?: Environment
-	/** The editor Cline runs in, as the host reports it ("Visual Studio Code", "Cursor", "PyCharm Professional"). */
+	/** The editor Goose runs in, as the host reports it ("Visual Studio Code", "Cursor", "PyCharm Professional"). */
 	hostName?: string
 	shouldShowAnnouncement: boolean
 	taskHistory: HistoryItem[]
@@ -161,9 +161,9 @@ export interface ExtensionState {
 	cloudTaskTarget?: CloudTaskTargetView
 	/** Present while the displayed task runs in Goose Cloud. */
 	currentCloudTask?: CurrentCloudTaskInfo
-	/** Cline model the displayed cloud task runs on, else the one a new cloud task would use. */
+	/** Goose model the displayed cloud task runs on, else the one a new cloud task would use. */
 	cloudModelId?: string
-	/** Cline model a new cloud task would run on; Settings edits this one. */
+	/** Goose model a new cloud task would run on; Settings edits this one. */
 	nextCloudModelId?: string
 	/** Whether the account has ClinePass for cloud tasks; unset until checked, or when the check failed. */
 	clinePassSubscribed?: boolean

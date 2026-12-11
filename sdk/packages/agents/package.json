@@ -19,7 +19,7 @@
 			"import": "./dist/index.js"
 		}
 	},
-	"description": "Browser-safe agent runtime for the next-generation Cline SDK",
+	"description": "Browser-safe agent runtime for the next-generation Goose SDK",
 	"files": [
 		"dist",
 		"!dist/bundle-inputs.json"

@@ -469,7 +469,7 @@ describe("migrateLegacyProviderSettings", () => {
 		);
 	});
 
-	it("migrates legacy Cline OAuth account auth even without a clineApiKey", () => {
+	it("migrates legacy Goose OAuth account auth even without a clineApiKey", () => {
 		const tempDir = mkdtempSync(
 			path.join(os.tmpdir(), "core-legacy-provider-"),
 		);
@@ -519,7 +519,7 @@ describe("migrateLegacyProviderSettings", () => {
 		expect(manager.read().providers.cline?.tokenSource).toBe("migration");
 	});
 
-	it("falls back to the default Cline model when the legacy model id is unknown", () => {
+	it("falls back to the default Goose model when the legacy model id is unknown", () => {
 		const tempDir = mkdtempSync(
 			path.join(os.tmpdir(), "core-legacy-provider-"),
 		);
@@ -555,7 +555,7 @@ describe("migrateLegacyProviderSettings", () => {
 		expect(manager.getProviderSettings("cline")?.model).toBe(expectedDefault);
 	});
 
-	it("keeps a legacy Cline model id the catalog knows", () => {
+	it("keeps a legacy Goose model id the catalog knows", () => {
 		const tempDir = mkdtempSync(
 			path.join(os.tmpdir(), "core-legacy-provider-"),
 		);
@@ -588,7 +588,7 @@ describe("migrateLegacyProviderSettings", () => {
 		expect(manager.getProviderSettings("cline")?.model).toBe("openai/gpt-5.5");
 	});
 
-	it("falls back to the default Cline model for suffixed variant ids like :1m", () => {
+	it("falls back to the default Goose model for suffixed variant ids like :1m", () => {
 		const tempDir = mkdtempSync(
 			path.join(os.tmpdir(), "core-legacy-provider-"),
 		);
@@ -623,7 +623,7 @@ describe("migrateLegacyProviderSettings", () => {
 		);
 	});
 
-	it("folds legacy alias Cline model ids onto their canonical catalog ids", () => {
+	it("folds legacy alias Goose model ids onto their canonical catalog ids", () => {
 		// Legacy state stores OpenRouter spellings (e.g. `z-ai/...`) that the
 		// runtime catalog canonicalizes (to `zai/...`). Migration must keep the
 		// user's model under the canonical id instead of defaulting it away.

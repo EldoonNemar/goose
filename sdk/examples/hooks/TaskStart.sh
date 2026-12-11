@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: TaskStart
+# Goose Hook: TaskStart
 # Logs when an agent task starts
 # Copy to ~/.cline/hooks/TaskStart.sh and chmod +x
 

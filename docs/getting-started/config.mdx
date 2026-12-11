@@ -1,17 +1,17 @@
 ---
 title: "Config"
 sidebarTitle: "Config"
-description: "Understand where Cline stores configuration and how global and project config work together."
+description: "Understand where Goose stores configuration and how global and project config work together."
 ---
 
-Cline configuration lives in two scopes:
+Goose configuration lives in two scopes:
 
-- **Global configuration** in `~/.cline/` (applies globally across all Cline applications, including IDE, CLI, and SDK)
+- **Global configuration** in `~/.cline/` (applies globally across all Goose applications, including IDE, CLI, and SDK)
 - **Project configuration** in `.cline/` (applies only to the current workspace)
 
 ## Configuration Directory Layout
 
-Cline stores shared configuration across a few well-known locations. The primary root is `~/.cline/`, with structured app state under `~/.cline/data/`:
+Goose stores shared configuration across a few well-known locations. The primary root is `~/.cline/`, with structured app state under `~/.cline/data/`:
 
 ```text
 ~/.cline/
@@ -36,7 +36,7 @@ Cline stores shared configuration across a few well-known locations. The primary
 Additional global search paths supported by the code:
 
 ```text
-~/Documents/Cline/
+~/Documents/Goose/
   Rules/                       # Additional global rules
   Hooks/                       # Additional global hooks
   Plugins/                     # Additional global plugins
@@ -59,12 +59,12 @@ Notes:
 
 - Global provider settings, global settings, and MCP settings are stored under `~/.cline/data/settings/`.
 - Global rules, workflows, hooks, skills, agents, plugins, and cron specs resolve directly under `~/.cline/`.
-- Rules, hooks, plugins, and workflows may also be discovered from `~/Documents/Cline/` for compatibility.
-- In a project, Cline also reads the older `.clinerules/` layout (rules, plus its `workflows/`, `skills/` and `hooks/` folders), `AGENTS.md` at the project root, and skills in `.agents/skills/`. Globally, it also reads `~/.agents/AGENTS.md` and skills in `~/.agents/skills/`.
+- Rules, hooks, plugins, and workflows may also be discovered from `~/Documents/Goose/` for compatibility.
+- In a project, Goose also reads the older `.clinerules/` layout (rules, plus its `workflows/`, `skills/` and `hooks/` folders), `AGENTS.md` at the project root, and skills in `.agents/skills/`. Globally, it also reads `~/.agents/AGENTS.md` and skills in `~/.agents/skills/`.
 
 ## What Goes Where?
 
-- Use **global (`~/.cline/`)** for defaults shared across all Cline applications (IDE, CLI, SDK) on your machine.
+- Use **global (`~/.cline/`)** for defaults shared across all Goose applications (IDE, CLI, SDK) on your machine.
 - Use **project (`.cline/`)** for team-shared behavior that should travel with the repo.
 
 Commit `.cline/` files you want to share with your team. Keep secrets out of the repo.

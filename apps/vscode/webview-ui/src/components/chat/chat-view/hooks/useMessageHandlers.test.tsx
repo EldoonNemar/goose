@@ -1282,7 +1282,7 @@ describe("useMessageHandlers — send routing", () => {
 
 	// The webview does not gate sends on provider usability: submission always
 	// reaches the extension, which surfaces auth/config problems as chat errors
-	// (emitClineAuthError for the Cline provider, say:"error" otherwise).
+	// (emitClineAuthError for the Goose provider, say:"error" otherwise).
 	it("always forwards a new task to the extension (no webview-side provider gate)", async () => {
 		mockTurnState = { phase: "idle", seq: 1 }
 		const { result } = renderHook(() => useMessageHandlers([], makeChatState([])))

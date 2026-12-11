@@ -886,7 +886,7 @@ describe("sanitizeImportedMessages", () => {
 // ---------------------------------------------------------------------------
 
 describe("SessionImportService", () => {
-	it("imports a discovered session into a listable completed Cline session", async () => {
+	it("imports a discovered session into a listable completed Goose session", async () => {
 		const projectsDir = tempDir("cc-import-");
 		writeClaudeCodeFixture(projectsDir);
 		const dbDir = tempDir("cline-db-");

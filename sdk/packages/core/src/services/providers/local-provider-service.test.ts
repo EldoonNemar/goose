@@ -145,7 +145,7 @@ describe("live provider model loading", () => {
 		expect(
 			fetchMock.mock.calls.filter(([url]) => url.includes("models.dev")),
 		).toHaveLength(1);
-		// One shared models.dev request plus the Cline recommendation feed.
+		// One shared models.dev request plus the Goose recommendation feed.
 		expect(fetchMock).toHaveBeenCalledTimes(2);
 	});
 
@@ -892,7 +892,7 @@ describe("addLocalProvider – model ID parsing via modelsSourceUrl", () => {
 		expect(models.map((m) => m.id).sort()).toEqual(["llama3.1", "qwen3:8b"]);
 	});
 
-	it("merges live Cline models into the registered catalog", async () => {
+	it("merges live Goose models into the registered catalog", async () => {
 		const liveModelId = "vendor/live-cline-model";
 		const fetchMock = vi.fn(async (url: string) => {
 			if (url === "https://models.dev/api.json") {
@@ -901,7 +901,7 @@ describe("addLocalProvider – model ID parsing via modelsSourceUrl", () => {
 						openrouter: {
 							models: {
 								[liveModelId]: {
-									name: "Live Cline Model",
+									name: "Live Goose Model",
 									tool_call: true,
 									reasoning: true,
 									limit: {
@@ -948,7 +948,7 @@ describe("addLocalProvider – model ID parsing via modelsSourceUrl", () => {
 		expect(fetchMock).toHaveBeenCalledTimes(3);
 		expect(models.find((model) => model.id === liveModelId)).toMatchObject({
 			id: liveModelId,
-			name: "Live Cline Model",
+			name: "Live Goose Model",
 			supportsReasoning: true,
 			description: "Fresh from the live catalog",
 			featured: { tier: "recommended", rank: 0, tags: ["NEW"] },
@@ -1030,7 +1030,7 @@ describe("addLocalProvider – model ID parsing via modelsSourceUrl", () => {
 		});
 	});
 
-	it("adds live Cline Cloud models to the Cline provider", async () => {
+	it("adds live Goose Cloud models to the Goose provider", async () => {
 		const fetchMock = vi.fn(async (url: string) => {
 			if (url === "https://models.dev/api.json") {
 				return new Response(JSON.stringify({}), { status: 200 });
@@ -3008,7 +3008,7 @@ describe("listLocalProviders", () => {
 		});
 	});
 
-	it("enables ClinePass from a Cline sign-in that never wrote a ClinePass entry", async () => {
+	it("enables ClinePass from a Goose sign-in that never wrote a ClinePass entry", async () => {
 		// Desktop onboarding signs in as "cline" only; the shared credentials
 		// make ClinePass usable, so it must surface as enabled without its own
 		// providers.json entry.
@@ -3038,7 +3038,7 @@ describe("listLocalProviders", () => {
 		});
 	});
 
-	it("keeps ClinePass disabled when Cline has no entry", async () => {
+	it("keeps ClinePass disabled when Goose has no entry", async () => {
 		const { providers } = await listLocalProviders(manager, {
 			isClinePassEnabled: true,
 		});
@@ -3123,7 +3123,7 @@ describe("listLocalProviders", () => {
 		).toBe(false);
 	});
 
-	it("uses Cline-specific Z.ai aliases in the built-in model list", async () => {
+	it("uses Goose-specific Z.ai aliases in the built-in model list", async () => {
 		manager.saveProviderSettings(
 			{
 				provider: "cline",

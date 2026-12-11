@@ -30,7 +30,7 @@ import {
  * for the OpenAI-compatible and Anthropic wire formats) so the vendor's
  * actual stream-part shapes are exercised, guarding against a vendor whose
  * parts differ in shape being retried incorrectly (e.g. a tool-call-only
- * turn, which must never be retried because Cline runs its own tool loop).
+ * turn, which must never be retried because Goose runs its own tool loop).
  */
 
 const READ_FILES_TOOL: AgentToolDefinition = {

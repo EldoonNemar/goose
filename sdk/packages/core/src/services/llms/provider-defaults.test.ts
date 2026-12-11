@@ -121,7 +121,7 @@ describe("resolveProviderConfig", () => {
 		);
 	});
 
-	it("includes Cline Cloud models only for explicit cloud callers", async () => {
+	it("includes Goose Cloud models only for explicit cloud callers", async () => {
 		vi.stubGlobal(
 			"fetch",
 			vi.fn(async (input: string | URL | Request) => {
@@ -156,7 +156,7 @@ describe("resolveProviderConfig", () => {
 		expect(cloud?.knownModels).toHaveProperty("cline-cloud/cloud-only");
 	});
 
-	it("filters image-output models from the merged Cline catalog", async () => {
+	it("filters image-output models from the merged Goose catalog", async () => {
 		vi.stubGlobal(
 			"fetch",
 			vi.fn(async () => {
@@ -227,7 +227,7 @@ describe("resolveProviderConfig", () => {
 		).toBeUndefined();
 	});
 
-	it("uses only live Cline recommended models for ClinePass when live models are found", async () => {
+	it("uses only live Goose recommended models for ClinePass when live models are found", async () => {
 		const fetchMock = vi.fn(async (url: string) => {
 			if (url === "https://models.test/api.json") {
 				return new Response(
@@ -368,7 +368,7 @@ describe("resolveProviderConfig", () => {
 		});
 	});
 
-	it("adds cline-free models from the recommended endpoint to the Cline catalog", async () => {
+	it("adds cline-free models from the recommended endpoint to the Goose catalog", async () => {
 		const fetchMock = vi.fn(async (url: string) => {
 			if (url === "https://models.test/api.json") {
 				return new Response(
@@ -482,7 +482,7 @@ describe("resolveProviderConfig", () => {
 		).toBeUndefined();
 	});
 
-	it("prefers Vercel-style Z.ai ids in Cline known models", async () => {
+	it("prefers Vercel-style Z.ai ids in Goose known models", async () => {
 		const resolved = await resolveProviderConfig("cline");
 
 		expect(resolved?.knownModels?.["zai/glm-5.2"]).toMatchObject({
@@ -494,7 +494,7 @@ describe("resolveProviderConfig", () => {
 		expect(resolved?.knownModels?.["z-ai/glm-5.2"]).toBeUndefined();
 	});
 
-	it("preserves explicit Cline known model overrides for alias ids", async () => {
+	it("preserves explicit Goose known model overrides for alias ids", async () => {
 		const resolved = await resolveProviderConfig("cline", undefined, {
 			providerId: "cline",
 			modelId: "z-ai/glm-5.2",

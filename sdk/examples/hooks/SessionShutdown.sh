@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: SessionShutdown
+# Goose Hook: SessionShutdown
 # Logs when a session shuts down (normally or due to error)
 # Copy to ~/.cline/hooks/SessionShutdown.sh and chmod +x
 

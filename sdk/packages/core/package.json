@@ -1,6 +1,6 @@
 {
 	"name": "@cline/core",
-	"description": "Cline Core SDK for Node Runtime",
+	"description": "Goose Core SDK for Node Runtime",
 	"version": "0.2.2",
 	"repository": {
 		"type": "git",

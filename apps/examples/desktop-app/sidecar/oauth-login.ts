@@ -35,7 +35,7 @@ export type OAuthLoginDependencies = {
 };
 
 /**
- * Cline account providers sign in with the WorkOS device-code grant, whose
+ * Goose account providers sign in with the WorkOS device-code grant, whose
  * browser page asks the user to confirm a short code. `loginLocalProvider`
  * runs that flow but discards the code, so use the split helpers instead and
  * surface the code through `onUserCode` for the UI to display.

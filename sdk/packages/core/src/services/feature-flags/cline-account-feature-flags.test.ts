@@ -42,7 +42,7 @@ afterEach(() => {
 	vi.useRealTimers();
 });
 
-describe("Cline account beta flags", () => {
+describe("Goose account beta flags", () => {
 	it.each([
 		false,
 		undefined,

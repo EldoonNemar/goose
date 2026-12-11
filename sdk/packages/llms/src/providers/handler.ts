@@ -24,7 +24,7 @@ export interface HandlerModelInfo {
  */
 export interface ApiHandler {
 	/**
-	 * Convert Cline messages into provider-specific message format
+	 * Convert Goose messages into provider-specific message format
 	 *
 	 * @param systemPrompt - The system prompt to use
 	 * @param messages - Conversation history

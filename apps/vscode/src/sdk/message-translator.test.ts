@@ -1727,7 +1727,7 @@ describe("translateSessionEvent — agent_event error", () => {
 				event: {
 					type: "error",
 					error: {
-						message: "Insufficient balance. Your Cline Credits balance is $-0.14",
+						message: "Insufficient balance. Your Goose Credits balance is $-0.14",
 					},
 				} as AgentEvent,
 			},

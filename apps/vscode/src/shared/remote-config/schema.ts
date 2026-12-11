@@ -62,12 +62,12 @@ export const AwsBedrockSettingsSchema = z.object({
 	awsBedrockEndpoint: z.string().optional(),
 })
 
-// Cline Provider model schema with per-model settings
+// Goose Provider model schema with per-model settings
 const ClineModelSchema = z.object({
 	id: z.string(), // The model ID is required
 })
 
-// Cline Provider specific settings
+// Goose Provider specific settings
 export const ClineSettingsSchema = z.object({
 	// A list of the allowed models with their settings
 	models: z.array(ClineModelSchema).optional(),
@@ -113,6 +113,9 @@ const AnthropicSchema = z.object({
 const ProviderSettingsSchema = z.object({
 	OpenAiCompatible: OpenAiCompatibleSchema.optional(),
 	AwsBedrock: AwsBedrockSettingsSchema.optional(),
+	// Wire key: the remote config service sends this provider's settings under
+	// "Cline". Zod strips unknown keys, so renaming this would silently drop the
+	// whole block. Not user-facing copy, so it is not rebranded.
 	Cline: ClineSettingsSchema.optional(),
 	Vertex: VertexSettingsSchema.optional(),
 	LiteLLM: LiteLLMSchema.optional(),

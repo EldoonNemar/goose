@@ -117,9 +117,9 @@ function formatRequestFailure(
 	const body = bodyText.trim();
 	if (body) {
 		const preview = body.length > 200 ? `${body.slice(0, 200)}...` : body;
-		return `Cline integrations request failed with status ${status}: ${preview}`;
+		return `Goose integrations request failed with status ${status}: ${preview}`;
 	}
-	return `Cline integrations request failed with status ${status}`;
+	return `Goose integrations request failed with status ${status}`;
 }
 
 async function requestClineApiJson(
@@ -153,7 +153,7 @@ async function requestClineApiJson(
 						formatRequestFailure(response.status, text, undefined),
 					);
 				}
-				throw new Error("Cline integrations response was not valid JSON");
+				throw new Error("Goose integrations response was not valid JSON");
 			}
 		}
 
@@ -170,7 +170,7 @@ async function requestClineApiJson(
 			if (typeof envelope.success === "boolean") {
 				if (!envelope.success) {
 					throw new Error(
-						getEnvelopeError(parsed) || "Cline integrations request failed",
+						getEnvelopeError(parsed) || "Goose integrations request failed",
 					);
 				}
 				return envelope.data ?? null;

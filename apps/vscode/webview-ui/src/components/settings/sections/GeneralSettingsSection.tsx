@@ -43,7 +43,7 @@ const GeneralSettingsSection = ({ renderSectionHeader }: GeneralSettingsSectionP
 
 					<p className="text-sm mt-[5px] text-description">
 						Help improve Goose by sending usage data and error reports. Reports don't include your code or prompts,
-						except for requests to the Cline and ClinePass providers. See our{" "}
+						except for requests to the Goose and ClinePass providers. See our{" "}
 						<VSCodeLink
 							className="text-inherit"
 							href="https://docs.cline.bot/more-info/telemetry"

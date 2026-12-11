@@ -245,7 +245,7 @@ describe("ClineAccountService", () => {
 		});
 
 		await expect(service.fetchMe()).rejects.toThrow(
-			"Cline account request failed with status 401: Authentication failed",
+			"Goose account request failed with status 401: Authentication failed",
 		);
 	});
 
@@ -261,7 +261,7 @@ describe("ClineAccountService", () => {
 		});
 
 		await expect(service.fetchMe()).rejects.toThrow(
-			"Cline account response was not valid JSON",
+			"Goose account response was not valid JSON",
 		);
 	});
 

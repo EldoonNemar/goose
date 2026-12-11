@@ -11,8 +11,8 @@ import { refreshHooks } from "../core/controller/file/refreshHooks"
 import { toggleHook } from "../core/controller/file/toggleHook"
 import { hookFileName } from "../core/hooks/__tests__/test-utils"
 import { HookDiscoveryCache } from "../core/hooks/HookDiscoveryCache"
-import { stubWorkspacePaths } from "./host-provider-test-utils"
 import { CreateHookRequest, DeleteHookRequest, ToggleHookRequest } from "../shared/proto/cline/file"
+import { stubWorkspacePaths } from "./host-provider-test-utils"
 
 /**
  * Integration tests for hook management
@@ -32,7 +32,7 @@ describe("Hook Management Integration", () => {
 
 		// Create temporary directories
 		tempDir = await fs.mkdtemp(path.join(os.tmpdir(), "hook-integration-test-"))
-		globalHooksDir = path.join(tempDir, "global", "Documents", "Cline", "Hooks")
+		globalHooksDir = path.join(tempDir, "global", "Documents", "Goose", "Hooks")
 		workspaceHooksDir = path.join(tempDir, "workspace", ".clinerules", "hooks")
 
 		await fs.mkdir(globalHooksDir, { recursive: true })

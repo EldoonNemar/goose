@@ -122,7 +122,7 @@ function isRegisteredHomeOrDesktop(normalized: string): boolean {
 }
 
 /**
- * Sessions can run anywhere (Cline-internal worktrees and plugin installs
+ * Sessions can run anywhere (Goose-internal worktrees and plugin installs
  * under `.cline`, or a shell's default cwd like the home or Desktop
  * directory), but those locations are not projects to offer in the
  * workspace catalog. The active workspace root is registered separately,
@@ -150,7 +150,7 @@ let taskWorktreeRoot = "";
 
 /**
  * The sidecar creates task worktrees under `<cline dir>/worktrees`, where the
- * Cline dir honors `CLINE_DIR`, and reports that root through
+ * Goose dir honors `CLINE_DIR`, and reports that root through
  * `get_process_context` so the webview matches the same location it uses.
  */
 export function registerTaskWorktreeRoot(path: string): void {

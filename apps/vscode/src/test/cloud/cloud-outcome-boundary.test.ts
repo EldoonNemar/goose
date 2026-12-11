@@ -116,7 +116,7 @@ describe("cloud outcome → History and notifications through a real Hub", () =>
 				providerId: "cline",
 				modelId: "fixture-model",
 				apiKey: "fixture-key",
-				systemPrompt: "Cline test guidance",
+				systemPrompt: "Goose test guidance",
 				enableTools: false,
 				enableSpawnAgent: false,
 				enableAgentTeams: false,

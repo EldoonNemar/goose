@@ -360,12 +360,12 @@ jobs:
           token: ${{ secrets.SLACK_RELEASE_BOT_TOKEN }}
           payload: |
             channel: "C0APVKGGZFC"
-            text: "Cline SDK v${{ steps.version.outputs.version }}"
+            text: "Goose SDK v${{ steps.version.outputs.version }}"
             blocks:
               - type: "section"
                 text:
                   type: "mrkdwn"
-                  text: "Cline SDK v${{ steps.version.outputs.version }}"
+                  text: "Goose SDK v${{ steps.version.outputs.version }}"
               - type: "section"
                 text:
                   type: "mrkdwn"

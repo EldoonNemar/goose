@@ -21,7 +21,7 @@ export async function initializeWebview(controller: Controller, _request: EmptyR
 	try {
 		// The webview calls this once on mount, on every host. The VS Code-only
 		// "sidebar_resolved"/"sidebar_visible" sources never fire for JetBrains, so
-		// this is the only host-neutral signal that the Cline UI actually rendered.
+		// this is the only host-neutral signal that the Goose UI actually rendered.
 		telemetryService.capturePanelOpened("webview_initialized")
 
 		// Sync workflow toggles with the files on disk so the chat input's slash

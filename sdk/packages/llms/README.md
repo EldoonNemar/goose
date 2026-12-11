@@ -1,6 +1,6 @@
 # [experimental] @cline/llms
 
-`@cline/llms` is the model and provider layer for the Cline SDK. It gives
+`@cline/llms` is the model and provider layer for the Goose SDK. It gives
 you typed provider settings, model catalogs, shared gateway contracts, and
 AI SDK-backed handler creation for supported LLM backends.
 

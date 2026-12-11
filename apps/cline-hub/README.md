@@ -1,6 +1,6 @@
-# Cline Hub
+# Goose Hub
 
-A browser dashboard for the local Cline hub. Open it to see who's connected, what sessions are running, drive a session from a chat box, and restart the hub when you need a fresh daemon.
+A browser dashboard for the local Goose hub. Open it to see who's connected, what sessions are running, drive a session from a chat box, and restart the hub when you need a fresh daemon.
 
 ## Capabilities
 
@@ -16,7 +16,7 @@ The dashboard registers two clients with the hub: a `cline-hub-server` (via `Cli
 
 ## Run
 
-With the Cline CLI installed:
+With the Goose CLI installed:
 
 ```bash
 cline hub dashboard

@@ -210,7 +210,7 @@ const PATH_NORMALIZATION_PATTERNS: { pattern: RegExp; replacement: string }[] =
 			replacement: "tasks/usr-test/taskid/api_conversation_history",
 		},
 		// Prefixed entity IDs in path segments (org-XXX, usr-XXX, mbr-XXX, ses-XXX, etc.)
-		// Matches common Cline ID formats: prefix + ULID/UUID-like suffix
+		// Matches common Goose ID formats: prefix + ULID/UUID-like suffix
 		{
 			pattern:
 				/\/(org|usr|mbr|ses|gen|req|msg|tsk|sch|exe|srv|cli|wkr|evt|sub|tkn)-[A-Za-z0-9]{10,}(?=[/?#]|$)/g,

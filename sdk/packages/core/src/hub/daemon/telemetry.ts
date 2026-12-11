@@ -30,7 +30,7 @@ export interface HubDaemonTelemetry {
 
 /**
  * Resource attributes that say whose build is hosting the sessions. One hub
- * serves every Cline client on the machine, and a session only carries its
+ * serves every Goose client on the machine, and a session only carries its
  * own client's name/version (`clientName: cline-desktop`), so without these
  * a desktop trace cannot be told apart from "desktop session on a hub the
  * CLI started" - which decides whether a build-specific telemetry gap is the
@@ -66,7 +66,7 @@ export function hubDaemonResourceAttributes(
  * reporting nothing to OTel.
  *
  * The daemon is long-lived and frequently starts before the user logs in (or
- * outlives an account switch), so the cached Cline account id is re-resolved
+ * outlives an account switch), so the cached Goose account id is re-resolved
  * periodically rather than only once at startup.
  */
 export function createHubDaemonTelemetry(): HubDaemonTelemetry {

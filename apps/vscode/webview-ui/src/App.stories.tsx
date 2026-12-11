@@ -617,7 +617,7 @@ export const BrowserAutomation: Story = {
 	parameters: {
 		docs: {
 			description: {
-				story: "Shows Cline performing browser automation tasks, including launching browsers, clicking elements, and testing web applications.",
+				story: "Shows Goose performing browser automation tasks, including launching browsers, clicking elements, and testing web applications.",
 			},
 		},
 	},

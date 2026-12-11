@@ -55,7 +55,7 @@ function resolveProviderSwitchModelId(
 /**
  * Keep generic legacy model-id slots coherent when switching to an SDK-catalog
  * provider. DeepSeek currently stores its model id in `*ModeApiModelId`; without
- * this normalization, switching Anthropic/Cline/etc. → DeepSeek can leave the
+ * this normalization, switching Anthropic/Goose/etc. → DeepSeek can leave the
  * generic slot pointing at a previous provider's model.
  */
 export function normalizeProviderSwitchModel<T extends ProviderSwitchConfig>(

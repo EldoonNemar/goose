@@ -11,7 +11,7 @@ import { desktopClient } from "@/lib/desktop-client";
 const trustedPaths = new Set<string>();
 
 /**
- * Whether Cline may start working in `path`. A folder's rules, skills, hooks,
+ * Whether Goose may start working in `path`. A folder's rules, skills, hooks,
  * and plugins load automatically, so nothing that reads them may render until
  * the status is "trusted". An empty path (no project) is always trusted.
  */
@@ -84,7 +84,7 @@ export function WorkspaceTrustGate({
 					<>
 						<span className="break-all font-mono text-xs">{path}</span>
 						<br />
-						Cline automatically loads rules, skills, hooks, and plugins from
+						Goose automatically loads rules, skills, hooks, and plugins from
 						this folder, and can read, edit, and run its files. Only continue if
 						you trust where it came from.
 					</>

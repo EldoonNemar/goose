@@ -35,17 +35,17 @@ function getClinePassNotice(): CliMigrationNotice {
 function getDesktopNotice(): CliMigrationNotice {
 	return {
 		id: DESKTOP_NOTICE_ID,
-		title: "Introducing Cline Desktop",
+		title: "Introducing Goose Desktop",
 		body: [
 			"A native app for working with open weights models. Use it with ClinePass and our free models, or BYOK.",
 			"- Import tasks from Claude Code and Codex",
-			"- Run Cline on a regular schedule",
+			"- Run Goose on a regular schedule",
 			"- Use web search tool and voice input",
 			"- Browse Marketplace for plugins, MCPs, and skills",
 			"Available for macOS and Windows.",
 		].join("\n"),
 		url: DESKTOP_APP_URL,
-		openLabel: "Get Cline Desktop",
+		openLabel: "Get Goose Desktop",
 	};
 }
 

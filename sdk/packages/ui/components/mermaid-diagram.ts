@@ -644,7 +644,7 @@ export function mixColors(base: string, top: string, amount: number): string {
 
 export type MermaidColorMode = "dark" | "light";
 
-/** Resolved Cline design tokens the diagram theme is derived from. */
+/** Resolved Goose design tokens the diagram theme is derived from. */
 export interface MermaidThemeTokens {
 	/** Diagram surface (`--card`); also the PNG background fill. */
 	background: string;
@@ -815,7 +815,7 @@ export function buildMermaidThemeVariables(
 }
 
 /**
- * Site-level Mermaid config for the Cline theme. User `%%{init}%%`, frontmatter
+ * Site-level Mermaid config for the Goose theme. User `%%{init}%%`, frontmatter
  * `config:`, `classDef` and `style` layer on top of this inside Mermaid, so
  * nothing here is forced per node. `htmlLabels: false` keeps labels as SVG
  * `<text>` instead of `<foreignObject>`, which taints canvases in WebKit and

@@ -119,7 +119,7 @@ function parseMetadata(value: unknown): Record<string, string> | undefined {
 /**
  * Parse and validate one Agent Skills specification `SKILL.md` document.
  *
- * Cline's own skill files intentionally remain backwards-compatible and more
+ * Goose's own skill files intentionally remain backwards-compatible and more
  * permissive. Agent Plugin skills go through this strict path because the
  * Agent Plugins contract requires an invalid skill to be skipped in isolation.
  */

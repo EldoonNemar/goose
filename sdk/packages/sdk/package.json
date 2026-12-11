@@ -1,6 +1,6 @@
 {
 	"name": "@cline/sdk",
-	"description": "Cline SDK - user-facing alias for @cline/core",
+	"description": "Goose SDK - user-facing alias for @cline/core",
 	"version": "0.2.2",
 	"repository": {
 		"type": "git",

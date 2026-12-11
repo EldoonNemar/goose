@@ -79,7 +79,7 @@ export async function handleLocalModelsCommand(
 		case "start_local_runtime":
 			if (!backend.isLocal()) {
 				throw new Error(
-					`Cline can only start ${LOCAL_RUNTIMES[runtime].name} on this computer.`,
+					`Goose can only start ${LOCAL_RUNTIMES[runtime].name} on this computer.`,
 				);
 			}
 			return { started: await backend.start() };

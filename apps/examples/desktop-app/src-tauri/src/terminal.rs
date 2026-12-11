@@ -195,7 +195,7 @@ pub fn terminal_spawn(
     }
     cmd.env("TERM", "xterm-256color");
     cmd.env("COLORTERM", "truecolor");
-    cmd.env("TERM_PROGRAM", "Cline");
+    cmd.env("TERM_PROGRAM", "Goose");
 
     let mut child = pair
         .slave

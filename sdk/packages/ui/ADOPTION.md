@@ -1,7 +1,7 @@
 # `@cline/ui` adoption primer
 
-This guide is for Cline engineering teams that want a web application to share
-the Cline visual language and agent-chat presentation without copying desktop
+This guide is for Goose engineering teams that want a web application to share
+the Goose visual language and agent-chat presentation without copying desktop
 styles or adopting desktop product structure.
 
 ## The short version
@@ -13,7 +13,7 @@ styles or adopting desktop product structure.
 
 The theme provides:
 
-- Cline-owned Slate, Iris, Vermilion, Emerald, Amber, and Sky solid/alpha palettes
+- Goose-owned Slate, Iris, Vermilion, Emerald, Amber, and Sky solid/alpha palettes
 - Light and dark semantic colors
 - Standard shadcn token names
 - Typography families, sizes, weights, line heights, and letter spacing
@@ -43,7 +43,7 @@ Each application continues to own:
 - Font-file loading and framework integration
 - Product-specific animation and deliberate visual overrides
 
-This boundary gives Cline products a shared visual and interaction language
+This boundary gives Goose products a shared visual and interaction language
 without turning `@cline/ui` into a second agent runtime.
 
 The boundary is about runtime coupling, not about keeping the package small.
@@ -114,7 +114,7 @@ Markdown, scrollbar, selection, cursor, and native `color-scheme` behavior.
 There is no `@cline/ui/theme` shorthand. Use the explicit paths documented here
 so dependencies remain visible.
 
-## Install inside the Cline monorepo
+## Install inside the Goose monorepo
 
 Add the workspace dependency:
 
@@ -145,7 +145,7 @@ only the prerequisites for the layer being adopted:
 # Required for React components
 bun add react@^19 react-dom@^19
 
-# Required for the documented Tailwind-backed theme and Cline fonts
+# Required for the documented Tailwind-backed theme and Goose fonts
 bun add @fontsource-variable/inter @fontsource-variable/geist-mono
 bun add --dev tailwindcss
 ```
@@ -207,7 +207,7 @@ owns document, Markdown, scrollbar, or cursor behavior:
 ```
 
 For an existing Tailwind v4 surface that must preserve its host shell, keep
-Tailwind setup host-owned and add the scoped Cline imports:
+Tailwind setup host-owned and add the scoped Goose imports:
 
 ```css
 @import "@cline/ui/theme/scoped-tokens.css";
@@ -226,15 +226,15 @@ that clip overflow or constrain fixed positioning. Use a callback ref stored
 in state to pass the mounted element.
 
 Do not import `theme.css` for this scoped setup. That entry point deliberately
-registers the complete, generic Cline utility vocabulary and is intended only
-for applications that want Cline to own those utility names globally.
+registers the complete, generic Goose utility vocabulary and is intended only
+for applications that want Goose to own those utility names globally.
 
 The root primitives use package-owned semantic color, typography, radius, and
 dark-variant names. Structural utilities still use Tailwind's standard spacing,
 shadow, and breakpoint scales; hosts that customize those scales may change
 component metrics while their own utility names and token values remain intact.
 
-If the application later opts into Cline's global utility vocabulary and base
+If the application later opts into Goose's global utility vocabulary and base
 behavior, switch to the complete theme setup in Option 1.
 
 ## Option 3: framework-neutral tokens
@@ -557,7 +557,7 @@ events.
 
 ## Explore components in Storybook
 
-From the Cline repository root:
+From the Goose repository root:
 
 ```bash
 bun -F @cline/ui storybook
@@ -588,7 +588,7 @@ bun -F @cline/ui build-storybook
 Storybook is the isolated component reference. Real application builds remain
 the integration test for runtime adapters and product CSS.
 
-The catalog currently runs from a Cline monorepo checkout. Story sources and
+The catalog currently runs from a Goose monorepo checkout. Story sources and
 configuration are not included in the npm package, and the catalog is not
 hosted yet.
 
@@ -631,7 +631,7 @@ work across light, dark, and future theme layers.
 ## Radius utilities
 
 Use `rounded-cline-ui-lg` and other `rounded-cline-ui-*` theme sizes in
-shared components. They use Cline's radius tokens without taking over the
+shared components. They use Goose's radius tokens without taking over the
 host application's `rounded-lg` utility. Desktop's equivalent utilities
 resolve to the same radius values. Keep structural shapes such as
 `rounded-full` unchanged; there is no `rounded-cline-ui-full` token.
@@ -702,7 +702,7 @@ Until the package has a stable version, contract changes should:
 - Build every active consumer
 - Include light/dark visual evidence when values change
 - Avoid renaming standard shadcn/Tailwind variables
-- Keep Cline-owned palette values in `palette.css` and author UI through visual
+- Keep Goose-owned palette values in `palette.css` and author UI through visual
   or status roles
 - Keep `tokens.css` framework-neutral
 - Keep component props independent of product runtime schemas
@@ -719,7 +719,7 @@ validate and stabilize the public contract.
 
 Recommended sequence:
 
-1. Adopt the theme and chat primitives in a second production-shaped Cline app.
+1. Adopt the theme and chat primitives in a second production-shaped Goose app.
 2. Record where that app needs adapters or deliberate variations.
 3. Assign design and engineering owners.
 4. Define browser, React, Tailwind, compatibility, and deprecation policies.
@@ -868,7 +868,7 @@ host responsibilities.
 
 Use `@cline/ui/components/message-scroller` with React 19 for transcripts that
 anchor new user turns and preserve the reader's position during streaming.
-The behavior comes from `@shadcn/react`; the shared wrapper adds Cline styles.
+The behavior comes from `@shadcn/react`; the shared wrapper adds Goose styles.
 Import `@cline/ui/components.css`, or import
 `@cline/ui/components/message-scroller.css` with theme tokens for a plain CSS
 host. Place the scroller in a parent with a constrained height.

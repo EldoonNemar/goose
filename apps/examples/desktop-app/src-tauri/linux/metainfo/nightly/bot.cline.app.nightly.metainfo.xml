@@ -11,16 +11,16 @@
 -->
 <component type="desktop-application">
 	<id>bot.cline.app.nightly</id>
-	<launchable type="desktop-id">Cline Nightly.desktop</launchable>
-	<name>Cline Nightly</name>
+	<launchable type="desktop-id">Goose Nightly.desktop</launchable>
+	<name>Goose Nightly</name>
 	<summary>AI coding agent</summary>
 	<developer id="bot.cline">
-		<name>Cline Bot Inc.</name>
+		<name>Goose Bot Inc.</name>
 	</developer>
 	<metadata_license>CC0-1.0</metadata_license>
 	<project_license>Apache-2.0</project_license>
 	<description>
-		<p>Cline is an AI coding agent. It reads your code, edits files, runs commands, and works through tasks with you in any project on your machine.</p>
+		<p>Goose is an AI coding agent. It reads your code, edits files, runs commands, and works through tasks with you in any project on your machine.</p>
 	</description>
 	<url type="homepage">https://cline.bot</url>
 	<url type="help">https://docs.cline.bot/usage/cline-desktop</url>

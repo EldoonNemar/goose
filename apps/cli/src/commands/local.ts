@@ -134,7 +134,7 @@ export async function runLocalCommand(
 		return 1;
 	}
 	const lastUsed = input.providerSettingsManager.getLastUsedProviderSettings();
-	// Without a choice, show the runtime Cline already runs on.
+	// Without a choice, show the runtime Goose already runs on.
 	const runtime =
 		input.runtime ??
 		(isLocalRuntime(lastUsed?.provider) ? lastUsed.provider : undefined);

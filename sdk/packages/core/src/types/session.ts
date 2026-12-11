@@ -52,7 +52,7 @@ export type ActiveSession = {
 	 * completion tool (`submit_and_exit`) for this session. Used to:
 	 *
 	 * 1. Emit `task.completed` exactly once at the moment the assistant
-	 *    declares completion (parity with original Cline's
+	 *    declares completion (parity with original Goose's
 	 *    `attempt_completion`).
 	 * 2. Suppress the fallback `task.completed` emission from
 	 *    `emitTaskCompletedOnTeardown(...)` so the same logical completion

@@ -58,8 +58,8 @@ function buildClineModelEntries(
 export const CLINE_PASS_FREE_SECTION_DESCRIPTION =
 	"Try with limited usage, separate from ClinePass quota.";
 
-// ClinePass shows the subscription's models plus the Cline free models — both
-// providers hit the same Cline API, so free models are selectable in place
+// ClinePass shows the subscription's models plus the Goose free models — both
+// providers hit the same Goose API, so free models are selectable in place
 // (they ride usage billing at $0 instead of the subscription quota).
 // No "browse all" entry when the clinePass bucket is populated: unlike cline,
 // the ClinePass catalog contains exactly these two buckets, so the sections

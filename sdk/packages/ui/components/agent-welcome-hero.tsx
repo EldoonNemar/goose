@@ -11,7 +11,7 @@ export interface AgentWelcomeHeroProps {
 	variant?: "full" | "grid-only" | "bot-only";
 }
 
-/** Cline bot illustration and grid backdrop used on agent welcome surfaces. */
+/** Goose bot illustration and grid backdrop used on agent welcome surfaces. */
 export function AgentWelcomeHero({
 	interactive,
 	layout = "default",

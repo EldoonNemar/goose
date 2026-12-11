@@ -7,7 +7,7 @@ import {
 } from "@cline/sdk";
 
 // ClineCore does not choose a model automatically; each session config must provide one.
-// These example defaults use the Cline gateway with Claude Sonnet, and can be overridden with env vars.
+// These example defaults use the Goose gateway with Claude Sonnet, and can be overridden with env vars.
 const providerId = process.env.CLINE_PROVIDER_ID ?? "cline";
 const modelId = process.env.CLINE_MODEL_ID ?? Llms.CLINE_DEFAULT_MODEL_ID;
 const apiKey = process.env.CLINE_API_KEY;

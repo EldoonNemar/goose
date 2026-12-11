@@ -670,7 +670,7 @@ function GeneralSettingsContent() {
 							Telemetry
 						</p>
 						<p className="mt-1 text-[15px] text-muted-foreground">
-							Enable error and usage report to help us improve Cline.
+							Enable error and usage report to help us improve Goose.
 						</p>
 						{telemetryError ? (
 							<p className="mt-2 text-xs text-destructive">

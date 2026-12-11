@@ -3,7 +3,7 @@
 ## Overview
 
 The sidecar is a Bun process that adapts the desktop UI and native operations to
-the shared Cline Hub.
+the shared Goose Hub.
 
 It imports `@cline/core`, discovers or starts the canonical shared Hub, registers
 as a Hub client, and serves the Next.js frontend over HTTP + WebSocket. The
@@ -20,7 +20,7 @@ sidecar/
 ├── commands.ts           # Command router
 ├── chat-session.ts       # Shared-Hub chat session adapter (local + cloud routing)
 ├── cloud-sessions.ts     # Desktop projection of hub-owned cloud sessions
-├── cline-auth.ts         # Refresh-aware Cline auth token resolution
+├── cline-auth.ts         # Refresh-aware Goose auth token resolution
 ├── feature-flags.ts      # Cloud sessions gate (env override + settings toggle)
 ├── session-data/         # Shared discovery, messages, artifacts, search helpers
 ├── paths.ts              # Path resolution
@@ -53,7 +53,7 @@ const sessionManager = await ClineCore.create({
     workspaceRoot,
     cwd: workspaceRoot,
     clientType: "code-sidecar",
-    displayName: "Cline Desktop sidecar",
+    displayName: "Goose Desktop sidecar",
   },
   capabilities: {
     requestToolApproval: async (request) => {
@@ -81,7 +81,7 @@ sessionManager.subscribe((event) => {
 });
 ```
 
-The packaged backend runs on the bundled Cline CLI and has it start the Hub:
+The packaged backend runs on the bundled Goose CLI and has it start the Hub:
 `cline-cli hub ensure` reuses a compatible healthy Hub or starts one, and the
 Hub daemon is that same CLI binary. Any Hub the backend itself has to start
 later goes through the same binary (`setHubDaemonLauncher`). Startup discovery
@@ -97,7 +97,7 @@ Every create, restart, fork, and restore also attaches the serializable Desktop
 that context across the Hub transport and scopes the daemon-owned telemetry
 service to the originating surface. This keeps lifecycle events centralized in
 Core while reporting Desktop dimensions (`cline_type: "desktop"`, `platform:
-"Cline Desktop"`, and the Desktop app version) and the current account and
+"Goose Desktop"`, and the Desktop app version) and the current account and
 organization. The shared Hub telemetry singleton is never mutated per session,
 so concurrent CLI and Desktop tasks retain their own attribution.
 
@@ -245,7 +245,7 @@ Supported commands:
 | `update_chat_session_title` | `resolveSessionBackend().updateSession`; cloud sessions PATCH the cloud API |
 | `get_feature_flags` | PostHog flag snapshot + `isCloudAgentsEnabled()` (env override + `code-cloud-agents` rollout flag) |
 | `list_cloud_repositories` | `CloudSessionManager.listRepositories()` (GitHub integration) |
-| `list_cloud_models` | `CloudSessionManager.listModels()` (account-scoped Usage-Billing, ClinePass, and ClineFree catalogs; model IDs use the Cline cloud transport) |
+| `list_cloud_models` | `CloudSessionManager.listModels()` (account-scoped Usage-Billing, ClinePass, and ClineFree catalogs; model IDs use the Goose cloud transport) |
 | `list_cloud_branches` | `CloudSessionManager.listBranches()` (paginated) |
 | `list_mcp_servers` | Direct file I/O |
 | `authorize_mcp_server_oauth` | Shared Hub OAuth lifecycle via `createHubMcpApi`; Desktop opens the browser |

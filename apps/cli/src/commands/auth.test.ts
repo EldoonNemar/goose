@@ -85,7 +85,7 @@ describe("saveOAuthProviderSettings", () => {
 });
 
 describe("getPersistedProviderApiKey", () => {
-	it("does not double-prefix persisted Cline OAuth tokens", () => {
+	it("does not double-prefix persisted Goose OAuth tokens", () => {
 		expect(
 			getPersistedProviderApiKey("cline", {
 				provider: "cline",

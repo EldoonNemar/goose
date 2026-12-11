@@ -6084,7 +6084,7 @@ describe("useChatSession", () => {
 		expect(errorMessages[0]?.content).not.toContain(
 			"before a response was produced",
 		);
-		// The credential action points at the Cline account page.
+		// The credential action points at the Goose account page.
 		expect(errorMessages[0]?.meta).toEqual({
 			reason: "credentials",
 			providerId: "cline",

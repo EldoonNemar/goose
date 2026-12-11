@@ -1,9 +1,9 @@
-# Cline SDK Examples
+# Goose SDK Examples
 
-Learn how to build with the Cline SDK through working examples, ordered from simple to complex.
+Learn how to build with the Goose SDK through working examples, ordered from simple to complex.
 
 ## SDK Skill
-If you use a coding agent (Claude Code, Codex, Cline, etc.), install the [Cline SDK skill](https://github.com/cline/sdk-skill) to give your agent context on the SDK's APIs and best practices to help you build with the Cline SDK.
+If you use a coding agent (Claude Code, Codex, Goose, etc.), install the [Goose SDK skill](https://github.com/cline/sdk-skill) to give your agent context on the SDK's APIs and best practices to help you build with the Goose SDK.
 
 ```bash
 npx skills add cline/sdk-skill
@@ -64,5 +64,5 @@ npm add @cline/sdk
 
 - [SDK package docs](../../sdk/packages/README.md)
 - [Architecture guide](../../sdk/ARCHITECTURE.md)
-- [Plugin examples](../../sdk/examples/plugins) - extend the Cline SDK and CLI with custom tools and event hooks
-- [Hook examples](../../sdk/examples/hooks) - lifecycle hooks for logging, blocking, and injection for Cline SDK and CLI
+- [Plugin examples](../../sdk/examples/plugins) - extend the Goose SDK and CLI with custom tools and event hooks
+- [Hook examples](../../sdk/examples/hooks) - lifecycle hooks for logging, blocking, and injection for Goose SDK and CLI

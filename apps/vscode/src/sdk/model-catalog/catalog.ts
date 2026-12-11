@@ -233,7 +233,7 @@ async function resolveSdkModels(
 		providerId,
 		configFingerprint: fingerprint,
 		models,
-		// Match the session factory, which starts a Cline user with no saved
+		// Match the session factory, which starts a Goose user with no saved
 		// model on the live feed's first free model. Users with a saved model
 		// never use the default, so they skip the feed wait.
 		defaultModelId: chooseDefaultModelId(

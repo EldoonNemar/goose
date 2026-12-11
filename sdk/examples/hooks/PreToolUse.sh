@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse
+# Goose Hook: PreToolUse
 # Logs every tool call before it executes
 # Copy to ~/.cline/hooks/PreToolUse.sh and chmod +x
 

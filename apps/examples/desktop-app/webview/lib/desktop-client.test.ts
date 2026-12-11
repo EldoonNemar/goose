@@ -114,7 +114,7 @@ describe("DesktopClient command deadlines", () => {
 	it.each([
 		"success",
 		"failure",
-	])("waits for queued Cline cancellation %s before another screen signs in", async (outcome) => {
+	])("waits for queued Goose cancellation %s before another screen signs in", async (outcome) => {
 		const { cancelClineOAuthLogin, runProviderOAuthLogin } = await import(
 			"./provider-connection"
 		);

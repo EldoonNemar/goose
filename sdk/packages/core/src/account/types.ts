@@ -14,7 +14,7 @@ export interface ClineAccountUser {
 	createdAt: string;
 	updatedAt: string;
 	organizations: ClineAccountOrganization[];
-	/** Web app path where the user manages data use and Cline Bench preferences. */
+	/** Web app path where the user manages data use and Goose Bench preferences. */
 	dataPrivacyPath?: string;
 }
 

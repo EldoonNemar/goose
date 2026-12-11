@@ -66,7 +66,7 @@ describe("sortProvidersForApiKeySetup", () => {
 	it("drops OAuth-managed providers and ranks popular ones first", () => {
 		const sorted = sortProvidersForApiKeySetup([
 			makeProvider({ id: "zai", name: "Z AI" }),
-			makeProvider({ id: "cline", name: "Cline" }),
+			makeProvider({ id: "cline", name: "Goose" }),
 			makeProvider({ id: "openai-codex", name: "ChatGPT" }),
 			makeProvider({ id: "openrouter", name: "OpenRouter" }),
 			makeProvider({ id: "anthropic", name: "Anthropic" }),
@@ -141,7 +141,7 @@ describe("OnboardingView", () => {
 		// the signed-out variant of the connect step renders.
 		invoke.mockImplementation(async (command: string) => {
 			if (command === "cline_account") {
-				throw new Error("No Cline account auth token found");
+				throw new Error("No Goose account auth token found");
 			}
 			if (command === "list_provider_catalog") {
 				return {
@@ -246,9 +246,9 @@ describe("OnboardingView", () => {
 			buttonByText("Get started").click();
 		});
 
-		// Cline is selected by default. The inactive API-key card is inert so its
+		// Goose is selected by default. The inactive API-key card is inert so its
 		// controls cannot receive pointer or keyboard input through the overlay.
-		expect(container.textContent).toContain("Set up Cline");
+		expect(container.textContent).toContain("Set up Goose");
 		const clineOption = container.querySelector(
 			'[data-onboarding-option="cline"]',
 		);
@@ -349,14 +349,14 @@ describe("OnboardingView", () => {
 		).toBeNull();
 
 		const clineCardAction = container.querySelector<HTMLButtonElement>(
-			'button[aria-label="Sign in with Cline"]',
+			'button[aria-label="Sign in with Goose"]',
 		);
 		expect(clineCardAction).not.toBeNull();
 		await act(async () => {
 			clineCardAction?.click();
 		});
 		// Switching back performs the inverse transition and restores focus to
-		// the primary Cline action.
+		// the primary Goose action.
 		expect(clineOption?.getAttribute("data-selected")).toBe("true");
 		expect(apiKeyOption?.getAttribute("data-selected")).toBe("false");
 		expect(apiKeyForm?.getAttribute("aria-hidden")).toBe("true");
@@ -366,7 +366,7 @@ describe("OnboardingView", () => {
 		).not.toBeNull();
 	});
 
-	it("keeps the Cline API key form chevron static while toggling the panel", async () => {
+	it("keeps the Goose API key form chevron static while toggling the panel", async () => {
 		await render();
 		await act(async () => {
 			buttonByText("Get started").click();
@@ -374,7 +374,7 @@ describe("OnboardingView", () => {
 
 		// The design uses the chevron as a disclosure affordance without rotating
 		// it; aria-expanded and panel visibility carry the actual state.
-		const trigger = buttonByText("Use a Cline API key");
+		const trigger = buttonByText("Use a Goose API key");
 		const chevron = trigger.querySelector("svg");
 		const chevronClassName = chevron?.getAttribute("class");
 		const panel = container.querySelector("#onboarding-cline-key-form");
@@ -414,7 +414,7 @@ describe("OnboardingView", () => {
 		expect(onComplete).toHaveBeenCalledTimes(1);
 	});
 
-	it("records Cline as the provider when a signed-in user continues", async () => {
+	it("records Goose as the provider when a signed-in user continues", async () => {
 		// Simulate replaying onboarding after previously using another provider.
 		window.localStorage.setItem(
 			MODEL_SELECTION_STORAGE_KEY,
@@ -451,7 +451,7 @@ describe("OnboardingView", () => {
 		await act(async () => {
 			buttonByText("Continue").click();
 		});
-		// Connecting a Cline account routes through the GitHub integration step.
+		// Connecting a Goose account routes through the GitHub integration step.
 		expect(container.textContent).toContain("Connect GitHub");
 		await act(async () => {
 			buttonByText("Skip for now").click();
@@ -459,7 +459,7 @@ describe("OnboardingView", () => {
 		// The redesigned completion step places transparent content over a static,
 		// wide version of the hero grid.
 		expect(container.textContent).toContain("You're all set");
-		// A Cline sign-in ends on the current free models plus the ClinePass upsell.
+		// A Goose sign-in ends on the current free models plus the ClinePass upsell.
 		const clineModels = container.querySelector(
 			"[data-onboarding-cline-models]",
 		);
@@ -556,7 +556,7 @@ describe("OnboardingView", () => {
 				return { cancelled: true };
 			}
 			if (command === "cline_account") {
-				throw new Error("No Cline account auth token found");
+				throw new Error("No Goose account auth token found");
 			}
 			if (command === "list_provider_catalog") {
 				return { providers: [makeProvider()], settingsPath: "/tmp/p.json" };
@@ -636,17 +636,17 @@ describe("OnboardingView", () => {
 		expect(buttonByText("Continue").disabled).toBe(false);
 	});
 
-	it("connects with a Cline API key when OAuth sign-in is not used", async () => {
+	it("connects with a Goose API key when OAuth sign-in is not used", async () => {
 		const onComplete = await render();
 		await act(async () => {
 			buttonByText("Get started").click();
 		});
 
 		await act(async () => {
-			buttonByText("Use a Cline API key").click();
+			buttonByText("Use a Goose API key").click();
 		});
 		const keyInput = container.querySelector<HTMLInputElement>(
-			'input[aria-label="Cline API key"]',
+			'input[aria-label="Goose API key"]',
 		);
 		expect(keyInput).not.toBeNull();
 
@@ -683,7 +683,7 @@ describe("OnboardingView", () => {
 			buttonByText("Skip for now").click();
 		});
 		expect(container.textContent).toContain("You're all set");
-		expect(container.textContent).toContain("Your Cline account is connected");
+		expect(container.textContent).toContain("Your Goose account is connected");
 		expect(
 			parseModelSelectionStorage(
 				window.localStorage.getItem(MODEL_SELECTION_STORAGE_KEY),
@@ -696,16 +696,16 @@ describe("OnboardingView", () => {
 		expect(onComplete).toHaveBeenCalledTimes(1);
 	});
 
-	it("rejects an invalid Cline API key and rolls back the saved key", async () => {
+	it("rejects an invalid Goose API key and rolls back the saved key", async () => {
 		await render();
 		await act(async () => {
 			buttonByText("Get started").click();
 		});
 		await act(async () => {
-			buttonByText("Use a Cline API key").click();
+			buttonByText("Use a Goose API key").click();
 		});
 		const keyInput = container.querySelector<HTMLInputElement>(
-			'input[aria-label="Cline API key"]',
+			'input[aria-label="Goose API key"]',
 		);
 
 		const savedKeys: Array<string | undefined> = [];
@@ -717,7 +717,7 @@ describe("OnboardingView", () => {
 					return { providerId: "cline", enabled: true };
 				}
 				if (command === "cline_account") {
-					throw new Error("Cline account request failed with status 401");
+					throw new Error("Goose account request failed with status 401");
 				}
 				return {};
 			},
@@ -743,7 +743,7 @@ describe("OnboardingView", () => {
 		expect(savedKeys).toEqual(["bad_key", ""]);
 	});
 
-	it("keeps Cline sign-in available while API-key setup is expanded", async () => {
+	it("keeps Goose sign-in available while API-key setup is expanded", async () => {
 		const onComplete = await render();
 		await act(async () => {
 			buttonByText("Get started").click();
@@ -760,11 +760,11 @@ describe("OnboardingView", () => {
 		expect(container.textContent).toContain("Choose a provider");
 
 		// Expanding bring-your-own-key changes the selected card, but the user can
-		// still switch back and finish through the Cline OAuth path.
+		// still switch back and finish through the Goose OAuth path.
 		await act(async () => {
 			container
 				.querySelector<HTMLButtonElement>(
-					'button[aria-label="Sign in with Cline"]',
+					'button[aria-label="Sign in with Goose"]',
 				)
 				?.click();
 		});
@@ -773,7 +773,7 @@ describe("OnboardingView", () => {
 				return { provider: "cline", accessToken: "token" };
 			}
 			if (command === "cline_account") {
-				throw new Error("No Cline account auth token found");
+				throw new Error("No Goose account auth token found");
 			}
 			return {};
 		});

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse (.clineignore guard)
+# Goose Hook: PreToolUse (.clineignore guard)
 # Blocks file reads, edits, and shell commands whose paths match
 # gitignore-style patterns listed in <workspace>/.clineignore.
 #
@@ -13,7 +13,7 @@
 #   mkdir -p .clinerules/hooks
 #   cp PreToolUse_ClineignoreGuard.sh .clinerules/hooks/PreToolUse
 #   chmod +x .clinerules/hooks/PreToolUse
-#   ...and check "Enable Hooks" in Cline's feature settings.
+#   ...and check "Enable Hooks" in Goose's feature settings.
 #
 # Install (CLI):
 #   mkdir -p .cline/hooks
@@ -164,7 +164,7 @@ blocked=$(printf '%s' "$rel_paths" \
 
 if [ -n "$blocked" ]; then
   jq -n --arg tool "$tool" --arg files "$blocked" \
-    '{cancel: true, errorMessage: "Blocked \($tool): \($files) matched a .clineignore pattern, so Cline may not access it. Update .clineignore if access should be allowed."}'
+    '{cancel: true, errorMessage: "Blocked \($tool): \($files) matched a .clineignore pattern, so Goose may not access it. Update .clineignore if access should be allowed."}'
 else
   echo '{"cancel": false}'
 fi

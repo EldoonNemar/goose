@@ -82,7 +82,7 @@ describe("buildDiagnosticsReport", () => {
 			metadata: {
 				title: "Renamed",
 				prompt: "fix the bug in my secret project",
-				systemPrompt: "You are Cline…",
+				systemPrompt: "You are Goose…",
 			},
 		});
 		writeSession("session_b", { session_id: "session_b", prompt: "other" });

@@ -46,7 +46,7 @@ describe("adoptDesktopCliRuntime", () => {
 		const env: NodeJS.ProcessEnv = {
 			BUN_BE_BUN: "1",
 			CLINE_DESKTOP_CLI_PATH:
-				"/Applications/Cline.app/Contents/MacOS/cline-cli",
+				"/Applications/Goose.app/Contents/MacOS/cline-cli",
 			CLINE_DESKTOP_WORKSPACE_ROOT: "/Users/dev/project",
 		};
 		const chdir = vi.fn();
@@ -56,13 +56,13 @@ describe("adoptDesktopCliRuntime", () => {
 		expect(
 			adoptDesktopCliRuntime({ env, chdir, setLauncher, setPluginLauncher }),
 		).toEqual({
-			cliPath: "/Applications/Cline.app/Contents/MacOS/cline-cli",
+			cliPath: "/Applications/Goose.app/Contents/MacOS/cline-cli",
 		});
 
 		expect(env.BUN_BE_BUN).toBeUndefined();
 		expect(env.CLINE_DESKTOP_WORKSPACE_ROOT).toBeUndefined();
 		expect(env.CLINE_DESKTOP_CLI_PATH).toBe(
-			"/Applications/Cline.app/Contents/MacOS/cline-cli",
+			"/Applications/Goose.app/Contents/MacOS/cline-cli",
 		);
 		expect(chdir).toHaveBeenCalledWith("/Users/dev/project");
 		expect(setPluginLauncher).toHaveBeenCalledWith({
@@ -70,7 +70,7 @@ describe("adoptDesktopCliRuntime", () => {
 			argsPrefix: ["--plugin-sandbox"],
 		});
 		expect(setLauncher).toHaveBeenCalledWith({
-			command: "/Applications/Cline.app/Contents/MacOS/cline-cli",
+			command: "/Applications/Goose.app/Contents/MacOS/cline-cli",
 		});
 	});
 

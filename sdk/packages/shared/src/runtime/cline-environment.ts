@@ -108,7 +108,7 @@ export function getClineEnvironmentConfig(
 
 /**
  * Resolves a web app path, such as a server-provided
- * `ClineAccountUser.dataPrivacyPath`, against the Cline web app. Returns
+ * `ClineAccountUser.dataPrivacyPath`, against the Goose web app. Returns
  * undefined when either input is missing or the result would leave the app's
  * origin, so a bad path never becomes a link to somewhere else.
  */

@@ -316,8 +316,8 @@ describe("HubRuntimeHost", () => {
 				enableAgentTeams: true,
 				headers: expect.objectContaining({
 					"HTTP-Referer": "https://cline.bot",
-					"X-Title": "Cline",
-					"User-Agent": "Cline/3.0.38",
+					"X-Title": "Goose",
+					"User-Agent": "Goose/3.0.38",
 					"X-IS-MULTIROOT": "false",
 					"X-CLIENT-TYPE": "cline-cli",
 					"X-CLIENT-VERSION": "3.0.38",

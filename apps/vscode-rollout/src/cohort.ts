@@ -41,7 +41,7 @@ export const FAILED_VERSION_STATE_KEY =
 export const LAST_ACTIVATION_STATE_KEY = "cline.rollout.lastActivationAt";
 
 /**
- * PostHog rollout flag (created in the Cline PostHog project). Must be a
+ * PostHog rollout flag (created in the Goose PostHog project). Must be a
  * plain BOOLEAN release flag with a percentage rollout.
  *
  * The assignment is TWO-WAY: each background refresh caches exactly what the

@@ -36,8 +36,8 @@ const CLINE_CONFIG_DIR = ".cline";
 /**
  * Claude Code's project directory. Skills authored for Claude Code live in
  * `.claude/skills`, which is documented as a supported project skill location,
- * so Cline must scan it too — otherwise the same skill folder works in Claude
- * Code but is silently invisible in Cline.
+ * so Goose must scan it too — otherwise the same skill folder works in Claude
+ * Code but is silently invisible in Goose.
  */
 const CLAUDE_CONFIG_DIR = ".claude";
 /**
@@ -62,12 +62,12 @@ export const AGENTS_RULES_FILE_NAME = "AGENTS.md";
  * it the discriminator between the two package lanes:
  *
  * - Agent plugin  -> `<root>/plugin.json`, discovered under `.agents/plugins`
- * - Cline plugin  -> a JS/TS module, discovered under `.cline/plugins`
+ * - Goose plugin  -> a JS/TS module, discovered under `.cline/plugins`
  *
- * Cline plugin discovery treats it as a hard stop: a directory carrying this
- * file is never scanned for Cline plugin modules, so a plugin authored for
- * another client and dropped into a Cline plugin root cannot have its skill
- * scripts or another vendor's extension directory imported as Cline code.
+ * Goose plugin discovery treats it as a hard stop: a directory carrying this
+ * file is never scanned for Goose plugin modules, so a plugin authored for
+ * another client and dropped into a Goose plugin root cannot have its skill
+ * scripts or another vendor's extension directory imported as Goose code.
  */
 export const AGENT_PLUGIN_MANIFEST_FILE_NAME = "plugin.json";
 
@@ -167,7 +167,7 @@ export function resolveClineDir(): string {
 }
 
 export function resolveDocumentsClineDirectoryPath(): string {
-	return join(HOME_DIR, "Documents", "Cline");
+	return join(HOME_DIR, "Documents", "Goose");
 }
 
 type DocumentsExtensionName =
@@ -529,7 +529,7 @@ export function resolveGlobalAgentsRulesPath(): string {
 /**
  * The workspace-local directories rule files may live in: the legacy
  * `<workspace>/.clinerules` layout and the current
- * `<workspace>/.cline/rules` layout. Every Cline surface (CLI, VS Code
+ * `<workspace>/.cline/rules` layout. Every Goose surface (CLI, VS Code
  * extension, desktop app) must honor both — hosts that hardcode one of them
  * silently drop the other's rules (cline/cline#14186).
  */
@@ -573,12 +573,12 @@ export function resolveGlobalRulesConfigPaths(): string[] {
 		join(resolveClineDir(), RULES_CONFIG_DIRECTORY_NAME),
 		// The VS Code Rules tab resolves Documents via `xdg-user-dir DOCUMENTS`,
 		// which prints bare $HOME when unconfigured (WSL/headless), putting
-		// global rules at ~/Cline/Rules instead of ~/Documents/Cline/Rules
+		// global rules at ~/Goose/Rules instead of ~/Documents/Goose/Rules
 		// (cline/cline#13542).
-		join(HOME_DIR, "Cline", "Rules"),
+		join(HOME_DIR, "Goose", "Rules"),
 		resolveDocumentsExtensionPath("Rules"),
 		...resolveRedirectedDocumentsPaths().map((documentsPath) =>
-			join(documentsPath, "Cline", "Rules"),
+			join(documentsPath, "Goose", "Rules"),
 		),
 	]);
 }
@@ -631,7 +631,7 @@ export function resolvePluginConfigSearchPaths(
  * directory: `.agents/plugins` is the vendor-neutral location, matching the
  * `.agents/skills` convention already honored by skill discovery.
  *
- * Discovery roots are explicitly client-defined by the specification. Cline
+ * Discovery roots are explicitly client-defined by the specification. Goose
  * only auto-discovers user-installed packages from the Hub host's home so
  * opening a repository cannot activate repository-controlled MCP servers.
  */
@@ -643,7 +643,7 @@ const PLUGIN_MODULE_EXTENSIONS = new Set([".js", ".ts"]);
 const PLUGIN_PACKAGE_JSON_FILE_NAME = "package.json";
 const PLUGIN_DIRECTORY_INDEX_CANDIDATES = ["index.ts", "index.js"];
 /**
- * Never descended during Cline plugin discovery. A dependency tree is never a
+ * Never descended during Goose plugin discovery. A dependency tree is never a
  * set of plugin entries: importing its files individually bypasses each
  * package's own entry point, and for a plugin with real dependencies it means
  * thousands of imports at session startup.
@@ -656,7 +656,7 @@ const PLUGIN_SCAN_EXCLUDED_DIRECTORY_NAMES = new Set(["node_modules"]);
  * Only the manifest's presence is checked here. Validating its contents
  * (`$schema`, `name`, the closed field set) belongs to the Agent Plugin loader;
  * discovery only needs to know that this directory belongs to the other lane
- * and must not be scanned for Cline plugin modules.
+ * and must not be scanned for Goose plugin modules.
  */
 export function isAgentPluginDirectory(directoryPath: string): boolean {
 	try {
@@ -714,7 +714,7 @@ export function resolvePluginModuleEntries(
 		return null;
 	}
 
-	// An Agent Plugin is not a Cline plugin. Claim nothing from it here so an
+	// An Agent Plugin is not a Goose plugin. Claim nothing from it here so an
 	// explicitly configured path pointing at one resolves to zero modules
 	// instead of importing whatever JS/TS happens to live inside.
 	if (isAgentPluginDirectory(root)) {
@@ -827,7 +827,7 @@ export function discoverPluginModulePaths(directoryPath: string): string[] {
 			if (entry.isDirectory()) {
 				// Agent Plugins own their whole subtree. Descending would import a
 				// plugin's skill scripts, another vendor's extension directory, and
-				// its vendored dependencies as though each were a Cline plugin —
+				// its vendored dependencies as though each were a Goose plugin —
 				// and the loader imports a module before validating it, so that
 				// execution cannot be taken back.
 				if (isAgentPluginDirectory(candidate)) {

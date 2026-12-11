@@ -1,6 +1,6 @@
 # Multi-Agent Coordination
 
-The Cline SDK supports two models for multi-agent work: sub-agents (parent-child) and teams (peer-to-peer).
+The Goose SDK supports two models for multi-agent work: sub-agents (parent-child) and teams (peer-to-peer).
 
 ## Sub-Agents vs Teams
 

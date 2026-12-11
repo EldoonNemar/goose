@@ -156,7 +156,7 @@ const catalogProviders: Provider[] = [
 	},
 	{
 		id: "cline",
-		name: "Cline",
+		name: "Goose",
 		models: 12,
 		color: "#000000",
 		letter: "CL",
@@ -235,7 +235,7 @@ describe("ProviderListContent", () => {
 				button.textContent?.includes(name),
 			);
 		expect(rowFor("Anthropic")?.textContent).toContain("Configured");
-		expect(rowFor("Cline")?.textContent).toContain("Sign in");
+		expect(rowFor("Goose")?.textContent).toContain("Sign in");
 		expect(rowFor("ElevenLabs")?.textContent).toContain("API key");
 	});
 
@@ -288,7 +288,7 @@ describe("ProviderDetailContent auth flows", () => {
 
 	const signInProvider: Provider = {
 		id: "cline",
-		name: "Cline",
+		name: "Goose",
 		models: 0,
 		color: "#000",
 		letter: "CL",
@@ -459,12 +459,12 @@ describe("ProviderDetailContent audio capabilities", () => {
 	it("scopes the fetched featured list to its provider and list revision", async () => {
 		const clineProvider: Provider = {
 			id: "cline",
-			name: "Cline",
+			name: "Goose",
 			models: 1,
 			color: "#000",
 			letter: "CL",
 			enabled: true,
-			modelList: [{ id: "cline/snapshot-model", name: "Cline Snapshot" }],
+			modelList: [{ id: "cline/snapshot-model", name: "Goose Snapshot" }],
 		};
 		const clinePassProvider: Provider = {
 			id: "cline-pass",
@@ -519,12 +519,12 @@ describe("ProviderDetailContent audio capabilities", () => {
 	it("keeps the catalog snapshot when the refresh after a switch fails or is empty", async () => {
 		const clineProvider: Provider = {
 			id: "cline",
-			name: "Cline",
+			name: "Goose",
 			models: 1,
 			color: "#000",
 			letter: "CL",
 			enabled: true,
-			modelList: [{ id: "cline/snapshot-model", name: "Cline Snapshot" }],
+			modelList: [{ id: "cline/snapshot-model", name: "Goose Snapshot" }],
 		};
 		const clinePassProvider: Provider = {
 			id: "cline-pass",
@@ -570,10 +570,10 @@ describe("ProviderDetailContent audio capabilities", () => {
 		loadProviderModelsMock.mockReset().mockResolvedValue([]);
 		await render({
 			...clineProvider,
-			modelList: [{ id: "cline/snapshot-model", name: "Cline Snapshot" }],
+			modelList: [{ id: "cline/snapshot-model", name: "Goose Snapshot" }],
 		});
 		expect(container.textContent).not.toContain("GPT-5");
-		expect(container.textContent).toContain("Cline Snapshot");
+		expect(container.textContent).toContain("Goose Snapshot");
 	});
 
 	it("reflects same-provider model list updates instead of shadowing them", async () => {
@@ -584,12 +584,12 @@ describe("ProviderDetailContent audio capabilities", () => {
 			]);
 		const baseProvider: Provider = {
 			id: "cline",
-			name: "Cline",
+			name: "Goose",
 			models: 1,
 			color: "#000",
 			letter: "CL",
 			enabled: true,
-			modelList: [{ id: "cline/snapshot-model", name: "Cline Snapshot" }],
+			modelList: [{ id: "cline/snapshot-model", name: "Goose Snapshot" }],
 		};
 		const render = (detailProvider: Provider) =>
 			act(async () => {
@@ -632,7 +632,7 @@ describe("ProviderDetailContent audio capabilities", () => {
 		const onUpdateModels = vi.fn();
 		const baseProvider: Provider = {
 			id: "cline",
-			name: "Cline",
+			name: "Goose",
 			models: 1,
 			color: "#000",
 			letter: "CL",
@@ -725,7 +725,7 @@ describe("ProviderDetailContent audio capabilities", () => {
 		]);
 		const clineProvider: Provider = {
 			id: "cline",
-			name: "Cline",
+			name: "Goose",
 			models: 1,
 			color: "#000",
 			letter: "CL",

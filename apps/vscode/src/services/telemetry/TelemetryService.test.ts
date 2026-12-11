@@ -105,7 +105,7 @@ describe("Telemetry system is abstracted and can easily switch between providers
 					hostVersion: {
 						platform: "IntelliJ IDEA Ultimate",
 						version: "2026.1.1",
-						clineType: "Cline for JetBrains",
+						clineType: "Goose for JetBrains",
 						clineVersion: "1.1.61",
 					},
 					expectedHostPluginVersion: "1.1.61" as string | undefined,

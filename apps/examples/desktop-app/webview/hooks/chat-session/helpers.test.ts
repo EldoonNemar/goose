@@ -45,13 +45,13 @@ describe("resolveCredentialError (cloud)", () => {
 		).toBeNull();
 	});
 
-	it("still requires the Cline provider for existing sessions", () => {
+	it("still requires the Goose provider for existing sessions", () => {
 		expect(
 			resolveCredentialError(
 				{ ...CLOUD_CONFIG, provider: "anthropic" },
 				{ hasActiveSession: true },
 			),
-		).toMatch(/Cline provider/);
+		).toMatch(/Goose provider/);
 	});
 });
 
@@ -138,7 +138,7 @@ describe("resolveCredentialError", () => {
 		"openai-codex",
 	])("allows OAuth-managed provider %s without a visible API key", (provider) => {
 		// OAuth credentials live in the backend provider settings store
-		// (ClinePass shares the Cline account login), never in the webview
+		// (ClinePass shares the Goose account login), never in the webview
 		// config, so the pre-flight gate must not demand an API key.
 		expect(resolveCredentialError(makeConfig({ provider }))).toBeNull();
 	});
@@ -172,7 +172,7 @@ describe("resolveCredentialError", () => {
 
 	it("treats provider ids case-insensitively", () => {
 		expect(
-			resolveCredentialError(makeConfig({ provider: "Cline-Pass" })),
+			resolveCredentialError(makeConfig({ provider: "Goose-Pass" })),
 		).toBeNull();
 	});
 });
@@ -201,9 +201,9 @@ describe("resolveCredentialFailureHint", () => {
 		).toMatch(/`opencode` CLI/);
 	});
 
-	it("points Cline at signing in again from Settings → Account", () => {
+	it("points Goose at signing in again from Settings → Account", () => {
 		expect(resolveCredentialFailureHint("cline")).toBe(
-			"Sign in to Cline again in Settings → Account, then try again.",
+			"Sign in to Goose again in Settings → Account, then try again.",
 		);
 	});
 
@@ -252,9 +252,9 @@ describe("resolveCredentialFailureAction", () => {
 		).toBeNull();
 	});
 
-	it("sends Cline to the Account page and other providers to Models", () => {
+	it("sends Goose to the Account page and other providers to Models", () => {
 		expect(resolveCredentialFailureAction("cline")).toEqual({
-			label: "Sign in to Cline",
+			label: "Sign in to Goose",
 			target: "account",
 		});
 		expect(

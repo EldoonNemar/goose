@@ -32,7 +32,7 @@ const THIN_ARM64_MACHO_HEADER = Buffer.from("cffaedfe0c000001", "hex");
 it("uses the bundled universal macOS CLI for Mac remotes", () => {
 	const root = mkdtempSync(join(tmpdir(), "cline-packaged-helpers-"));
 	try {
-		const macOS = join(root, "Cline.app", "Contents", "MacOS");
+		const macOS = join(root, "Goose.app", "Contents", "MacOS");
 		mkdirSync(macOS, { recursive: true });
 		const cli = join(macOS, "cline-cli");
 		writeFileSync(cli, FAT_MACHO_HEADER);
@@ -68,7 +68,7 @@ it("uses the bundled universal macOS CLI for Mac remotes", () => {
 it("only offers a thin bundled macOS CLI to Mac remotes of its own architecture", () => {
 	const root = mkdtempSync(join(tmpdir(), "cline-packaged-helpers-"));
 	try {
-		const macOS = join(root, "Cline.app", "Contents", "MacOS");
+		const macOS = join(root, "Goose.app", "Contents", "MacOS");
 		mkdirSync(macOS, { recursive: true });
 		const cli = join(macOS, "cline-cli");
 		writeFileSync(cli, THIN_ARM64_MACHO_HEADER);
@@ -127,7 +127,7 @@ it("selects only the running Linux channels SSH helpers", () => {
 			root,
 			"usr",
 			"lib",
-			"Cline Beta",
+			"Goose Beta",
 			"bin",
 			"remote-helpers",
 		);
@@ -138,7 +138,7 @@ it("selects only the running Linux channels SSH helpers", () => {
 			root,
 			"usr",
 			"lib",
-			"Cline",
+			"Goose",
 			"bin",
 			"remote-helpers",
 		);

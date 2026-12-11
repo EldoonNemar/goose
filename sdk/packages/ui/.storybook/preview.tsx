@@ -39,7 +39,7 @@ const preview: Preview = {
 	},
 	globalTypes: {
 		theme: {
-			description: "Cline color theme",
+			description: "Goose color theme",
 			defaultValue: "dark",
 			toolbar: {
 				dynamicTitle: true,

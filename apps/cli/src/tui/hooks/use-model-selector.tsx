@@ -226,7 +226,7 @@ async function runProviderChange(
 	const localCliProvider = getLocalCliInfo(newProviderId);
 
 	// Manual API key entry is the escape hatch for when OAuth login isn't
-	// working; only the Cline providers accept a dashboard API key.
+	// working; only the Goose providers accept a dashboard API key.
 	const supportsManualApiKey = isClineProvider(newProviderId);
 	const openManualApiKeyDialog = async (): Promise<boolean | undefined> =>
 		await dialog.choice<boolean>({

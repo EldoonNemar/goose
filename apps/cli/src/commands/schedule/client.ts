@@ -33,7 +33,7 @@ export class HubScheduleClient {
 			const client = new NodeHubClient({
 				url: this.url,
 				clientType: "cli-schedule",
-				displayName: "Cline CLI scheduler",
+				displayName: "Goose CLI scheduler",
 				workspaceRoot: this.workspaceRoot,
 				cwd: this.workspaceRoot,
 				authToken: this.authToken,

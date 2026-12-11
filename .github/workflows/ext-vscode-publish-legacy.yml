@@ -311,12 +311,12 @@ jobs:
                   token: ${{ secrets.SLACK_RELEASE_BOT_TOKEN }}
                   payload: |
                     channel: "C0APVKGGZFC"
-                    text: "Cline ${{ steps.resolve_tag.outputs.tag }} (legacy)"
+                    text: "Goose ${{ steps.resolve_tag.outputs.tag }} (legacy)"
                     blocks:
                       - type: "section"
                         text:
                           type: "mrkdwn"
-                          text: "*Cline ${{ steps.resolve_tag.outputs.tag }} (legacy)*"
+                          text: "*Goose ${{ steps.resolve_tag.outputs.tag }} (legacy)*"
                       - type: "section"
                         text:
                           type: "mrkdwn"

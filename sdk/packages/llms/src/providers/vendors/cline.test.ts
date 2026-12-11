@@ -28,12 +28,12 @@ describe("createCline", () => {
 		expect(tool.execute).toBeTypeOf("function");
 	});
 
-	it("executes web search through the Cline search endpoint", async () => {
+	it("executes web search through the Goose search endpoint", async () => {
 		fetchMock.mockResolvedValue(
 			new Response(
 				JSON.stringify({
 					data: {
-						results: [{ title: "Cline", url: "https://cline.bot" }],
+						results: [{ title: "Goose", url: "https://cline.bot" }],
 					},
 				}),
 				{ status: 200 },
@@ -49,7 +49,7 @@ describe("createCline", () => {
 		});
 
 		const result = await tool.execute?.(
-			{ query: "latest Cline release" },
+			{ query: "latest Goose release" },
 			{
 				toolCallId: "call-1",
 				messages: [],
@@ -65,13 +65,13 @@ describe("createCline", () => {
 					"Content-Type": "application/json",
 				}),
 				body: JSON.stringify({
-					query: "latest Cline release",
+					query: "latest Goose release",
 					allowed_domains: ["cline.bot"],
 				}),
 			}),
 		);
 		expect(result).toEqual({
-			results: [{ title: "Cline", url: "https://cline.bot" }],
+			results: [{ title: "Goose", url: "https://cline.bot" }],
 		});
 	});
 
@@ -87,7 +87,7 @@ describe("createCline", () => {
 
 		await expect(
 			tool.execute?.(
-				{ query: "Cline" },
+				{ query: "Goose" },
 				{ toolCallId: "call-1", messages: [] },
 			),
 		).rejects.toThrow("allowed domains or blocked domains");
@@ -139,7 +139,7 @@ describe("createCline", () => {
 
 		// Cross-layer contract: option routing must emit gateway reasoning into
 		// the providerOptions bucket the shared "cline" AI SDK provider reads.
-		// Both gateway ids ("cline" and "cline-pass") hit the same Cline API
+		// Both gateway ids ("cline" and "cline-pass") hit the same Goose API
 		// through this provider, so their options key to the "cline" bucket.
 		// Uses an explicit budget because effort-based reasoning is portable
 		// and travels via the AI SDK top-level option, not provider options.
@@ -203,7 +203,7 @@ describe("createCline", () => {
 				? sseCompletionResponse(modelId)
 				: jsonCompletionResponse(modelId),
 		);
-		// The headers a caller puts on the ProviderConfig — for Cline billing
+		// The headers a caller puts on the ProviderConfig — for Goose billing
 		// providers these are the surface identity headers produced by
 		// `resolveProviderRequestHeaders`, and the gateway rejects free models
 		// without them.
@@ -215,10 +215,10 @@ describe("createCline", () => {
 				fetch: fetchMock,
 				headers: {
 					"HTTP-Referer": "https://cline.bot",
-					"X-Title": "Cline",
+					"X-Title": "Goose",
 					"X-CLIENT-TYPE": "VSCode Extension",
 					"X-CLIENT-VERSION": "4.1.16",
-					"User-Agent": "Cline/4.1.16",
+					"User-Agent": "Goose/4.1.16",
 				},
 			} as unknown as GatewayResolvedProviderConfig,
 			{ provider: { id: providerId } } as never,
@@ -250,13 +250,13 @@ describe("createCline", () => {
 		const headers = capturedRequestHeaders(fetchMock);
 		expect(headers).toMatchObject({
 			"http-referer": "https://cline.bot",
-			"x-title": "Cline",
+			"x-title": "Goose",
 			"x-client-type": "VSCode Extension",
 			"x-client-version": "4.1.16",
 		});
 		// The AI SDK appends its own runtime tokens to User-Agent, so the
 		// caller's value leads rather than being the whole header.
-		expect(headers["user-agent"]).toMatch(/^Cline\/4\.1\.16\b/);
+		expect(headers["user-agent"]).toMatch(/^Goose\/4\.1\.16\b/);
 	});
 
 	it("keeps max_tokens for non-reasoning models", async () => {

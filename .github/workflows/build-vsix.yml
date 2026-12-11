@@ -143,7 +143,7 @@ jobs:
                   tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('goose-{0}', steps.version.outputs.version) }}
                   name: Goose ${{ steps.version.outputs.version }}
                   body: |
-                      Forked Cline VS Code extension (command timeout + auto-compaction settings).
+                      Forked Goose VS Code extension (command timeout + auto-compaction settings).
 
                       Install:
                       ```

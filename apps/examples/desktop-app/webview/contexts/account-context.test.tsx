@@ -74,7 +74,7 @@ describe("account context", () => {
 
 	it("classifies signed-out errors separately from transient failures", () => {
 		expect(
-			isSignedOutAccountError(new Error("No Cline account auth token found")),
+			isSignedOutAccountError(new Error("No Goose account auth token found")),
 		).toBe(true);
 		expect(
 			isSignedOutAccountError(
@@ -93,7 +93,7 @@ describe("account context", () => {
 					{
 						active: true,
 						memberId: "member-1",
-						name: "Cline Bot Inc",
+						name: "Goose Bot Inc",
 						organizationId: "org-1",
 						roles: ["admin"],
 					},
@@ -111,7 +111,7 @@ describe("account context", () => {
 
 		await vi.waitFor(() => {
 			expect(probeText("account-name")).toBe("Beatrix");
-			expect(probeText("account-org")).toBe("Cline Bot Inc");
+			expect(probeText("account-org")).toBe("Goose Bot Inc");
 		});
 		expect(invoke).toHaveBeenCalledWith("cline_account", {
 			action: "clineAccount",
@@ -155,7 +155,7 @@ describe("account context", () => {
 			ACCOUNT_IDENTITY_STORAGE_KEY,
 			JSON.stringify({ user: makeUser() }),
 		);
-		invoke.mockRejectedValue(new Error("No Cline account auth token found"));
+		invoke.mockRejectedValue(new Error("No Goose account auth token found"));
 
 		await act(async () => {
 			root.render(

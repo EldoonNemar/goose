@@ -10,7 +10,7 @@ const APP_ROOT = fileURLToPath(new URL("..", import.meta.url));
 const REPO_ROOT = fileURLToPath(new URL("../../../../", import.meta.url));
 const INPUTS_DIR = join(APP_ROOT, "dist/third-party");
 const WEBVIEW_OUT = join(APP_ROOT, "webview/out");
-const PRODUCT = "Cline Desktop";
+const PRODUCT = "Goose Desktop";
 
 // Bundled as a Tauri resource (tauri.conf.json) and opened from Settings → About.
 export const NOTICES_FILE = join(

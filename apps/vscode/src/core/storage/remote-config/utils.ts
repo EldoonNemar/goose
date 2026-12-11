@@ -164,6 +164,9 @@ export function transformRemoteConfigToStateShape(remoteConfig: RemoteConfig): P
 		}
 	}
 
+	// NOTE: `providerSettings` is keyed by the provider display name the remote
+	// config service sends, which is still "Cline". This is a wire contract, not
+	// user-facing copy, so it must not be rebranded.
 	const clineSettings = remoteConfig.providerSettings?.Cline
 	if (clineSettings) {
 		transformed.planModeApiProvider = "cline"

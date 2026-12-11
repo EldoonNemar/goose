@@ -134,7 +134,7 @@ describe("marketplace installer", () => {
 		});
 	});
 
-	it("runs skills globally for Cline without prompts", async () => {
+	it("runs skills globally for Goose without prompts", async () => {
 		const homeDir = mkdtempSync(join(tmpdir(), "cline-marketplace-home-"));
 		process.env.HOME = homeDir;
 		const spawnCommand = vi.fn(async () => {
@@ -206,7 +206,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -214,12 +214,12 @@ describe("marketplace installer", () => {
 			),
 		).resolves.toMatchObject({
 			status: "installed",
-			message: "Cline SDK is already installed.",
+			message: "Goose SDK is already installed.",
 		});
 		expect(spawnCommand).not.toHaveBeenCalled();
 	});
 
-	it("reports Cline global skills as marketplace-installed", () => {
+	it("reports Goose global skills as marketplace-installed", () => {
 		const clineDir = mkdtempSync(join(tmpdir(), "cline-marketplace-cline-"));
 		process.env.CLINE_DIR = clineDir;
 		mkdirSync(join(clineDir, "skills", "cline-sdk"), {
@@ -236,7 +236,7 @@ describe("marketplace installer", () => {
 					{
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				],
@@ -244,7 +244,7 @@ describe("marketplace installer", () => {
 		).toEqual({ installedKeys: ["skill:cline-sdk"] });
 	});
 
-	it("accepts skill installs that create Cline global skills", async () => {
+	it("accepts skill installs that create Goose global skills", async () => {
 		const homeDir = mkdtempSync(join(tmpdir(), "cline-marketplace-home-"));
 		const clineDir = join(homeDir, ".cline");
 		process.env.HOME = homeDir;
@@ -270,7 +270,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -278,11 +278,11 @@ describe("marketplace installer", () => {
 			),
 		).resolves.toMatchObject({
 			status: "installed",
-			message: "Installed Cline SDK globally for Cline.",
+			message: "Installed Goose SDK globally for Goose.",
 		});
 	});
 
-	it("removes Cline global marketplace skills without prompts", async () => {
+	it("removes Goose global marketplace skills without prompts", async () => {
 		const homeDir = mkdtempSync(join(tmpdir(), "cline-marketplace-home-"));
 		process.env.HOME = homeDir;
 		const skillDir = join(homeDir, ".agents", "skills", "cline-sdk");
@@ -303,7 +303,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -311,7 +311,7 @@ describe("marketplace installer", () => {
 			),
 		).resolves.toMatchObject({
 			status: "uninstalled",
-			message: "Uninstalled Cline SDK.",
+			message: "Uninstalled Goose SDK.",
 		});
 		expect(spawnCommand).toHaveBeenCalledWith("npx", [
 			"-y",
@@ -334,7 +334,7 @@ describe("marketplace installer", () => {
 						{
 							id: "cline-sdk",
 							type: "skill",
-							name: "Cline SDK",
+							name: "Goose SDK",
 							install: { args: ["cline/sdk-skill"] },
 						},
 					],
@@ -367,7 +367,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -394,7 +394,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -438,7 +438,7 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
@@ -465,16 +465,16 @@ describe("marketplace installer", () => {
 					entry: {
 						id: "cline-sdk",
 						type: "skill",
-						name: "Cline SDK",
+						name: "Goose SDK",
 						install: { args: ["cline/sdk-skill"] },
 					},
 				},
 				{ spawnCommand },
 			),
-		).rejects.toThrow("was not found in Cline's global skills directories");
+		).rejects.toThrow("was not found in Goose's global skills directories");
 	});
 
-	it("runs official plugin installs through the current Cline CLI", async () => {
+	it("runs official plugin installs through the current Goose CLI", async () => {
 		process.env.CLINE_WRAPPER_PATH = "/usr/local/bin/cline";
 		const spawnCommand = vi.fn(async () => ({
 			exitCode: 0,
@@ -502,7 +502,7 @@ describe("marketplace installer", () => {
 		]);
 	});
 
-	it("runs MCP installs through the current Cline CLI without prompts", async () => {
+	it("runs MCP installs through the current Goose CLI without prompts", async () => {
 		process.env.CLINE_WRAPPER_PATH = "/usr/local/bin/cline";
 		const spawnCommand = vi.fn(async () => ({
 			exitCode: 0,
@@ -673,7 +673,7 @@ describe("marketplace installer", () => {
 		expect(existsSync(installPath)).toBe(false);
 	});
 
-	it("uninstalls MCP marketplace entries from Cline MCP settings", async () => {
+	it("uninstalls MCP marketplace entries from Goose MCP settings", async () => {
 		const settingsPath = join(
 			mkdtempSync(join(tmpdir(), "cline-marketplace-mcp-")),
 			"cline_mcp_settings.json",
@@ -799,7 +799,7 @@ describe("marketplace installer", () => {
 		expect(existsSync(skillDir)).toBe(false);
 	});
 
-	it("reports official plugin marketplace entries installed from Cline home", () => {
+	it("reports official plugin marketplace entries installed from Goose home", () => {
 		const clineDir = mkdtempSync(join(tmpdir(), "cline-marketplace-test-"));
 		process.env.CLINE_DIR = clineDir;
 		const sourceKey =

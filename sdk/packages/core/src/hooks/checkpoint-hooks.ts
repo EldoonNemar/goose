@@ -33,7 +33,7 @@ function checkpointScratchBaseDir(): string {
  * changed since the previous checkpoint — without it, every turn re-hashes
  * every untracked byte in the workspace.
  *
- * Lives under the user's Cline data dir (never the world-shared OS tmpdir:
+ * Lives under the user's Goose data dir (never the world-shared OS tmpdir:
  * the index and pathspec files enumerate workspace paths) and is keyed by a
  * hash of cwd + session id: hashing avoids sanitization collisions between
  * distinct ids, and folding in cwd keeps a session restored against a

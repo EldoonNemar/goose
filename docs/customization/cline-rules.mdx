@@ -1,29 +1,29 @@
 ---
 title: "Rules"
 sidebarTitle: "Rules"
-description: "Define specific instructions and coding standards for Cline."
+description: "Define specific instructions and coding standards for Goose."
 ---
 
-Rules are markdown files that provide persistent instructions across all conversations. Instead of repeating the same preferences every time you start a new task, rules let you define them once and have Cline follow them automatically.
+Rules are markdown files that provide persistent instructions across all conversations. Instead of repeating the same preferences every time you start a new task, rules let you define them once and have Goose follow them automatically.
 
-Use rules when you want Cline to:
+Use rules when you want Goose to:
 - Follow your team's coding standards (naming conventions, file organization, error handling patterns)
 - Understand project-specific context (tech stack, architecture decisions, dependencies)
 - Apply consistent documentation or testing requirements
 - Remember constraints like "don't modify files in /legacy" or "always use TypeScript"
 
 <Tip>
-  **New to Rules?** Watch [Cline Rules Explained](https://youtu.be/xQwsy2vkK5M) to see them in action.
+  **New to Rules?** Watch [Goose Rules Explained](https://youtu.be/xQwsy2vkK5M) to see them in action.
 </Tip>
 
 
 ## Supported Rule Types
 
-Cline recognizes rules from multiple sources, so you can use existing rule files from other tools:
+Goose recognizes rules from multiple sources, so you can use existing rule files from other tools:
 
 | Rule Type | Location | Description |
 |-----------|----------|-------------|
-| Cline Rules | `.clinerules/`, `.cline/rules/` | Supported workspace rule directories |
+| Goose Rules | `.clinerules/`, `.cline/rules/` | Supported workspace rule directories |
 | Cursor Rules | `.cursorrules` | Automatically detected |
 | Windsurf Rules | `.windsurfrules` | Automatically detected |
 | AGENTS.md | `AGENTS.md`, `~/.agents/AGENTS.md` | [Standard format](https://agents.md/) for cross-tool compatibility |
@@ -37,7 +37,7 @@ Rules can be stored in two locations: your project workspace or globally on your
 
 **Workspace rules** go in `.clinerules/` or `.cline/rules/` at your project root. Both layouts are supported by VS Code, Desktop, and the CLI. Use these for team standards, project-specific constraints, and anything you want to share with collaborators via version control.
 
-**Global rules** go in your system's Cline Rules directory. Use these for personal preferences that apply across all projects. Cline also reads cross-tool global AGENTS instructions from `~/.agents/AGENTS.md`.
+**Global rules** go in your system's Goose Rules directory. Use these for personal preferences that apply across all projects. Goose also reads cross-tool global AGENTS instructions from `~/.agents/AGENTS.md`.
 
 ```text
 your-project/
@@ -51,20 +51,20 @@ your-project/
 
 The example uses `.clinerules/`; you can put the same rule files in `.cline/rules/` instead. Both directories are searched when present, so you do not need to copy rules into both locations. The VS Code Rules panel still creates new workspace rules in `.clinerules/`.
 
-Cline processes rule files inside either directory, combining them into a unified set of rules. Numeric prefixes (like `01-coding.md`) help organize files but are optional.
+Goose processes rule files inside either directory, combining them into a unified set of rules. Numeric prefixes (like `01-coding.md`) help organize files but are optional.
 
-When both workspace and global rules exist, Cline combines them. Workspace rules take precedence when they conflict with global rules. See [Configuration Directory Layout](/getting-started/config#configuration-directory-layout) for every location Cline reads.
+When both workspace and global rules exist, Goose combines them. Workspace rules take precedence when they conflict with global rules. See [Configuration Directory Layout](/getting-started/config#configuration-directory-layout) for every location Goose reads.
 
 ### Global Rules Directory
 
 | Operating System | Default Location |
 |------------------|------------------|
-| Windows | `Documents\Cline\Rules` |
-| macOS | `~/Documents/Cline/Rules` |
-| Linux/WSL | `~/Documents/Cline/Rules` |
+| Windows | `Documents\Goose\Rules` |
+| macOS | `~/Documents/Goose/Rules` |
+| Linux/WSL | `~/Documents/Goose/Rules` |
 
 <Note>
-Cline also searches `~/.cline/rules` and `~/Cline/Rules` for global rules. On Windows, it checks `Documents\Cline\Rules` under the OneDrive directories configured by `OneDrive`, `OneDriveConsumer`, and `OneDriveCommercial`.
+Goose also searches `~/.cline/rules` and `~/Goose/Rules` for global rules. On Windows, it checks `Documents\Goose\Rules` under the OneDrive directories configured by `OneDrive`, `OneDriveConsumer`, and `OneDriveCommercial`.
 </Note>
 
 
@@ -72,7 +72,7 @@ Cline also searches `~/.cline/rules` and `~/Cline/Rules` for global rules. On Wi
 
 <Steps>
   <Step title="Open the Rules menu">
-    Click the scale icon at the bottom of the Cline panel, to the left of the model selector.
+    Click the scale icon at the bottom of the Goose panel, to the left of the model selector.
   </Step>
   <Step title="Create a new rule file">
     Click "New rule file..." and enter a filename (e.g., `coding-standards`). The file will be created with a `.md` extension.
@@ -82,7 +82,7 @@ Cline also searches `~/.cline/rules` and `~/Cline/Rules` for global rules. On Wi
   </Step>
 </Steps>
 
-You can also use the [`/newrule` slash command](/core-workflows/using-commands#newrule) to have Cline create a rule interactively.
+You can also use the [`/newrule` slash command](/core-workflows/using-commands#newrule) to have Goose create a rule interactively.
 
 ### Toggling Rules
 
@@ -111,17 +111,17 @@ Brief context about why this rule exists (optional but helpful).
 - Include the "why" when it's not obvious
 ```
 
-Cline reads rules as context, so formatting matters. Headers help Cline understand the scope of each instruction. Bullet points make individual requirements clear. Code examples show exactly what you want.
+Goose reads rules as context, so formatting matters. Headers help Goose understand the scope of each instruction. Bullet points make individual requirements clear. Code examples show exactly what you want.
 
 ### Best Practices
 
-**Be specific, not vague.** "Use descriptive variable names" is too broad. "Use camelCase for variables, PascalCase for classes, UPPER_SNAKE for constants" gives Cline something concrete to follow.
+**Be specific, not vague.** "Use descriptive variable names" is too broad. "Use camelCase for variables, PascalCase for classes, UPPER_SNAKE for constants" gives Goose something concrete to follow.
 
-**Include the why.** When a rule might seem arbitrary, explain the reason. "Don't modify files in /legacy (this code is scheduled for removal in Q2)" helps Cline make better decisions in edge cases.
+**Include the why.** When a rule might seem arbitrary, explain the reason. "Don't modify files in /legacy (this code is scheduled for removal in Q2)" helps Goose make better decisions in edge cases.
 
 **Point to examples.** If your codebase already demonstrates the pattern you want, reference it. "Follow the error handling pattern in /src/utils/errors.ts" is more effective than describing the pattern from scratch.
 
-**Keep rules current.** Outdated rules confuse Cline and waste context. If a constraint no longer applies, remove it. If your tech stack changes, update the rules.
+**Keep rules current.** Outdated rules confuse Goose and waste context. If a constraint no longer applies, remove it. If your tech stack changes, update the rules.
 
 **One concern per file.** Split rules by topic: `coding.md` for style, `testing.md` for test requirements, `architecture.md` for structural decisions. This makes it easy to toggle specific rules on or off.
 
@@ -160,11 +160,11 @@ Conditional rules let you scope rules to specific parts of your codebase. Rules 
 
 For example, documentation style rules should only appear when you're editing docs, not when you're writing application code or tests.
 
-As your rule library grows, loading every rule for every request wastes context tokens and can dilute Cline's focus. Conditional rules solve this by giving Cline only the instructions that matter for the files you're actually touching. This means faster, more accurate responses. Your frontend rules won't compete for attention when you're deep in backend code, and your testing standards appear exactly when you're writing tests. It's the difference between handing someone an entire policy manual versus the one page they need right now.
+As your rule library grows, loading every rule for every request wastes context tokens and can dilute Goose's focus. Conditional rules solve this by giving Goose only the instructions that matter for the files you're actually touching. This means faster, more accurate responses. Your frontend rules won't compete for attention when you're deep in backend code, and your testing standards appear exactly when you're writing tests. It's the difference between handing someone an entire policy manual versus the one page they need right now.
 
 ### How It Works
 
-Conditional rules use YAML frontmatter at the top of your rule files. When Cline processes a request, it gathers context from your current work (open files, visible tabs, mentioned paths, edited files), evaluates each rule's conditions, and activates matching rules.
+Conditional rules use YAML frontmatter at the top of your rule files. When Goose processes a request, it gathers context from your current work (open files, visible tabs, mentioned paths, edited files), evaluates each rule's conditions, and activates matching rules.
 
 <Note>
 When a conditional rule activates, you'll see a notification: **"Conditional rules applied: workspace:frontend-rules.md"**
@@ -237,19 +237,19 @@ paths:
 
 **Empty paths array**: `paths: []` means the rule never activates. Use this to temporarily disable a rule.
 
-**Invalid YAML**: If frontmatter can't be parsed, Cline fails open. The rule activates with raw content visible to help debugging.
+**Invalid YAML**: If frontmatter can't be parsed, Goose fails open. The rule activates with raw content visible to help debugging.
 
 ### What Counts as "Current Context"
 
-Cline evaluates rules based on:
+Goose evaluates rules based on:
 
 1. **Your message**: File paths mentioned in your prompt (e.g., "update `src/App.tsx`")
 2. **Open tabs**: Files currently open in your editor
 3. **Visible files**: Files visible in your active editor panes
-4. **Edited files**: Files Cline has created, modified, or deleted during the task
-5. **Pending operations**: Files Cline is about to edit
+4. **Edited files**: Files Goose has created, modified, or deleted during the task
+5. **Pending operations**: Files Goose is about to edit
 
-Conditional rules can activate on your first message, when relevant files are open, or mid-task when Cline starts working with matching files.
+Conditional rules can activate on your first message, when relevant files are open, or mid-task when Goose starts working with matching files.
 
 <Tip>
 Be explicit about file paths in your prompts. "Update `src/services/user.ts`" reliably triggers path-based rules; "update the user service" may not.

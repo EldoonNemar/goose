@@ -15,7 +15,7 @@ const mocks = vi.hoisted(() => ({
 		recommended: [
 			{
 				id: "cline-next",
-				name: "Cline Next",
+				name: "Goose Next",
 				description: "Next Goose model",
 				tags: ["recommended"],
 			},
@@ -59,7 +59,7 @@ describe("ClineModelPicker", () => {
 			apiConfiguration: {
 				actModeClineModelId: "cline-default",
 				actModeClineModelInfo: {
-					name: "Cline Default",
+					name: "Goose Default",
 					supportsPromptCache: true,
 				},
 			},
@@ -69,9 +69,9 @@ describe("ClineModelPicker", () => {
 
 		vi.mocked(useProviderModels).mockReturnValue({
 			models: {
-				"cline-default": { name: "Cline Default", supportsPromptCache: true },
+				"cline-default": { name: "Goose Default", supportsPromptCache: true },
 				"cline-next": {
-					name: "Cline Next",
+					name: "Goose Next",
 					supportsPromptCache: true,
 					contextWindow: 128_000,
 				},
@@ -92,17 +92,17 @@ describe("ClineModelPicker", () => {
 
 		vi.mocked(useDynamicProviderSelection).mockReturnValue({
 			selectedModelId: "cline-default",
-			selectedModelInfo: { name: "Cline Default", supportsPromptCache: true },
+			selectedModelInfo: { name: "Goose Default", supportsPromptCache: true },
 			hideUsageCost: false,
 		})
 	})
 
-	it("commits Cline model selections through provider config so providers.json is updated", async () => {
+	it("commits Goose model selections through provider config so providers.json is updated", async () => {
 		render(<ClineModelPicker currentMode="act" />)
 
 		// Featured cards render the display name from the RPC, but selection
 		// still commits the underlying model id.
-		fireEvent.click(await screen.findByText("Cline Next"))
+		fireEvent.click(await screen.findByText("Goose Next"))
 
 		await waitFor(() => expect(mocks.commitSelection).toHaveBeenCalledTimes(1))
 		expect(mocks.commitSelection).toHaveBeenCalledWith("act", {
@@ -120,7 +120,7 @@ describe("ClineModelPicker", () => {
 			/>,
 		)
 
-		fireEvent.click(await screen.findByText("Cline Next"))
+		fireEvent.click(await screen.findByText("Goose Next"))
 
 		expect(onChange).toHaveBeenCalledWith("cline-next")
 		expect(mocks.commitSelection).not.toHaveBeenCalled()
@@ -129,7 +129,7 @@ describe("ClineModelPicker", () => {
 
 	it("offers the cloud catalogs as Usage-Billing, ClinePass and ClineFree tabs", async () => {
 		mocks.makeUnaryRequest.mockResolvedValueOnce({
-			recommended: [{ id: "cline-next", name: "Cline Next", description: "", tags: [] }],
+			recommended: [{ id: "cline-next", name: "Goose Next", description: "", tags: [] }],
 			free: [{ id: "local-free", name: "Local Free", description: "", tags: [] }],
 			clinePass: [{ id: "cline-pass/glm-5.3", name: "GLM 5.3", description: "", tags: [] }],
 			clineCloud: [{ id: "cline-cloud/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", description: "", tags: [] }],
@@ -165,9 +165,9 @@ describe("ClineModelPicker", () => {
 		expect(screen.queryByText("ClinePass")).not.toBeInTheDocument()
 	})
 
-	it("searches the ClinePass and ClineFree lists in cloud mode, which the local Cline catalog lacks", async () => {
+	it("searches the ClinePass and ClineFree lists in cloud mode, which the local Goose catalog lacks", async () => {
 		mocks.makeUnaryRequest.mockResolvedValueOnce({
-			recommended: [{ id: "cline-next", name: "Cline Next", description: "", tags: [] }],
+			recommended: [{ id: "cline-next", name: "Goose Next", description: "", tags: [] }],
 			free: [],
 			clinePass: [{ id: "cline-pass/glm-5.3", name: "GLM 5.3", description: "", tags: [] }],
 			clineCloud: [{ id: "cline-cloud/deepseek-v4.1-flash", name: "DeepSeek V4.1 Flash", description: "", tags: [] }],
@@ -176,7 +176,7 @@ describe("ClineModelPicker", () => {
 		render(
 			<ClineModelPicker cloudSelection={{ modelId: "cline-next", onChange, includeClinePass: true }} currentMode="act" />,
 		)
-		await screen.findByText("Cline Next")
+		await screen.findByText("Goose Next")
 
 		// The search field is a toolkit web component with no value setter in jsdom;
 		// give it a writable one before firing input.
@@ -220,7 +220,7 @@ describe("ClineModelPicker", () => {
 		expect(screen.getByText("unknown/mystery-model")).toBeInTheDocument()
 	})
 
-	it("hydrates the selected Cline model from provider config when legacy settings are empty", () => {
+	it("hydrates the selected Goose model from provider config when legacy settings are empty", () => {
 		vi.mocked(useExtensionState).mockReturnValue({
 			apiConfiguration: {},
 			favoritedModelIds: [],
@@ -233,7 +233,7 @@ describe("ClineModelPicker", () => {
 					providerId: "cline",
 					modelId: "cline-next",
 					modelInfo: toProtobufModelInfo({
-						name: "Cline Next",
+						name: "Goose Next",
 						supportsPromptCache: true,
 						contextWindow: 128_000,
 					}),
@@ -248,7 +248,7 @@ describe("ClineModelPicker", () => {
 		expect(screen.getByRole("combobox")).toHaveValue("cline-next")
 	})
 
-	it("uses live catalog reasoning support when the saved Cline model snapshot is stale", () => {
+	it("uses live catalog reasoning support when the saved Goose model snapshot is stale", () => {
 		vi.mocked(useExtensionState).mockReturnValue({
 			apiConfiguration: {
 				actModeClineModelId: "glm-5.2",

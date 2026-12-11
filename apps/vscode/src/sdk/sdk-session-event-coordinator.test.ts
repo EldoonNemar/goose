@@ -247,7 +247,7 @@ describe("SdkSessionEventCoordinator", () => {
 		})
 	})
 
-	it("zeros usage and api request message cost for free Cline models", async () => {
+	it("zeros usage and api request message cost for free Goose models", async () => {
 		const { coordinator, options, event } = makeCoordinator({
 			isClineFreeModel: vi.fn().mockResolvedValue(true),
 			task: { taskId: "task-1" },

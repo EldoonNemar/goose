@@ -76,7 +76,7 @@ describe("commands during Hub startup", () => {
 		ctx.wsClients.delete(connection);
 		finishSetup();
 		await expect(pending).rejects.toThrow(
-			"The connection closed while Cline Hub was starting.",
+			"The connection closed while Goose Hub was starting.",
 		);
 	});
 });

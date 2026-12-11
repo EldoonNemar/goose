@@ -47,7 +47,7 @@ describe("cloud insufficient-credit failures through the real Hub", () => {
 				providerId: "cline",
 				modelId: "fixture-model",
 				apiKey: "fixture-key",
-				systemPrompt: "normal Cline guidance",
+				systemPrompt: "normal Goose guidance",
 				enableTools: false,
 				enableSpawnAgent: false,
 				enableAgentTeams: false,

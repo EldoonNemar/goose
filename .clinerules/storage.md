@@ -33,7 +33,7 @@ StateManager.get().setSecret("mySecretKey", value)
 StateManager.get().setWorkspaceState("myWsKey", value)
 ```
 
-Remember that your data may be read by a different client than the one that wrote it. For example, a value written by Cline in JetBrains may be read by Cline CLI.
+Remember that your data may be read by a different client than the one that wrote it. For example, a value written by Goose in JetBrains may be read by Goose CLI.
 
 ## VSCode Migration (src/hosts/vscode/vscode-to-file-migration.ts)
 

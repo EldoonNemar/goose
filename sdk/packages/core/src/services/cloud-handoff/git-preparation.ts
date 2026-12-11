@@ -382,7 +382,7 @@ export async function applyHandoffGit(
 					plan.headSha,
 					"--no-gpg-sign",
 					"-m",
-					"Cline cloud handoff checkpoint",
+					"Goose cloud handoff checkpoint",
 					plan.treeSha,
 				]);
 	try {

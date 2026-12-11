@@ -1,22 +1,22 @@
 ---
 title: "Local models"
 sidebarTitle: "Local models"
-description: "Run Cline with local models using Ollama, LM Studio or Atomic Chat."
+description: "Run Goose with local models using Ollama, LM Studio or Atomic Chat."
 ---
 
-Run Cline with local inference on your machine.
+Run Goose with local inference on your machine.
 
 <Tip>
-Using Ollama or LM Studio? Cline can recommend models for your hardware, download them, and set them up for you: in the VS Code extension under **Settings → Local Models**, in Cline Desktop on the [Local Models page](/usage/cline-desktop-local-models), and in the CLI with [`cline local`](/cli/cli-reference#local-options).
+Using Ollama or LM Studio? Goose can recommend models for your hardware, download them, and set them up for you: in the VS Code extension under **Settings → Local Models**, in Goose Desktop on the [Local Models page](/usage/cline-desktop-local-models), and in the CLI with [`cline local`](/cli/cli-reference#local-options).
 </Tip>
 
 ## Quick Start
 
 1. Install a local runtime (**Ollama**, **LM Studio** or **Atomic Chat**)
 2. Start the local server
-3. In Cline Settings, select the matching provider
+3. In Goose Settings, select the matching provider
 4. Select a local model
-5. Enable **Use Compact Prompt** in Cline Settings → Features
+5. Enable **Use Compact Prompt** in Goose Settings → Features
 
 ## Hardware Requirements
 
@@ -45,8 +45,8 @@ Using Ollama or LM Studio? Cline can recommend models for your hardware, downloa
     ollama run <model-name>
     ```
 
-    ### 4) Configure Cline
-    1. Open Cline Settings
+    ### 4) Configure Goose
+    1. Open Goose Settings
     2. Select provider: **Ollama**
     3. Base URL: `http://localhost:11434`
     4. Select your model from the dropdown
@@ -59,7 +59,7 @@ Using Ollama or LM Studio? Cline can recommend models for your hardware, downloa
 
   <Tab title="LM Studio">
     <Tip>
-    In Cline Desktop, the [Local Models page](/usage/cline-desktop-local-models) can start LM Studio's server, download and load a model, and configure Cline for you.
+    In Goose Desktop, the [Local Models page](/usage/cline-desktop-local-models) can start LM Studio's server, download and load a model, and configure Goose for you.
     </Tip>
 
     ### 1) Install
@@ -78,8 +78,8 @@ Using Ollama or LM Studio? Cline can recommend models for your hardware, downloa
     - Open **Developer** tab
     - Start server (default: `http://localhost:1234`)
 
-    ### 5) Configure Cline
-    1. Open Cline Settings
+    ### 5) Configure Goose
+    1. Open Goose Settings
     2. Select provider: **LM Studio**
     3. Keep Base URL as `http://localhost:1234`
     4. Select your model from the dropdown
@@ -102,8 +102,8 @@ Using Ollama or LM Studio? Cline can recommend models for your hardware, downloa
     - Atomic Chat exposes an OpenAI-compatible server at `http://127.0.0.1:1337/v1` by default
     - List loaded models: `curl http://127.0.0.1:1337/v1/models`
 
-    ### 4) Configure Cline
-    1. Open Cline Settings
+    ### 4) Configure Goose
+    1. Open Goose Settings
     2. Select provider: **Atomic Chat**
     3. Base URL: `http://127.0.0.1:1337/v1` (default)
     4. Select your model from the dropdown
@@ -115,7 +115,7 @@ Using Ollama or LM Studio? Cline can recommend models for your hardware, downloa
   </Tab>
 </Tabs>
 
-## Recommended Cline Settings for Local Inference
+## Recommended Goose Settings for Local Inference
 
 - Enable **Use Compact Prompt**
 - Keep tasks focused (smaller context = faster responses)

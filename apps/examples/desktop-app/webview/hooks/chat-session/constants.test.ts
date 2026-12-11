@@ -11,7 +11,7 @@ async function load() {
 	return await import("./constants");
 }
 
-describe("live Cline default model", () => {
+describe("live Goose default model", () => {
 	beforeEach(() => {
 		invoke.mockReset();
 		window.localStorage.clear();

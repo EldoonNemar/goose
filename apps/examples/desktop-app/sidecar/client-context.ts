@@ -12,7 +12,7 @@ import { version } from "../package.json";
 export const DESKTOP_CLIENT_CONTEXT = {
 	name: "cline-desktop",
 	version,
-	platform: "Cline Desktop",
+	platform: "Goose Desktop",
 	platformVersion: version,
 	isMultiRoot: false,
 } as const satisfies ClientContext;

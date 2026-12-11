@@ -3,7 +3,7 @@ import { nightlifyPackageJson } from "./nightlify.mjs";
 
 const fixture = {
 	name: "claude-dev",
-	displayName: "Cline",
+	displayName: "Goose",
 	publisher: "saoudrizwan",
 	version: "4.0.0",
 	main: "./dist/extension.js",
@@ -12,7 +12,7 @@ const fixture = {
 			activitybar: [
 				{
 					id: "claude-dev-ActivityBar",
-					title: "Cline",
+					title: "Goose",
 					icon: "assets/icon.svg",
 				},
 			],
@@ -36,7 +36,7 @@ const fixture = {
 			],
 		},
 		configuration: {
-			title: "Cline",
+			title: "Goose",
 			properties: { "cline.enableExtras": { type: "boolean" } },
 		},
 	},
@@ -49,7 +49,7 @@ describe("nightlifyPackageJson", () => {
 
 	it("sets the nightly identity and the supplied version", () => {
 		expect(pkg.name).toBe("cline-nightly");
-		expect(pkg.displayName).toBe("Cline (Nightly)");
+		expect(pkg.displayName).toBe("Goose (Nightly)");
 		expect(pkg.version).toBe("4.0.1752600000");
 		expect(pkg.publisher).toBe("saoudrizwan");
 	});
@@ -59,7 +59,7 @@ describe("nightlifyPackageJson", () => {
 			"cline-nightly-ActivityBar",
 		);
 		expect(pkg.contributes.viewsContainers.activitybar[0].title).toBe(
-			"Cline (Nightly)",
+			"Goose (Nightly)",
 		);
 		expect(Object.keys(pkg.contributes.views)).toEqual([
 			"cline-nightly-ActivityBar",

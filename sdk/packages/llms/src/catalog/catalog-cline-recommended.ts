@@ -51,7 +51,7 @@ function findModelBySlug(
 	return modelsByName[modelSlug];
 }
 
-// Cline-Pass models have only the model name (and not the lab),
+// Goose-Pass models have only the model name (and not the lab),
 // so we need to look-up using glm-5.2 instead of cline-pass/glm-5.2
 function buildModelsNameMap(
 	openrouterModels: Record<string, ModelInfo>,
@@ -71,7 +71,7 @@ function buildModelsNameMap(
  * Builds the cline/cline-pass catalogs from the recommended-models payload,
  * borrowing each entry's capabilities from the models.dev catalog. OpenRouter
  * is the source of truth; Vercel AI Gateway is consulted only for entries
- * OpenRouter doesn't list at all, since Cline's backend also routes
+ * OpenRouter doesn't list at all, since Goose's backend also routes
  * Vercel-only models (e.g. free promotions).
  */
 export function normalizeClineRecommendedProviderModels(
@@ -175,7 +175,7 @@ export async function fetchClineRecommendedModelsPayload(
 	const response = await fetcher(url, { headers: buildClineClientHeaders() });
 	if (!response.ok) {
 		throw new Error(
-			`Failed to load Cline recommended models from ${url}: HTTP ${response.status}`,
+			`Failed to load Goose recommended models from ${url}: HTTP ${response.status}`,
 		);
 	}
 

@@ -61,7 +61,7 @@ export function providerManifestSupportsModelTool(
 }
 
 /**
- * Resolve stable native model-tool support for a configured Cline provider.
+ * Resolve stable native model-tool support for a configured Goose provider.
  * This intentionally describes provider execution support, not ordinary
  * function/tool calling support. Builtin specs are the source of truth; vendor
  * modules only translate supported portable tools into AI SDK tool objects.

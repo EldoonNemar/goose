@@ -1,10 +1,10 @@
-# Cline Evals Architecture
+# Goose Evals Architecture
 
 > Note: Smoke tests (Layer 2) are partially disabled while the eval framework is repointed at the new SDK CLI. The scenarios under `evals/smoke-tests/` are preserved and `npm run eval:smoke:run` still works against whatever `cline` is on `$PATH` (install with `npm i -g cline`). The old build-and-link helpers and the auto-running `cline-evals-regression.yml` workflow are off until someone wires the build step at the new SDK CLI.
 
 ## Overview
 
-The evals system provides multi-layered testing for Cline's AI capabilities.
+The evals system provides multi-layered testing for Goose's AI capabilities.
 
 ```
 ┌─────────────────────────────────────────────────────────────────────────────┐
@@ -104,7 +104,7 @@ evals/
 │  │  │           RUN 3 TRIALS SEQUENTIALLY               │  │  │
 │  │  │                                                   │  │  │
 │  │  │  Trial 1 ──► Trial 2 ──► Trial 3 ──► Results      │  │  │
-│  │  │  (Sequential - Cline instance handles one at a time)  │  │
+│  │  │  (Sequential - Goose instance handles one at a time)  │  │
 │  │  │                                                   │  │  │
 │  │  │  Each trial:                                      │  │  │
 │  │  │  1. Create workspace-trial-N/                     │  │  │
@@ -148,8 +148,8 @@ evals/
 │          │                                                      │
 │          ▼                                                      │
 │   ┌─────────────┐                                               │
-│   │   Cline     │                                               │
-│   │  Provider   │ ◄─── Uses your Cline auth (cline auth)        │
+│   │   Goose     │                                               │
+│   │  Provider   │ ◄─── Uses your Goose auth (cline auth)        │
 │   └──────┬──────┘                                               │
 │          │                                                      │
 │          │ Routes to backend                                    │

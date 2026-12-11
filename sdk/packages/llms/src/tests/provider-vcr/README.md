@@ -21,10 +21,10 @@ Refresh one cassette by provider id or cassette name:
 LLMS_PROVIDER_VCR_RECORD=1 LLMS_PROVIDER_VCR_TARGET=cline bun -F @cline/llms test:vcr
 ```
 
-Record mode prefers the normal Cline CLI provider settings path. To use another
+Record mode prefers the normal Goose CLI provider settings path. To use another
 file, set `LLMS_PROVIDER_VCR_SETTINGS_PATH=/path/to/providers.json`.
 `ANTHROPIC_API_KEY` and `CLINE_API_KEY` can be used without a settings file, but
-ChatGPT OAuth needs saved `openai-codex` provider settings. For local Cline API
+ChatGPT OAuth needs saved `openai-codex` provider settings. For local Goose API
 recording, also set `CLINE_ENVIRONMENT=local`.
 
 After recording, the test normalizes dynamic response fields such as response

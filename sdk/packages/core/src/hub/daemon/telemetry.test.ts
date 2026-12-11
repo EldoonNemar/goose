@@ -274,7 +274,7 @@ describe("hubDaemonResourceAttributes", () => {
 		expect(
 			hubDaemonResourceAttributes(undefined, {
 				buildId: "build-1",
-				execPath: "C:\\Program Files\\Cline\\cline-cli.exe",
+				execPath: "C:\\Program Files\\Goose\\cline-cli.exe",
 			}),
 		).toEqual({
 			"cline.hub.build_id": "build-1",

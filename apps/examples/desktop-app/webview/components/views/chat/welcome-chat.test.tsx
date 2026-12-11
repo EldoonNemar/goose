@@ -180,7 +180,7 @@ describe("WelcomeScreen", () => {
 			executionTarget: "cloud",
 			cloudAgentsEnabled: true,
 		});
-		await clickButton("Sign in with Cline");
+		await clickButton("Sign in with Goose");
 		expect(container.textContent).toContain("Waiting for browser");
 		await clickButton("Cancel");
 		const cancelling = Array.from(container.querySelectorAll("button")).find(
@@ -204,7 +204,7 @@ describe("WelcomeScreen", () => {
 			else rejectLogin(new Error("Sign-in cancelled"));
 		});
 		expect(container.textContent).not.toContain("Sign in failed");
-		await clickButton("Sign in with Cline");
+		await clickButton("Sign in with Goose");
 		expect(
 			invokeMock.mock.calls.filter(
 				([command]) => command === "run_provider_oauth_login",
@@ -310,7 +310,7 @@ describe("WelcomeScreen", () => {
 					branch: "main",
 				});
 				expect(container.textContent).not.toContain(
-					"Could not reach Cline Cloud",
+					"Could not reach Goose Cloud",
 				);
 				return;
 			}

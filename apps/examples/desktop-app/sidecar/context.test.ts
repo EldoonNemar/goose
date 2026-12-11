@@ -150,7 +150,7 @@ describe("Code sidecar runtime capabilities", () => {
 					workspaceRoot: "/workspace/project",
 					cwd: "/workspace/project",
 					clientType: "code-sidecar",
-					displayName: "Cline Desktop sidecar",
+					displayName: "Goose Desktop sidecar",
 				}),
 			}),
 		);
@@ -161,7 +161,7 @@ describe("Code sidecar runtime capabilities", () => {
 			expect.objectContaining({
 				url: "ws://127.0.0.1:25463/hub",
 				clientType: "code-sidecar-observer",
-				displayName: "Cline Desktop observer",
+				displayName: "Goose Desktop observer",
 			}),
 		);
 	});
@@ -359,7 +359,7 @@ describe("Code sidecar runtime capabilities", () => {
 
 	it.each([
 		"authentication required",
-		"Cline account changed during cloud operation",
+		"Goose account changed during cloud operation",
 		"network unavailable",
 	])("does not bypass a Hub failure: %s", async (message) => {
 		const { handleCommand } = await import("./commands");
@@ -421,7 +421,7 @@ describe("Code sidecar runtime capabilities", () => {
 				sessionId: "ses-one",
 				artifactId: "frame",
 			}),
-		).rejects.toThrow("Cline account changed");
+		).rejects.toThrow("Goose account changed");
 		expect(fetch).toHaveBeenCalledTimes(phase === "download" ? 1 : 0);
 	});
 
@@ -1266,7 +1266,7 @@ describe("Code sidecar runtime capabilities", () => {
 				hub: expect.objectContaining({
 					strategy: "require-hub",
 					clientType: "code-sidecar",
-					displayName: "Cline Desktop sidecar",
+					displayName: "Goose Desktop sidecar",
 				}),
 			}),
 		);

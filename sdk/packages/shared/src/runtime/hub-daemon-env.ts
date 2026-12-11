@@ -8,7 +8,7 @@ export const CLINE_HUB_LAUNCHER_VERSION_ENV = "CLINE_HUB_LAUNCHER_VERSION";
 export const CLINE_HUB_LAUNCHER_TRANSPORT_ENV = "CLINE_HUB_LAUNCHER_TRANSPORT";
 
 /**
- * Which Cline client started a Hub daemon. The daemon is one shared process
+ * Which Goose client started a Hub daemon. The daemon is one shared process
  * per machine and any client attaches to it, so a session's own client
  * identity (desktop, CLI, extension) says nothing about whose build is
  * hosting it. The spawner stamps this into the daemon's environment and the

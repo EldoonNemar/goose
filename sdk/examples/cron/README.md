@@ -1,6 +1,6 @@
-# Cline Automation Examples
+# Goose Automation Examples
 
-This directory contains example automation specs for file-based and event-driven automation in Cline. Use these as templates to set up your own recurring or event-driven tasks.
+This directory contains example automation specs for file-based and event-driven automation in Goose. Use these as templates to set up your own recurring or event-driven tasks.
 
 ## 🚀 Quick Start: Pick Your Automation
 
@@ -22,7 +22,7 @@ This directory contains example automation specs for file-based and event-driven
 
 ## 📋 Overview
 
-Cline automation supports two types of specs:
+Goose automation supports two types of specs:
 
 1. **Recurring specs** (`.cron.md`) — Run on a schedule
 2. **Event-driven specs** (`.event.md`) — Run when an event occurs
@@ -416,4 +416,4 @@ Summarize the changes, check for security risks, and recommend approval or chang
 
 - [Architecture automation overview](../../ARCHITECTURE.md#automation) — Runtime architecture and flow details
 - [`plugins/automation-events.ts`](../plugins/automation-events.ts) — Plugin event emission
-- [Cline SDK Examples](../) — Other integration examples
+- [Goose SDK Examples](../) — Other integration examples

@@ -229,7 +229,7 @@ describe("buildEffectiveProviderConfig", () => {
 		})
 	})
 
-	it("keeps Cline account auth in the auth envelope", async () => {
+	it("keeps Goose account auth in the auth envelope", async () => {
 		const { buildEffectiveProviderConfig } = await import("./effective-config")
 		mocks.setApiConfiguration({ clineApiKey: "cline-access-token", clineAccountId: "account-123" })
 

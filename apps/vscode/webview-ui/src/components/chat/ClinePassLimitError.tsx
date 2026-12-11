@@ -52,7 +52,7 @@ const ClinePassLimitError = ({ message }: ClinePassLimitErrorProps) => {
 			<div className="text-error mb-2">ClinePass limit reached</div>
 			<div className="text-(--vscode-descriptionForeground) text-xs wrap-anywhere">{message}</div>
 			<div className="text-(--vscode-descriptionForeground) text-xs mt-2">
-				Would you like to switch to Usage-Based billing and retry with the Cline provider?
+				Would you like to switch to Usage-Based billing and retry with the Goose provider?
 			</div>
 			<VSCodeButton
 				appearance="primary"

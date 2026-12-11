@@ -1,6 +1,6 @@
 # [experimental] @cline/agents
 
-`@cline/agents` is the runtime-agnostic agent loop package in the Cline SDK.
+`@cline/agents` is the runtime-agnostic agent loop package in the Goose SDK.
 It gives you the core primitives for building tool-using LLM agents without
 bringing in session storage, hub transport, or host-specific default tools.
 

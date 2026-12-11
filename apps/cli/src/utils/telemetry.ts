@@ -80,7 +80,7 @@ export async function disposeCliTelemetryService(): Promise<void> {
  * Optional account context used to enrich the CLI activation event. Mirrors
  * the legacy `cline` extension behavior where `user.extension_activated`
  * carries `organization_id`, `organization_name`, and `member_id` derived
- * from the active Cline organization when the user is authenticated.
+ * from the active Goose organization when the user is authenticated.
  *
  * All fields are optional. When omitted, the activation event is emitted
  * without account/organization properties (matching unauthenticated runs).

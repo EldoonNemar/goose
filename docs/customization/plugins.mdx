@@ -1,13 +1,13 @@
 ---
 title: "Plugins"
 sidebarTitle: "Plugins"
-description: "Install and manage plugins that extend Cline with custom tools, hooks, and capabilities."
+description: "Install and manage plugins that extend Goose with custom tools, hooks, and capabilities."
 ---
 <Warning>
-  This feature currently only applies to Cline SDK, CLI, and Kanban. This feature is not applicable on VSCode and JetBrains Extension for now.
+  This feature currently only applies to Goose SDK, CLI, and Kanban. This feature is not applicable on VSCode and JetBrains Extension for now.
 </Warning>
 
-Plugins extend Cline with custom tools, lifecycle hooks, slash commands, and more. They can be installed globally (available in all sessions) or per-project.
+Plugins extend Goose with custom tools, lifecycle hooks, slash commands, and more. They can be installed globally (available in all sessions) or per-project.
 
 ## Installing Plugins via CLI
 
@@ -74,11 +74,11 @@ Install it with:
 cline plugin install https://github.com/cline/typescript-lsp-plugin.git
 ```
 
-Once installed, Cline can call `goto_definition` with a file path and line number to find where symbols are defined, which is much more precise than text search.
+Once installed, Goose can call `goto_definition` with a file path and line number to find where symbols are defined, which is much more precise than text search.
 
 ## Plugin Manifest Format
 
-For a repository or npm package to be installable as a Cline plugin, its `package.json` should include a `cline` field that declares plugin entry points:
+For a repository or npm package to be installable as a Goose plugin, its `package.json` should include a `cline` field that declares plugin entry points:
 
 ```json
 {
@@ -144,7 +144,7 @@ Global plugins (`~/.cline/plugins/`) are available across all sessions. Project 
 
 ## Troubleshooting Plugins
 
-When a plugin fails to load, Cline tells you which plugin failed and why instead of quietly dropping its tools:
+When a plugin fails to load, Goose tells you which plugin failed and why instead of quietly dropping its tools:
 
 - Starting a session prints a warning that names the plugin, the step that failed (import, setup, a hook, or a tool), and the error.
 - `cline config tools` lists failed plugins under "Failed plugins". With `--json`, each one is an entry with `"type": "plugin_failure"` and an `error` object holding its `phase` and `message`.

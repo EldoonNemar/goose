@@ -1,6 +1,6 @@
 {
 	"$schema": "https://schema.tauri.app/config/2",
-	"productName": "Cline Nightly",
+	"productName": "Goose Nightly",
 	"identifier": "bot.cline.app.nightly",
 	"bundle": {
 		"linux": {

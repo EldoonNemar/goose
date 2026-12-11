@@ -419,7 +419,7 @@ describe("installed connectors", () => {
 		);
 	});
 
-	it("offers Cline sign-in when connectors are unavailable and the user is signed out", async () => {
+	it("offers Goose sign-in when connectors are unavailable and the user is signed out", async () => {
 		mocks.configured = false;
 		mocks.invoke.mockResolvedValue({
 			signedIn: false,
@@ -433,7 +433,7 @@ describe("installed connectors", () => {
 			),
 		);
 		expect(container.textContent).toContain(
-			"Sign in to Cline to use connectors",
+			"Sign in to Goose to use connectors",
 		);
 		expect(container.textContent).not.toContain("Browse");
 		expect(

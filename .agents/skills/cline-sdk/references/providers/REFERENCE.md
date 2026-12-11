@@ -1,6 +1,6 @@
 # Model Providers
 
-The Cline SDK supports every major LLM provider out of the box via `@cline/llms`.
+The Goose SDK supports every major LLM provider out of the box via `@cline/llms`.
 
 ## Supported Providers
 

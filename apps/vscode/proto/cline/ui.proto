@@ -286,7 +286,7 @@ service UiService {
   // Subscribe to worktrees button clicked events
   rpc subscribeToWorktreesButtonClicked(EmptyRequest) returns (stream Empty);
 
-  // Subscribe to partial message updates (streaming Cline messages as they're built)
+  // Subscribe to partial message updates (streaming Goose messages as they're built)
   rpc subscribeToPartialMessage(EmptyRequest) returns (stream ClineMessage);
 
   // Initialize webview when it launches
@@ -301,7 +301,7 @@ service UiService {
   // Opens a URL in the default browser
   rpc openUrl(StringRequest) returns (Empty);
 
-  // Opens the Cline walkthrough
+  // Opens the Goose walkthrough
   rpc openWalkthrough(EmptyRequest) returns (Empty);
 
   // Tracks intent signals before task creation or first model activity

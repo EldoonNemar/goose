@@ -74,7 +74,7 @@ export {
 
 export type GlobalCompactionStrategy = "basic" | "agentic"
 
-// Offline behavior of the real resolver: first bundled free model, else the Cline default.
+// Offline behavior of the real resolver: first bundled free model, else the Goose default.
 export async function resolveClineDefaultModelId(): Promise<string> {
 	return GENERATED_CLINE_RECOMMENDED_MODELS.free?.[0]?.id ?? CLINE_DEFAULT_MODEL_ID
 }

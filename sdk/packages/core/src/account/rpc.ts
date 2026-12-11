@@ -74,7 +74,7 @@ export async function executeClineAccountAction(
 		default: {
 			const exhaustive: never = request;
 			throw new Error(
-				`Unsupported Cline account operation: ${String(exhaustive)}`,
+				`Unsupported Goose account operation: ${String(exhaustive)}`,
 			);
 		}
 	}

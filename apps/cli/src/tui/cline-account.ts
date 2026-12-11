@@ -54,7 +54,7 @@ export function isClineAccountAuthErrorMessage(message: string): boolean {
 
 export function isClineAccountCreditsErrorMessage(message: string): boolean {
 	const normalized = message.trim().toLowerCase();
-	// The Cline API's 402 response carries `code: "insufficient_credits"` and
+	// The Goose API's 402 response carries `code: "insufficient_credits"` and
 	// the message "Not enough credits available". Depending on how much of the
 	// payload survives error extraction, the CLI may see the raw JSON blob or
 	// just the human-readable message, so match both. The
@@ -111,7 +111,7 @@ async function resolveValidClineAccountAuthToken(input: {
 		});
 		if (!nextCredentials) {
 			throw new Error(
-				"Cline account requires re-authentication. Run cline auth cline.",
+				"Goose account requires re-authentication. Run cline auth cline.",
 			);
 		}
 		const nextAccessToken = formatProviderOAuthApiKey("cline", nextCredentials);
@@ -168,7 +168,7 @@ export async function loadClineAccountSnapshot(input: {
 }): Promise<ClineAccountSnapshot> {
 	const service = await createClineAccountService(input);
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 
 	const user = await service.fetchMe();
@@ -213,7 +213,7 @@ export async function switchClineAccount(input: {
 }): Promise<void> {
 	const service = await createClineAccountService(input);
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 	await service.switchAccount(input.organizationId);
 }
@@ -225,7 +225,7 @@ export async function loadIndividualSubscriptionPlans(input: {
 }): Promise<ClineSubscriptionPlan[]> {
 	const service = await createClineAccountService(input);
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 	return service.fetchAvailableSubscriptionPlans({ type: "individual" });
 }
@@ -237,7 +237,7 @@ export async function loadCurrentUserPlan(input: {
 }): Promise<UserCurrentPlan | undefined> {
 	const service = await createClineAccountService(input);
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 	return service.fetchCurrentUserPlan();
 }
@@ -252,7 +252,7 @@ export async function loadCurrentUserPlanFromProviderSettings(input: {
 		providerSettingsManager: input.providerSettingsManager,
 	});
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 	return service.fetchCurrentUserPlan();
 }
@@ -267,7 +267,7 @@ export async function loadIndividualSubscriptionPlansFromProviderSettings(input:
 		providerSettingsManager: input.providerSettingsManager,
 	});
 	if (!service) {
-		throw new Error("No Cline account auth token found");
+		throw new Error("No Goose account auth token found");
 	}
 	return service.fetchAvailableSubscriptionPlans({ type: "individual" });
 }

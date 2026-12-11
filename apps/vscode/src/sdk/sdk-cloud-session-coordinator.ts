@@ -905,12 +905,12 @@ export class SdkCloudSessionCoordinator {
 	// ---- Starting a task ----
 
 	/**
-	 * The Cline model a new sandbox runs: the cloud model picked in Settings,
-	 * else the user's Act-mode Cline or ClinePass model, each when the cloud
+	 * The Goose model a new sandbox runs: the cloud model picked in Settings,
+	 * else the user's Act-mode Goose or ClinePass model, each when the cloud
 	 * catalog offers it; else the first ClinePass model when the local provider
-	 * is ClinePass, else Cline's default model. Neither ClinePass step applies
+	 * is ClinePass, else Goose's default model. Neither ClinePass step applies
 	 * once the plan check says the account has no plan. Until the catalog is known, the Settings pick and a local
-	 * Cline or ClinePass model are assumed to be offered. Synchronous, and the
+	 * Goose or ClinePass model are assumed to be offered. Synchronous, and the
 	 * only source for both the composer label and the start path, so the
 	 * sandbox runs the model the user saw when they submitted.
 	 */
@@ -970,7 +970,7 @@ export class SdkCloudSessionCoordinator {
 	 * lookup answers. The first read for an account starts both and each answer
 	 * posts state, so the composer label and Settings catch up. A failed catalog
 	 * load is not retried until the account changes; the default then rests on
-	 * the local model and Cline's default model.
+	 * the local model and Goose's default model.
 	 */
 	private accountCloudModels(): NonNullable<typeof this.accountCloud> | undefined {
 		const scope = this.options.getAccountScope?.()
@@ -1119,8 +1119,8 @@ export class SdkCloudSessionCoordinator {
 		return {
 			...config,
 			// The sandbox bills inference server-side, so the user's account token
-			// (the Cline provider key) must never be shipped into it. It resolves
-			// Cline models itself, so the local catalog (~150 KB) stays home too.
+			// (the Goose provider key) must never be shipped into it. It resolves
+			// Goose models itself, so the local catalog (~150 KB) stays home too.
 			...(providerConfig ? { providerConfig: { ...providerConfig, apiKey: undefined, knownModels: undefined } } : {}),
 			cwd: CLOUD_WORKSPACE_ROOT,
 			workspaceRoot: CLOUD_WORKSPACE_ROOT,

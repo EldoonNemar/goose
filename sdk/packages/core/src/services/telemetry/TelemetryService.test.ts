@@ -89,7 +89,7 @@ describe("TelemetryService", () => {
 			properties: {
 				extension_version: "0.0.23",
 				cline_type: "desktop",
-				platform: "Cline Desktop",
+				platform: "Goose Desktop",
 			},
 		});
 
@@ -98,7 +98,7 @@ describe("TelemetryService", () => {
 			expect.objectContaining({
 				extension_version: "0.0.23",
 				cline_type: "desktop",
-				platform: "Cline Desktop",
+				platform: "Goose Desktop",
 			}),
 		);
 	});

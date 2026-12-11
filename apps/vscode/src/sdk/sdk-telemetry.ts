@@ -232,7 +232,7 @@ export class VscodeTelemetryPolicyService implements ITelemetryService {
 	}
 
 	// One rule for every event and metric, required or not: nothing is
-	// sent unless both the editor's telemetry and Cline's own setting allow it.
+	// sent unless both the editor's telemetry and Goose's own setting allow it.
 	private isTelemetryAllowed(): boolean {
 		return this.hostTelemetryEnabled && StateManager.get().getGlobalSettingsKey("telemetrySetting") !== "disabled"
 	}

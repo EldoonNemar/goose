@@ -248,7 +248,7 @@ describe("OpenCode Go HTTP integration", () => {
 			);
 			const headers = new Headers(init?.headers);
 			expect(headers.get("x-opencode-session")).toBe(sessionId);
-			expect(headers.get("user-agent")).toContain("Cline/");
+			expect(headers.get("user-agent")).toContain("Goose/");
 			expect(
 				headers.get(endpoint === "messages" ? "x-api-key" : "authorization"),
 			).toBe(endpoint === "messages" ? "test-key" : "Bearer test-key");

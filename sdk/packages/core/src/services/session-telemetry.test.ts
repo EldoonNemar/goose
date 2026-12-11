@@ -17,12 +17,12 @@ describe("captureHookDiscoveryTelemetry", () => {
 			.spyOn(coreEvents, "captureHookDiscovery")
 			.mockImplementation(() => {});
 		vi.spyOn(storage, "resolveDocumentsExtensionPath").mockReturnValue(
-			"/Users/test/Documents/Cline/Hooks",
+			"/Users/test/Documents/Goose/Hooks",
 		);
 
 		vi.spyOn(hookConfig, "listHookConfigFiles").mockReturnValue([
 			{
-				path: "/Users/test/Documents/Cline/Hooks/TaskStart.sh",
+				path: "/Users/test/Documents/Goose/Hooks/TaskStart.sh",
 				hookEventName: "agent_start",
 			},
 			{
@@ -48,12 +48,12 @@ describe("captureHookDiscoveryTelemetry", () => {
 			.spyOn(coreEvents, "captureHookDiscovery")
 			.mockImplementation(() => {});
 		vi.spyOn(storage, "resolveDocumentsExtensionPath").mockReturnValue(
-			"C:\\Users\\test\\Documents\\Cline\\Hooks",
+			"C:\\Users\\test\\Documents\\Goose\\Hooks",
 		);
 
 		vi.spyOn(hookConfig, "listHookConfigFiles").mockReturnValue([
 			{
-				path: "C:\\Users\\test\\Documents\\Cline\\Hooks\\TaskStart.ps1",
+				path: "C:\\Users\\test\\Documents\\Goose\\Hooks\\TaskStart.ps1",
 				hookEventName: "agent_start",
 			},
 			{
@@ -61,7 +61,7 @@ describe("captureHookDiscoveryTelemetry", () => {
 				hookEventName: "agent_start",
 			},
 			{
-				path: "C:\\Users\\test\\Documents\\Cline\\Hooks\\PreToolUse.ps1",
+				path: "C:\\Users\\test\\Documents\\Goose\\Hooks\\PreToolUse.ps1",
 				hookEventName: "tool_call",
 			},
 		] as ReturnType<typeof hookConfig.listHookConfigFiles>);
@@ -79,12 +79,12 @@ describe("captureHookDiscoveryTelemetry", () => {
 			.spyOn(coreEvents, "captureHookDiscovery")
 			.mockImplementation(() => {});
 		vi.spyOn(storage, "resolveDocumentsExtensionPath").mockReturnValue(
-			"C:/Users/test/Documents/Cline/Hooks",
+			"C:/Users/test/Documents/Goose/Hooks",
 		);
 
 		vi.spyOn(hookConfig, "listHookConfigFiles").mockReturnValue([
 			{
-				path: "C:\\Users\\test\\Documents\\Cline\\Hooks\\TaskStart.ps1",
+				path: "C:\\Users\\test\\Documents\\Goose\\Hooks\\TaskStart.ps1",
 				hookEventName: "agent_start",
 			},
 		] as ReturnType<typeof hookConfig.listHookConfigFiles>);

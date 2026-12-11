@@ -1158,7 +1158,7 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 			} = getModeSpecificFields(apiConfiguration, mode)
 			const unknownModel = "unknown"
 
-			// A cloud task runs on a Cline model in the sandbox, whatever the
+			// A cloud task runs on a Goose model in the sandbox, whatever the
 			// local provider is; the extension reports which one.
 			if (cloudActOnly) {
 				const cloudModel = cloudModelId || unknownModel
@@ -1173,7 +1173,7 @@ const ChatTextArea = forwardRef<HTMLTextAreaElement, ChatTextAreaProps>(
 				case "cline":
 					return `${selectedProvider}:${selectedModelId}`
 				case "cline-pass":
-					// Free models selected on ClinePass go through Cline usage billing,
+					// Free models selected on ClinePass go through Goose usage billing,
 					// so label them the same way as the cline provider
 					return selectedModelId.startsWith("cline-pass/")
 						? `${selectedProvider}:${selectedModelId.replace(/^cline-pass\//, "")}`

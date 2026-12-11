@@ -195,7 +195,7 @@ export function TaskTargetPanel() {
 								{!workspaceRepoAccessible ? (
 									<>
 										This workspace's repository ({formatRepoLabel(workspaceRepoUrl)}) isn't accessible to the
-										Cline GitHub App.{" "}
+										Goose GitHub App.{" "}
 										<button
 											className="cursor-pointer border-0 bg-transparent p-0 text-[11px] text-link hover:underline"
 											onClick={connectGitHub}

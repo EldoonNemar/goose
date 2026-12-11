@@ -55,13 +55,13 @@ describe("session history origin", () => {
 
 	it.each([
 		{ name: "VSCode Extension", source: "vscode" },
-		{ name: "Cline for JetBrains", source: "jetbrains" },
-		{ name: "Cline", source: "jetbrains", platform: "WebStorm" },
+		{ name: "Goose for JetBrains", source: "jetbrains" },
+		{ name: "Goose", source: "jetbrains", platform: "WebStorm" },
 		{ name: "cline-cli", source: "cli" },
 		{ name: "cline-acp", source: "cli" },
 		{ name: "cline-sdk", source: "core" },
 		{ name: "cline-kanban", source: "kanban" },
-		{ name: "Cline Desktop", source: "desktop" },
+		{ name: "Goose Desktop", source: "desktop" },
 	])("maps the $name client to the $source session source", (testCase) => {
 		expect(resolveClientSessionSource(testCase)).toBe(testCase.source);
 	});

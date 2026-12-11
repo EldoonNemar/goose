@@ -1,7 +1,7 @@
 // Replaces classic src/services/account/ClineAccountService.ts (see origin/main)
 //
 // SDK-backed account service. Handles credits, organizations, and user data
-// by making authenticated requests to the Cline API.
+// by making authenticated requests to the Goose API.
 
 import type {
 	BalanceResponse,
@@ -52,14 +52,14 @@ export class ClineAccountService {
 	}
 
 	/**
-	 * Returns the base URL for the Cline API
+	 * Returns the base URL for the Goose API
 	 */
 	get baseUrl(): string {
 		return ClineEnv.config().apiBaseUrl
 	}
 
 	/**
-	 * Helper function to make authenticated requests to the Cline API.
+	 * Helper function to make authenticated requests to the Goose API.
 	 * Uses the SDK-backed AuthService for token management.
 	 */
 	private async authenticatedRequest<T>(
@@ -71,7 +71,7 @@ export class ClineAccountService {
 		// IMPORTANT: Prefixed with 'workos:' so backend can route verification to WorkOS provider
 		const clineAccountAuthToken = options?.authToken ?? (await this._authService.getAuthToken())
 		if (!clineAccountAuthToken) {
-			throw new Error("No Cline account auth token found")
+			throw new Error("No Goose account auth token found")
 		}
 		const requestConfig: AxiosRequestConfig = {
 			timeout: 10_000,

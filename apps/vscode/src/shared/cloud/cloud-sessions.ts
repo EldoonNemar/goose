@@ -98,7 +98,7 @@ export const ACTIVE_CLOUD_STATUSES: ReadonlySet<CloudSessionStatus> = new Set(["
 
 export const CLOUD_PROVISIONING_ID_PREFIX = "cloud-provisioning-"
 
-/** Whether an id names a control-plane record that other Cline surfaces can open. */
+/** Whether an id names a control-plane record that other Goose surfaces can open. */
 export function isPersistedCloudSessionId(id: string | undefined): boolean {
 	return typeof id === "string" && id.trim().startsWith("ses-")
 }

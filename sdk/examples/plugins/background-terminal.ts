@@ -20,7 +20,7 @@ import {
  * Background Terminal Plugin Example
  *
  * Starts shell commands in detached background processes, stores stdout/stderr
- * under Cline's data directory, and optionally steers a completion summary back
+ * under Goose's data directory, and optionally steers a completion summary back
  * into the current session when the command exits.
  *
  * CLI usage:

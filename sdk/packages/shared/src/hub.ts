@@ -626,7 +626,7 @@ export interface HubProviderSaveResult {
 	providerId: string;
 	enabled: boolean;
 	settingsPath: string;
-	/** Whether the shared Cline account credentials changed during this write. */
+	/** Whether the shared Goose account credentials changed during this write. */
 	clineCredentialsChanged: boolean;
 }
 
@@ -1265,14 +1265,14 @@ export function describeOutdatedHubSessions(counts: {
 }): string {
 	const sessions = counts.activeSessionCount;
 	if (typeof sessions !== "number" || sessions <= 0) {
-		return "active sessions from other Cline clients";
+		return "active sessions from other Goose clients";
 	}
 	const sessionsPhrase = `${sessions} active session${sessions === 1 ? "" : "s"}`;
 	const clients = counts.participantClientCount;
 	if (typeof clients !== "number" || clients <= 0) {
 		return sessionsPhrase;
 	}
-	return `${sessionsPhrase} from ${clients} connected Cline client${clients === 1 ? "" : "s"}`;
+	return `${sessionsPhrase} from ${clients} connected Goose client${clients === 1 ? "" : "s"}`;
 }
 
 export interface HubMcpOAuthSnapshot {

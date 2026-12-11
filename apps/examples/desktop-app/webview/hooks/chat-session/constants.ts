@@ -129,10 +129,10 @@ export function getInitialChatConfig(
 }
 
 /**
- * The Cloud model picked in the model picker, else the local Cline/ClinePass
+ * The Cloud model picked in the model picker, else the local Goose/ClinePass
  * model. Once the cloud catalog loads, the picker replaces a model it does not
  * offer with the first ClinePass model for local ClinePass users, else the
- * Cline default.
+ * Goose default.
  */
 export function getInitialCloudModel(
 	localProvider: string,

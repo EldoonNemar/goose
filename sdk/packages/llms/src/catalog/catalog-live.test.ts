@@ -74,7 +74,7 @@ describe("models-dev-catalog", () => {
 		).toBeUndefined();
 	});
 
-	it("overlays Cline routing facts and lets upstream data win", () => {
+	it("overlays Goose routing facts and lets upstream data win", () => {
 		const beam = { id: "reflection/beam-free" };
 		expect(
 			withInterleavedReasoningOverlay("cline", beam.id, beam).metadata
@@ -91,7 +91,7 @@ describe("models-dev-catalog", () => {
 		).toBe(beam);
 	});
 
-	it("bundles zero prices for every Cline Pass model without a live refresh", () => {
+	it("bundles zero prices for every Goose Pass model without a live refresh", () => {
 		const models = Object.values(getGeneratedModelsForProvider("cline-pass"));
 		expect(models.length).toBeGreaterThan(0);
 		for (const model of models) {
@@ -534,7 +534,7 @@ describe("models-dev-catalog", () => {
 		expect(providerModels.greenpt).not.toHaveProperty("green-s");
 	});
 
-	it("normalizes Cline recommended clinePass models as a generated provider source", () => {
+	it("normalizes Goose recommended clinePass models as a generated provider source", () => {
 		const result = normalizeClineRecommendedProviderModels(
 			{
 				clinePass: [
@@ -599,7 +599,7 @@ describe("models-dev-catalog", () => {
 		});
 	});
 
-	it("matches Cline recommended clinePass models against OpenRouter model slugs", () => {
+	it("matches Goose recommended clinePass models against OpenRouter model slugs", () => {
 		const result = normalizeClineRecommendedProviderModels(
 			{
 				clinePass: [
@@ -640,7 +640,7 @@ describe("models-dev-catalog", () => {
 		).toEqual({});
 	});
 
-	it("falls back to Vercel only for Cline recommended models OpenRouter doesn't list", () => {
+	it("falls back to Vercel only for Goose recommended models OpenRouter doesn't list", () => {
 		const result = normalizeClineRecommendedProviderModels(
 			{
 				clinePass: [
@@ -704,7 +704,7 @@ describe("models-dev-catalog", () => {
 		});
 	});
 
-	it("includes Cline free models alongside ClinePass models", () => {
+	it("includes Goose free models alongside ClinePass models", () => {
 		const result = normalizeClineRecommendedProviderModels(
 			{
 				clinePass: [{ id: "cline-pass/glm-5.1", name: "glm-5.1" }],
@@ -749,7 +749,7 @@ describe("models-dev-catalog", () => {
 		);
 	});
 
-	it("includes Cline Cloud models only when explicitly requested", () => {
+	it("includes Goose Cloud models only when explicitly requested", () => {
 		const payload = {
 			clinePass: [{ id: "cline-pass/glm-5.2", name: "glm-5.2" }],
 			clineCloud: [
@@ -812,7 +812,7 @@ describe("models-dev-catalog", () => {
 		expect(result.cline?.[freeId]?.name).toBe("DeepSeek V4 Flash (free)");
 	});
 
-	it("resolves free-model capabilities by slug and preserves free-only Cline catalog payloads", () => {
+	it("resolves free-model capabilities by slug and preserves free-only Goose catalog payloads", () => {
 		const suffixed = normalizeClineRecommendedProviderModels(
 			{
 				clinePass: [{ id: "cline-pass/glm-5.1" }],
@@ -845,7 +845,7 @@ describe("models-dev-catalog", () => {
 			contextWindow: 512_000,
 		});
 
-		// free bucket alone updates the Cline provider catalog but does not rotate
+		// free bucket alone updates the Goose provider catalog but does not rotate
 		// ClinePass away from its bundled subscription list/default.
 		const freeOnly = normalizeClineRecommendedProviderModels(
 			{ free: [{ id: "cline-free/kat-coder-pro" }] },
@@ -1214,7 +1214,7 @@ describe("models-dev-catalog", () => {
 		expect(result["openai-native"]).toHaveProperty("gpt-live");
 	});
 
-	it("fetches live models from models.dev and Cline recommended clinePass models", async () => {
+	it("fetches live models from models.dev and Goose recommended clinePass models", async () => {
 		const fetcher = vi.fn(async (url: string) => {
 			if (url === "https://models.dev/api.json") {
 				return {
@@ -1272,7 +1272,7 @@ describe("models-dev-catalog", () => {
 		});
 	});
 
-	it("marks live Cline Beam models as needing interleaved reasoning", async () => {
+	it("marks live Goose Beam models as needing interleaved reasoning", async () => {
 		const fetcher = vi.fn(async (url: string) => ({
 			ok: true,
 			json: async () =>
@@ -1302,13 +1302,13 @@ describe("models-dev-catalog", () => {
 				providerId,
 			).toBe("reasoning_content");
 		}
-		// The overlay is Cline routing data; OpenRouter itself is untouched.
+		// The overlay is Goose routing data; OpenRouter itself is untouched.
 		expect(
 			result.openrouter?.["reflection/beam-1.0-501b-a23b"]?.metadata,
 		).toBeUndefined();
 	});
 
-	it("keeps models.dev live models when Cline recommended models fail", async () => {
+	it("keeps models.dev live models when Goose recommended models fail", async () => {
 		const fetcher = vi.fn(async (url: string) => {
 			if (url === "https://models.dev/api.json") {
 				return {
@@ -1336,7 +1336,7 @@ describe("models-dev-catalog", () => {
 		expect(result["cline-pass"]).toBeUndefined();
 	});
 
-	it("keeps Cline recommended clinePass models when models.dev fails", async () => {
+	it("keeps Goose recommended clinePass models when models.dev fails", async () => {
 		const fetcher = vi.fn(async (url: string) => {
 			if (url === "https://models.dev/api.json") {
 				return { ok: false, status: 503 };

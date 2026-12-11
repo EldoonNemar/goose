@@ -419,7 +419,7 @@ function resolveDaemonEntryArgs(
  * An executable that hosts the detached Hub daemon in place of the current
  * process. Clients that are not themselves a Hub-capable binary (for example
  * the desktop backend, a script running on the bundled CLI's runtime) point
- * this at the Cline CLI so every Hub they start is a CLI-managed Hub.
+ * this at the Goose CLI so every Hub they start is a CLI-managed Hub.
  */
 export interface HubDaemonLauncher {
 	command: string;
@@ -719,7 +719,7 @@ async function ensureDetachedHubServerLocked(
 				? " This can happen immediately after upgrading from a build that wrote an empty hub auth token; run 'cline doctor fix' to stop the old daemon and repair local hub discovery."
 				: "";
 			throw new Error(
-				`A compatible Cline Hub is already running at ${expectedUrl}, but its discovery record is missing or unreadable and no usable auth token is available. Run 'cline doctor fix' to repair local hub discovery.${upgradeHint}`,
+				`A compatible Goose Hub is already running at ${expectedUrl}, but its discovery record is missing or unreadable and no usable auth token is available. Run 'cline doctor fix' to repair local hub discovery.${upgradeHint}`,
 			);
 		}
 		const expectedOutcome = await retireIncompatibleHub(
@@ -742,7 +742,7 @@ async function ensureDetachedHubServerLocked(
 			}
 			if (endpointOverrides.allowPortFallback !== true && endpoint.port !== 0) {
 				throw new Error(
-					`An older Cline Hub is running at ${expectedUrl} and is still serving active sessions, so it was not replaced, but no usable auth token is available to attach to it. Finish those sessions, or run 'cline doctor fix' to stop the hub.`,
+					`An older Goose Hub is running at ${expectedUrl} and is still serving active sessions, so it was not replaced, but no usable auth token is available to attach to it. Finish those sessions, or run 'cline doctor fix' to stop the hub.`,
 				);
 			}
 		}
@@ -752,7 +752,7 @@ async function ensureDetachedHubServerLocked(
 			endpoint.port !== 0
 		) {
 			throw new Error(
-				`An incompatible Cline Hub is already running at ${expectedUrl} and could not be retired automatically. Run 'cline doctor fix' to stop stale hub daemons before starting a new hub.`,
+				`An incompatible Goose Hub is already running at ${expectedUrl} and could not be retired automatically. Run 'cline doctor fix' to stop stale hub daemons before starting a new hub.`,
 			);
 		}
 	}
@@ -817,7 +817,7 @@ async function ensureDetachedHubServerLocked(
 				endpoint.port !== 0
 			) {
 				throw new Error(
-					`An incompatible Cline Hub is still running at ${expectedUrl} and could not be retired automatically. Run 'cline doctor fix' to stop stale hub daemons before starting a new hub.`,
+					`An incompatible Goose Hub is still running at ${expectedUrl} and could not be retired automatically. Run 'cline doctor fix' to stop stale hub daemons before starting a new hub.`,
 				);
 			}
 		}
@@ -961,7 +961,7 @@ export async function upgradeManagedHub(
 	// automatic ensure path once it is idle at the next client startup.
 	if (!drained) {
 		throw new Error(
-			`The running Cline Hub at ${record.url} did not accept a drain request, so it was not replaced. It is replaced automatically once idle when a Cline client next starts, or run 'cline doctor fix' to stop it now.`,
+			`The running Goose Hub at ${record.url} did not accept a drain request, so it was not replaced. It is replaced automatically once idle when a Goose client next starts, or run 'cline doctor fix' to stop it now.`,
 		);
 	}
 	// An aborted upgrade must hand the hub back: leaving it draining refuses
@@ -1026,7 +1026,7 @@ export async function upgradeManagedHub(
 	if (!(await retireDiscoveredHub(record, owner.discoveryPath))) {
 		await undrain();
 		throw new Error(
-			`The running Cline Hub at ${record.url} could not be stopped. Run 'cline doctor fix' to stop stale hub daemons, then try again.`,
+			`The running Goose Hub at ${record.url} could not be stopped. Run 'cline doctor fix' to stop stale hub daemons, then try again.`,
 		);
 	}
 	const ensured = await ensureDetachedHubServer(workspaceRoot);

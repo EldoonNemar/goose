@@ -240,7 +240,7 @@ function formatClientLabel(clientType: string | undefined): string {
 		return "Client";
 	}
 	if (normalized.includes("cline")) {
-		return "Cline";
+		return "Goose";
 	}
 	return normalized
 		.split(/[-_\s]+/)
@@ -272,8 +272,8 @@ function summarizeClient(client: TrackedClient): {
 	) {
 		return {
 			key: "code-app",
-			label: "Cline Desktop",
-			name: "Cline Desktop",
+			label: "Goose Desktop",
+			name: "Goose Desktop",
 		};
 	}
 	return {
@@ -452,13 +452,13 @@ async function main(): Promise<void> {
 		address: hubUrl,
 		authToken: hubAuthToken,
 		clientType: "menubar-app",
-		displayName: "Cline Menu Bar App",
+		displayName: "Goose Menu Bar App",
 	});
 	const sessionClient = new HubSessionClient({
 		address: hubUrl,
 		authToken: hubAuthToken,
 		clientType: "menubar-background-client",
-		displayName: "Cline Background Client",
+		displayName: "Goose Background Client",
 	});
 
 	await uiClient.connect();

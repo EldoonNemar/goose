@@ -16,7 +16,7 @@ afterEach(() => {
 });
 
 describe("shouldZeroClineFreeModelCost", () => {
-	it("uses the Cline free model list", async () => {
+	it("uses the Goose free model list", async () => {
 		const fetchMock = vi.fn(
 			async (_input: Parameters<typeof fetch>[0], _init?: RequestInit) => {
 				return new Response(
@@ -95,7 +95,7 @@ describe("shouldZeroClineFreeModelCost", () => {
 		).resolves.toBe(false);
 	});
 
-	it("does not zero non-Cline providers", async () => {
+	it("does not zero non-Goose providers", async () => {
 		const fetchMock = vi.fn();
 		vi.stubGlobal("fetch", fetchMock);
 

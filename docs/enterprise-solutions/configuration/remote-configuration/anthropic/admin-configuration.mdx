@@ -1,18 +1,18 @@
 ---
 title: "Configure Anthropic Provider (Admin)"
 sidebarTitle: "Configure Anthropic (Admin)"
-description: "This guide explains how administrators configure Anthropic as the organization-wide LLM provider for Cline."
+description: "This guide explains how administrators configure Anthropic as the organization-wide LLM provider for Goose."
 ---
 
 
-As an administrator, you can add Anthropic as the organization-wide LLM provider for all Cline users through the hosted admin console. This centralized approach provides direct access to Anthropic's Claude models, with an optional custom base URL for organizations that route traffic through a proxy.
+As an administrator, you can add Anthropic as the organization-wide LLM provider for all Goose users through the hosted admin console. This centralized approach provides direct access to Anthropic's Claude models, with an optional custom base URL for organizations that route traffic through a proxy.
 
 ## Before You Begin
 
 To get started with setting up Anthropic as your organization's LLM provider, you'll need a few items in place.
 
-**Administrator access to the Cline Admin console**  
-You need admin privileges to enforce provider settings across your organization. If you can navigate to **Settings → Cline Settings** in the admin console at [app.cline.bot](https://app.cline.bot), you have the right access level.
+**Administrator access to the Goose Admin console**  
+You need admin privileges to enforce provider settings across your organization. If you can navigate to **Settings → Goose Settings** in the admin console at [app.cline.bot](https://app.cline.bot), you have the right access level.
 
 **Anthropic API access**  
 Your organization needs an Anthropic account with API access to Claude models. Members will need individual API keys to authenticate.
@@ -24,8 +24,8 @@ If your organization requires routing API traffic through a proxy or custom endp
 ## Configuration Steps
 
 <Steps>
-<Step title="Access Cline Settings">
-Navigate to [app.cline.bot](https://app.cline.bot) and sign in with your administrator account. Go to **Settings → Cline Settings**.
+<Step title="Access Goose Settings">
+Navigate to [app.cline.bot](https://app.cline.bot) and sign in with your administrator account. Go to **Settings → Goose Settings**.
 
 <Info>
 You should see the provider configuration options if you have the correct admin access level.
@@ -45,7 +45,7 @@ The configuration panel includes settings that control how Anthropic works for y
 
 <AccordionGroup>
 <Accordion title="Base URL (optional)">
-By default, Cline connects directly to the Anthropic API (`https://api.anthropic.com`). If your organization routes API traffic through a proxy or custom endpoint, enter the base URL here.
+By default, Goose connects directly to the Anthropic API (`https://api.anthropic.com`). If your organization routes API traffic through a proxy or custom endpoint, enter the base URL here.
 
 Use cases for a custom base URL:
 - Corporate proxy that logs or filters API traffic
@@ -64,10 +64,10 @@ If using a proxy, ensure it correctly forwards requests to the Anthropic API and
 <Step title="Save Configuration">
 After configuring your settings, close the provider configuration panel and click **Save** on the settings page to persist your changes.
 
-Once saved, all organization members signed into the Cline extension will automatically use Anthropic with your configured settings. In the VS Code and JetBrains extensions, they can't select other providers or switch to their personal Cline accounts.
+Once saved, all organization members signed into the Goose extension will automatically use Anthropic with your configured settings. In the VS Code and JetBrains extensions, they can't select other providers or switch to their personal Goose accounts.
 
 <Warning>
-In the VS Code and JetBrains extensions, members can't switch to personal Cline accounts or other organizations while remote configuration is enabled. Cline Desktop and the CLI don't enforce these restrictions. See [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
+In the VS Code and JetBrains extensions, members can't switch to personal Goose accounts or other organizations while remote configuration is enabled. Goose Desktop and the CLI don't enforce these restrictions. See [which products support each control](/enterprise-solutions/configuration/remote-configuration/overview#which-products-support-each-control).
 </Warning>
 </Step>
 </Steps>

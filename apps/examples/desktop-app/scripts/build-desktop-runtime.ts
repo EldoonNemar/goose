@@ -15,7 +15,7 @@ import {
 
 // The desktop app ships two runtime artifacts and no app-specific executable:
 //
-// - The Cline CLI, compiled self-contained for this target (Tauri externalBin
+// - The Goose CLI, compiled self-contained for this target (Tauri externalBin
 //   `bin/cline-cli`). `cline-cli hub ensure` starts or reuses the CLI-managed
 //   Hub, and the Hub daemon is that same binary.
 // - The desktop backend (sidecar/ sources: the UI command router plus its

@@ -1,10 +1,10 @@
 ---
 name: tuistory
 description: |
-  Drive and test terminal apps (especially the Cline CLI TUI in apps/cli) through tuistory — named background PTY sessions that agents can read, wait on, snapshot, screenshot, and type into. Like Playwright/tmux for terminals, with reactive waiting instead of blind `sleep`.
+  Drive and test terminal apps (especially the Goose CLI TUI in apps/cli) through tuistory — named background PTY sessions that agents can read, wait on, snapshot, screenshot, and type into. Like Playwright/tmux for terminals, with reactive waiting instead of blind `sleep`.
 
   Use this skill when you need to:
-  - Manually test or reproduce bugs in the interactive Cline TUI (`bun run cli -i`) from a headless environment
+  - Manually test or reproduce bugs in the interactive Goose TUI (`bun run cli -i`) from a headless environment
   - Run a dev server or any long-lived/interactive process in the background without hanging your tool call
   - Write or extend Playwright-style e2e tests for the TUI (`bun run test:e2e:tuistory` in apps/cli)
   - Capture text snapshots or styled PNG screenshots of a TUI screen as evidence
@@ -12,7 +12,7 @@ description: |
 
 # tuistory
 
-[tuistory](https://github.com/remorses/tuistory) wraps any terminal command in a named background PTY session backed by a Ghostty terminal emulator. Agents interact with the session via short CLI calls that return instantly; humans can `tuistory attach` to the same session to watch or intervene. No real terminal or display (`DISPLAY`) is needed — it works fully headless, which makes it the preferred way for cloud agents to exercise the Cline TUI.
+[tuistory](https://github.com/remorses/tuistory) wraps any terminal command in a named background PTY session backed by a Ghostty terminal emulator. Agents interact with the session via short CLI calls that return instantly; humans can `tuistory attach` to the same session to watch or intervene. No real terminal or display (`DISPLAY`) is needed — it works fully headless, which makes it the preferred way for cloud agents to exercise the Goose TUI.
 
 It is installed as a devDependency of `@cline/cli`, so the pinned binary resolves when you run from `apps/cli`:
 
@@ -23,7 +23,7 @@ bunx tuistory --help   # source of truth for commands, options, and syntax
 
 For full upstream docs: `curl -s https://raw.githubusercontent.com/remorses/tuistory/refs/heads/main/README.md`
 
-## Driving the Cline TUI headlessly
+## Driving the Goose TUI headlessly
 
 Launch the TUI in an isolated environment so you don't touch real user config (`~/.cline`):
 

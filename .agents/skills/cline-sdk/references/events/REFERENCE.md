@@ -1,6 +1,6 @@
 # Events
 
-The Cline SDK has three event layers. Which one you use depends on whether you're working with the standalone `Agent` class or `ClineCore`.
+The Goose SDK has three event layers. Which one you use depends on whether you're working with the standalone `Agent` class or `ClineCore`.
 
 ## Which Events Do I Get?
 

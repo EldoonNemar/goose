@@ -89,7 +89,7 @@ export type {
 } from "./cline-core/types";
 
 /**
- * The primary entry point for the Cline Core SDK.
+ * The primary entry point for the Goose Core SDK.
  *
  * @example
  * ```ts
@@ -257,7 +257,7 @@ export class ClineCore {
 	}
 
 	/**
-	 * Starts a new Cline session with the provided configuration.
+	 * Starts a new Goose session with the provided configuration.
 	 *
 	 * This method initializes and begins a new agent session. It handles session setup,
 	 * runs any preparation hooks, and returns session metadata along with event streams.
@@ -283,7 +283,7 @@ export class ClineCore {
 	 */
 	start(input: StartSessionInput): Promise<StartSessionResult>;
 	/**
-	 * Starts a new Cline session with extended core-specific configuration.
+	 * Starts a new Goose session with extended core-specific configuration.
 	 * This overload allows specifying local runtime options and config overrides.
 	 */
 	start(input: ClineCoreStartInput): Promise<StartSessionResult>;

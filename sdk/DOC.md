@@ -335,7 +335,7 @@ callback; `cancelLocalModelPull` stops it. Base URLs and API keys come from
 the `ollama` and `lmstudio` provider settings.
 
 `@cline/shared` (also exported for browsers) holds the pieces a UI needs:
-`LOCAL_MODEL_CATALOG`, the curated models with the context window Cline runs
+`LOCAL_MODEL_CATALOG`, the curated models with the context window Goose runs
 each at, and `evaluateLocalModelFit` / `getRecommendedLocalModel`, which
 check a model's memory needs against the hardware.
 
@@ -396,7 +396,7 @@ configuration variables are `CLINE_REMOTE_HELPER_BINARY`,
 `CLINE_REMOTE_HELPER_DIRECTORY`, `CLINE_SSH_PATH`, and
 `CLINE_SSH_KNOWN_HOSTS_FILE`.
 
-Remote Hubs are CLI-managed. Clients package the self-contained Cline CLI
+Remote Hubs are CLI-managed. Clients package the self-contained Goose CLI
 binary (`apps/cli`, compiled with Bun) for each remote OS and architecture; the
 service stages it on the host and runs `cline hub ensure --json --discovery-path
 <path> ...` to start or reuse a loopback Hub, and `cline hub stop
@@ -409,7 +409,7 @@ only manages SSH and forwards the authenticated hub connection.
 
 Clients whose own process cannot host the Hub daemon can call
 `setHubDaemonLauncher({ command: "/path/to/cline" })` so detached Hubs they
-start are launched through the Cline CLI.
+start are launched through the Goose CLI.
 The launcher also accepts `args` and child-only `env` overrides. For an Electron
 executable, pass `ELECTRON_RUN_AS_NODE: "1"` in `env`. Required Hub daemon markers
 take precedence over these overrides.
@@ -434,11 +434,11 @@ an SSH environment.
 
 The network-free catalog includes saved voice selection and authentication
 metadata. Model discovery uses current provider credentials and omits bundled
-known-model overrides; Cline cloud models are included only when explicitly
+known-model overrides; Goose cloud models are included only when explicitly
 requested. Recommended models retain the bundled offline fallback.
 
 Settings writes merge nested configuration. Null or empty-string nested values
-remove individual fields. Disabling Cline Pass also removes its shared Cline
+remove individual fields. Disabling Goose Pass also removes its shared Goose
 credentials, and disabling a provider clears applicable legacy secrets so they
 cannot restore the removed credentials. `saveSettings` returns
 `clineCredentialsChanged` alongside the saved provider id, enabled state, and

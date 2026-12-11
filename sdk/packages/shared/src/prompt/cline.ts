@@ -120,7 +120,7 @@ function buildWorkspaceMetadata(
 }
 
 /**
- * Options for building the Cline system prompt.
+ * Options for building the Goose system prompt.
  *
  * Extends WorkspaceContext so callers can spread an ExtensionContext.workspace
  * directly. `workspaceRoot` is accepted as an alias for `rootPath` to support
@@ -137,7 +137,7 @@ export interface ClineSystemPromptOptions
 	workspaceRoot?: string;
 	/** Per-request system prompt override */
 	overridePrompt?: string;
-	/** Provider ID — used to gate Cline-specific metadata injection */
+	/** Provider ID — used to gate Goose-specific metadata injection */
 	providerId?: string;
 	/**
 	 * Whether the host exposes the switch_to_act_mode tool in plan mode.

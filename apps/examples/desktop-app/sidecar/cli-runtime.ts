@@ -3,7 +3,7 @@ import { setHubDaemonLauncher, setPluginSandboxLauncher } from "@cline/core";
 import { withHubLauncherIdentity } from "@cline/shared";
 import { DESKTOP_CLIENT_CONTEXT } from "./client-context";
 
-/** Absolute path of the Cline CLI binary the desktop shell bundles and launched us with. */
+/** Absolute path of the Goose CLI binary the desktop shell bundles and launched us with. */
 export const DESKTOP_CLI_PATH_ENV = "CLINE_DESKTOP_CLI_PATH";
 /** Workspace root the shell resolved; the backend starts in its own resource directory. */
 export const DESKTOP_WORKSPACE_ROOT_ENV = "CLINE_DESKTOP_WORKSPACE_ROOT";
@@ -17,7 +17,7 @@ export function resolveDesktopCliPath(
 }
 
 /**
- * The packaged backend is a script running on the bundled Cline CLI's embedded
+ * The packaged backend is a script running on the bundled Goose CLI's embedded
  * runtime. Adopt that host before anything spawns: every child (the Hub
  * daemon, connectors, agent tools) must see the CLI binary as the CLI, not as
  * a script runner, and Hubs this process starts must be CLI-managed Hubs.

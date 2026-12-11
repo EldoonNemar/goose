@@ -6,28 +6,28 @@ import { buildUpdateManifest } from "./generate-update-manifest";
 
 const makeUniversalArtifactDir = (): string => {
 	const dir = mkdtempSync(path.join(tmpdir(), "update-manifest-"));
-	writeFileSync(path.join(dir, "Cline-Code_0.1.0_universal.app.tar.gz"), "tar");
+	writeFileSync(path.join(dir, "Goose-Code_0.1.0_universal.app.tar.gz"), "tar");
 	writeFileSync(
-		path.join(dir, "Cline-Code_0.1.0_universal.app.tar.gz.sig"),
+		path.join(dir, "Goose-Code_0.1.0_universal.app.tar.gz.sig"),
 		"sig-universal\n",
 	);
-	writeFileSync(path.join(dir, "Cline-Code_0.1.0_universal.dmg"), "dmg");
+	writeFileSync(path.join(dir, "Goose-Code_0.1.0_universal.dmg"), "dmg");
 	return dir;
 };
 
 const makePerArchArtifactDir = (): string => {
 	const dir = mkdtempSync(path.join(tmpdir(), "update-manifest-"));
-	writeFileSync(path.join(dir, "Cline-Code_0.1.0_aarch64.app.tar.gz"), "tar");
+	writeFileSync(path.join(dir, "Goose-Code_0.1.0_aarch64.app.tar.gz"), "tar");
 	writeFileSync(
-		path.join(dir, "Cline-Code_0.1.0_aarch64.app.tar.gz.sig"),
+		path.join(dir, "Goose-Code_0.1.0_aarch64.app.tar.gz.sig"),
 		"sig-aarch64\n",
 	);
-	writeFileSync(path.join(dir, "Cline-Code_0.1.0_x86_64.app.tar.gz"), "tar");
+	writeFileSync(path.join(dir, "Goose-Code_0.1.0_x86_64.app.tar.gz"), "tar");
 	writeFileSync(
-		path.join(dir, "Cline-Code_0.1.0_x86_64.app.tar.gz.sig"),
+		path.join(dir, "Goose-Code_0.1.0_x86_64.app.tar.gz.sig"),
 		"sig-x86_64\n",
 	);
-	writeFileSync(path.join(dir, "Cline-Code_0.1.0_aarch64.dmg"), "dmg");
+	writeFileSync(path.join(dir, "Goose-Code_0.1.0_aarch64.dmg"), "dmg");
 	return dir;
 };
 
@@ -79,9 +79,9 @@ describe("buildUpdateManifest", () => {
 
 	test("maps a Windows NSIS setup artifact to windows-x86_64", () => {
 		const dir = makeUniversalArtifactDir();
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_x64-setup.exe"), "nsis");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_x64-setup.exe"), "nsis");
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_x64-setup.exe.sig"),
+			path.join(dir, "Goose-Code_0.1.0_x64-setup.exe.sig"),
 			"sig-windows-x64\n",
 		);
 		const manifest = buildUpdateManifest({
@@ -107,24 +107,24 @@ describe("buildUpdateManifest", () => {
 
 	test("maps Linux deb and rpm packages to their installer-specific keys only", () => {
 		const dir = makeUniversalArtifactDir();
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_amd64.deb"), "deb");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_amd64.deb"), "deb");
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_amd64.deb.sig"),
+			path.join(dir, "Goose-Code_0.1.0_amd64.deb.sig"),
 			"sig-deb\n",
 		);
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_x86_64.rpm"), "rpm");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_x86_64.rpm"), "rpm");
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_x86_64.rpm.sig"),
+			path.join(dir, "Goose-Code_0.1.0_x86_64.rpm.sig"),
 			"sig-rpm\n",
 		);
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_arm64.deb"), "deb");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_arm64.deb"), "deb");
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_arm64.deb.sig"),
+			path.join(dir, "Goose-Code_0.1.0_arm64.deb.sig"),
 			"sig-deb-arm64\n",
 		);
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_aarch64.rpm"), "rpm");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_aarch64.rpm"), "rpm");
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_aarch64.rpm.sig"),
+			path.join(dir, "Goose-Code_0.1.0_aarch64.rpm.sig"),
 			"sig-rpm-arm64\n",
 		);
 		const manifest = buildUpdateManifest({
@@ -166,7 +166,7 @@ describe("buildUpdateManifest", () => {
 
 	test("ignores non-updater exe files without a setup arch suffix", () => {
 		const dir = makeUniversalArtifactDir();
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_x64.exe"), "exe");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_x64.exe"), "exe");
 		const manifest = buildUpdateManifest({
 			version: "0.1.0",
 			tag: "desktop-v0.1.0",
@@ -183,7 +183,7 @@ describe("buildUpdateManifest", () => {
 
 	test("throws when a Windows setup artifact is missing its signature", () => {
 		const dir = makeUniversalArtifactDir();
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_x64-setup.exe"), "nsis");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_x64-setup.exe"), "nsis");
 		expect(() =>
 			buildUpdateManifest({
 				version: "0.1.0",
@@ -199,11 +199,11 @@ describe("buildUpdateManifest", () => {
 	test("throws when universal and per-arch artifacts claim the same platform", () => {
 		const dir = makePerArchArtifactDir();
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_universal.app.tar.gz"),
+			path.join(dir, "Goose-Code_0.1.0_universal.app.tar.gz"),
 			"tar",
 		);
 		writeFileSync(
-			path.join(dir, "Cline-Code_0.1.0_universal.app.tar.gz.sig"),
+			path.join(dir, "Goose-Code_0.1.0_universal.app.tar.gz.sig"),
 			"sig-universal\n",
 		);
 		expect(() =>
@@ -220,7 +220,7 @@ describe("buildUpdateManifest", () => {
 
 	test("throws when a signature file is missing", () => {
 		const dir = mkdtempSync(path.join(tmpdir(), "update-manifest-"));
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_aarch64.app.tar.gz"), "tar");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_aarch64.app.tar.gz"), "tar");
 		expect(() =>
 			buildUpdateManifest({
 				version: "0.1.0",
@@ -235,7 +235,7 @@ describe("buildUpdateManifest", () => {
 
 	test("throws when no updater artifacts exist", () => {
 		const dir = mkdtempSync(path.join(tmpdir(), "update-manifest-"));
-		writeFileSync(path.join(dir, "Cline-Code_0.1.0_aarch64.dmg"), "dmg");
+		writeFileSync(path.join(dir, "Goose-Code_0.1.0_aarch64.dmg"), "dmg");
 		expect(() =>
 			buildUpdateManifest({
 				version: "0.1.0",

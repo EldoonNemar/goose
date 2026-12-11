@@ -785,7 +785,7 @@ describe("Cloud sessions sidecar wiring", () => {
 			sessionId: "inner-1",
 			payload: {
 				reason: "error",
-				error: "Insufficient balance. Your Cline Credits balance is $-1.55",
+				error: "Insufficient balance. Your Goose Credits balance is $-1.55",
 			},
 		} as HubEventEnvelope);
 

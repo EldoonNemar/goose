@@ -146,7 +146,7 @@ truth), so nightly can be installed alongside stable:
 The loader derives the namespace from its own `packageJSON.name` at runtime
 (`idPrefix` in `src/cohort.ts`), and gen-manifest derives it from the next
 manifest's name — no build flags involved. Nightly builds also show a
-status-bar indicator (`Cline: Next` / `Cline: Legacy`); stable builds never do.
+status-bar indicator (`Goose: Next` / `Goose: Legacy`); stable builds never do.
 
 Dispatching the nightly workflow from `main` with `dry-run` builds and uploads
 the installable `.vsix` without publishing or tagging. The publish job is

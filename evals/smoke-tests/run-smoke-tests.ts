@@ -1,6 +1,6 @@
 #!/usr/bin/env npx tsx
 /**
- * Smoke Test Runner for Cline
+ * Smoke Test Runner for Goose
  *
  * Runs curated smoke tests against configured providers to verify:
  * - Basic tool execution works
@@ -41,7 +41,7 @@ function checkClineCli(): boolean {
 	}
 }
 
-// Use user's existing Cline config (already has auth configured)
+// Use user's existing Goose config (already has auth configured)
 // For CI, this would be set up by the auth step before tests run
 const CLINE_CONFIG_DIR = path.join(process.env.HOME || "", ".cline")
 const configuredAuthCache = new Set<string>()

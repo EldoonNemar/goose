@@ -680,7 +680,7 @@ describe("RemoteEnvironmentService", () => {
 				}
 				return success();
 			},
-			resolveHelperBinary: async () => "/Applications/Cline.app/sidecar",
+			resolveHelperBinary: async () => "/Applications/Goose.app/sidecar",
 			fileReadable: async () => true,
 			hashFile: async () => "0123456789abcdef",
 			reservePort: async () => 40000,
@@ -789,7 +789,7 @@ describe("RemoteEnvironmentService", () => {
 		});
 
 		await expect(service.connect(profile.id)).rejects.toThrow(
-			"unsupported in SSH: no compatible Cline CLI binary",
+			"unsupported in SSH: no compatible Goose CLI binary",
 		);
 		expect(invocations.some((invocation) => invocation.options.inputFile)).toBe(
 			false,

@@ -5,7 +5,7 @@ import type { Controller } from "../index"
 export const CLINE_PASS_PROVIDER_ID = "cline-pass"
 
 /**
- * ClinePass always uses the user's personal Cline account balance.
+ * ClinePass always uses the user's personal Goose account balance.
  *
  * The account switch is a network round-trip (plus a possible token refresh),
  * so it runs fire-and-forget: callers must not block the config update — or

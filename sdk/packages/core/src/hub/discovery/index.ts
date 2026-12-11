@@ -159,7 +159,7 @@ export type ManagedHubCompatibilityResult =
 	  };
 
 /**
- * Compatibility for a managed local Hub discovered through Cline's owner
+ * Compatibility for a managed local Hub discovered through Goose's owner
  * record. Unlike explicit endpoints, a managed Hub is code that this client
  * is responsible for keeping current, so wire compatibility alone is not
  * enough: reusing a daemon from another build would keep executing stale

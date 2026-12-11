@@ -245,7 +245,7 @@ describe("official plugin install detection", () => {
 		expect(populated.installedKeys).toEqual(["plugin:goal"]);
 	});
 
-	it("does not match portable Agent Plugins to Cline marketplace entries", () => {
+	it("does not match portable Agent Plugins to Goose marketplace entries", () => {
 		const result = listMarketplaceInstalledEntries({ entries: [GOAL_ENTRY] }, {
 			plugins: [
 				{

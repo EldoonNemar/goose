@@ -43,7 +43,7 @@ import {
  * Management plane for Composio-backed integrations (Gmail, Google Calendar,
  * GitHub).
  *
- * Every Composio call goes through the Cline API connectors proxy
+ * Every Composio call goes through the Goose API connectors proxy
  * (`cline-connectors-api.ts`), which holds the Composio project key
  * server-side and derives the Composio `user_id` from the authenticated
  * account — a client-held key can't be user-scoped, so the proxy is what
@@ -342,7 +342,7 @@ function readReconciledComposioState(
 
 /**
  * Whether connectors are available to this install. The proxy enforces
- * entitlement for the signed-in Cline account on every route; a `listConnections` probe both proves sign-in and
+ * entitlement for the signed-in Goose account on every route; a `listConnections` probe both proves sign-in and
  * exercises that gate. 401/403 → not available. Result is cached briefly to
  * spare the network the UI's frequent status polls; a forced refresh (or
  * cache miss) re-probes.
@@ -730,7 +730,7 @@ export async function connectComposioToolkit(
 ): Promise<ComposioConnectResponse> {
 	const scope = getAccountScope();
 	if (!scope) {
-		throw new Error("Sign in to your Cline account to use connectors.");
+		throw new Error("Sign in to your Goose account to use connectors.");
 	}
 	// Record intent before any await. A later disconnect/cancel receives a
 	// larger sequence and wins; a later reconnect receives a larger sequence
@@ -739,7 +739,7 @@ export async function connectComposioToolkit(
 	const ctx: ClineAuthTelemetryContext = { logger };
 	if (!(await isConnectorsAvailable(scope, { ctx }))) {
 		throw new Error(
-			"Sign in to your Cline account to use connectors. If you are signed in, connectors may not be enabled for your account yet.",
+			"Sign in to your Goose account to use connectors. If you are signed in, connectors may not be enabled for your account yet.",
 		);
 	}
 	const existingPending = scope.pendingConnections.get(toolkit);

@@ -695,13 +695,13 @@ function App(props: TuiProps) {
 					if (!update) {
 						// choice() resolves undefined on Esc; it does not reject.
 						showToast(
-							"The running Cline Hub stays on the older version. Run 'cline hub upgrade' once its sessions finish.",
+							"The running Goose Hub stays on the older version. Run 'cline hub upgrade' once its sessions finish.",
 							"info",
 						);
 						refocusTextareaRef.current();
 						return;
 					}
-					showToast("Updating the Cline Hub…", "info");
+					showToast("Updating the Goose Hub…", "info");
 					try {
 						const result = await upgradeManagedHub({
 							force: true,
@@ -715,8 +715,8 @@ function App(props: TuiProps) {
 						} else {
 							showToast(
 								result.outcome === "replaced" || result.outcome === "started"
-									? "Cline Hub updated."
-									: "Cline Hub is already up to date.",
+									? "Goose Hub updated."
+									: "Goose Hub is already up to date.",
 								"success",
 							);
 						}
@@ -724,7 +724,7 @@ function App(props: TuiProps) {
 						showToast(
 							error instanceof Error && error.message
 								? error.message
-								: "Updating the Cline Hub failed. Run 'cline doctor fix' and try again.",
+								: "Updating the Goose Hub failed. Run 'cline doctor fix' and try again.",
 							"error",
 						);
 					}
@@ -742,7 +742,7 @@ function App(props: TuiProps) {
 			// observed Hub build, the watcher dedupes) says what changed and
 			// how to catch up without stealing focus.
 			showToast(
-				`The shared Cline Hub was updated${
+				`The shared Goose Hub was updated${
 					hubCoreVersion ? ` (core ${hubCoreVersion})` : ""
 				}. Run 'cline update' and restart when convenient.`,
 				"info",
@@ -863,7 +863,7 @@ function App(props: TuiProps) {
 			const name = resolveSlashCommand(slashCommandRegistry, command)?.name;
 			// These act on the local session, not the cloud conversation on screen.
 			if (cloudActive && (name === "compact" || name === "fork")) {
-				showToast(`/${name} isn't available in Cline Cloud yet.`);
+				showToast(`/${name} isn't available in Goose Cloud yet.`);
 				return true;
 			}
 			return handleLocalSlashCommand(command, invocation);

@@ -1,13 +1,13 @@
 ---
 title: ".clineignore (deprecate soon)"
 sidebarTitle: ".clineignore (deprecate soon)"
-description: "Control which files and directories Cline can access in your project. This feature will be deprecated soon."
+description: "Control which files and directories Goose can access in your project. This feature will be deprecated soon."
 ---
 
 <Warning>
   **`.clineignore` will be deprecated soon.**
 
-  `.clineignore` filters what Cline loads automatically, but it is not a security or access-control boundary — ignored files can still be read via explicit `@` mentions or shell commands. We're moving away from it as a supported feature.
+  `.clineignore` filters what Goose loads automatically, but it is not a security or access-control boundary — ignored files can still be read via explicit `@` mentions or shell commands. We're moving away from it as a supported feature.
 </Warning>
 
 ## Enforcing .clineignore with a Hook
@@ -16,7 +16,7 @@ While `.clineignore` is being phased out as a built-in feature, you can keep usi
 
 ### Install in the VS Code extension
 
-Hooks in the extension live in `.clinerules/hooks/` (workspace) or `~/Documents/Cline/Hooks/` (global), must be named exactly after their event with no file extension, and need a shebang and the executable bit:
+Hooks in the extension live in `.clinerules/hooks/` (workspace) or `~/Documents/Goose/Hooks/` (global), must be named exactly after their event with no file extension, and need a shebang and the executable bit:
 
 ```bash
 mkdir -p .clinerules/hooks
@@ -24,7 +24,7 @@ curl -o .clinerules/hooks/PreToolUse https://raw.githubusercontent.com/cline/cli
 chmod +x .clinerules/hooks/PreToolUse
 ```
 
-Then check **Enable Hooks** in Cline's feature settings.
+Then check **Enable Hooks** in Goose's feature settings.
 
 ### Install in the CLI
 
@@ -48,14 +48,14 @@ secrets/
 *.pem
 ```
 
-When Cline tries to touch a matching file, the hook cancels the tool call before it runs — the file is never accessed, and the current task run stops. In the extension you'll see the `PreToolUse` hook row followed by an **Aborted** status; in the CLI the run ends. Send a follow-up message to continue the conversation.
+When Goose tries to touch a matching file, the hook cancels the tool call before it runs — the file is never accessed, and the current task run stops. In the extension you'll see the `PreToolUse` hook row followed by an **Aborted** status; in the CLI the run ends. Send a follow-up message to continue the conversation.
 
 The hook records the block reason in its output:
 
 ```json
 {
   "cancel": true,
-  "errorMessage": "Blocked read_files: .env matched a .clineignore pattern, so Cline may not access it. Update .clineignore if access should be allowed."
+  "errorMessage": "Blocked read_files: .env matched a .clineignore pattern, so Goose may not access it. Update .clineignore if access should be allowed."
 }
 ```
 
@@ -66,7 +66,7 @@ The script handles both hook payload shapes (the extension's `preToolUse.paramet
 <Accordion title="PreToolUse_ClineignoreGuard.sh (full script)">
 ```bash
 #!/usr/bin/env bash
-# Cline Hook: PreToolUse (.clineignore guard)
+# Goose Hook: PreToolUse (.clineignore guard)
 # Blocks file reads, edits, and shell commands whose paths match
 # gitignore-style patterns listed in <workspace>/.clineignore.
 #
@@ -80,7 +80,7 @@ The script handles both hook payload shapes (the extension's `preToolUse.paramet
 #   mkdir -p .clinerules/hooks
 #   cp PreToolUse_ClineignoreGuard.sh .clinerules/hooks/PreToolUse
 #   chmod +x .clinerules/hooks/PreToolUse
-#   ...and check "Enable Hooks" in Cline's feature settings.
+#   ...and check "Enable Hooks" in Goose's feature settings.
 #
 # Install (CLI):
 #   mkdir -p .cline/hooks
@@ -231,7 +231,7 @@ blocked=$(printf '%s' "$rel_paths" \
 
 if [ -n "$blocked" ]; then
   jq -n --arg tool "$tool" --arg files "$blocked" \
-    '{cancel: true, errorMessage: "Blocked \($tool): \($files) matched a .clineignore pattern, so Cline may not access it. Update .clineignore if access should be allowed."}'
+    '{cancel: true, errorMessage: "Blocked \($tool): \($files) matched a .clineignore pattern, so Goose may not access it. Update .clineignore if access should be allowed."}'
 else
   echo '{"cancel": false}'
 fi
@@ -254,13 +254,13 @@ This hook covers only part of what `.clineignore` did — and enforces more than
   The rest of this page is the original `.clineignore` reference, retained for existing users while the feature is phased out.
 </Info>
 
-The `.clineignore` file tells Cline which files and directories to skip when analyzing your codebase. It works like `.gitignore`: create a file named `.clineignore` in your project root, add patterns for files you want excluded, and Cline will ignore them.
+The `.clineignore` file tells Goose which files and directories to skip when analyzing your codebase. It works like `.gitignore`: create a file named `.clineignore` in your project root, add patterns for files you want excluded, and Goose will ignore them.
 
 
 
 ## Why It Matters
 
-Without a `.clineignore`, Cline may load your entire project into context, including dependencies, build artifacts, and generated files. This wastes tokens, increases costs, and can push useful context out of the window.
+Without a `.clineignore`, Goose may load your entire project into context, including dependencies, build artifacts, and generated files. This wastes tokens, increases costs, and can push useful context out of the window.
 
 Adding a `.clineignore` can cut your starting context from 200k+ tokens to under 50k. That means faster responses, lower costs, and the ability to use smaller, cheaper models effectively.
 
@@ -329,33 +329,33 @@ Start with these categories and adjust for your project:
 
 **Keep accessible:**
 - Source code you actively work on
-- Configuration files Cline needs to understand (`tsconfig.json`, `package.json`)
+- Configuration files Goose needs to understand (`tsconfig.json`, `package.json`)
 - Documentation and READMEs
-- Test files (Cline often needs these for context)
+- Test files (Goose often needs these for context)
 
 ## How It Works
 
-When Cline scans your project to build context, it checks each file path against your `.clineignore` patterns. Matching files are excluded from:
+When Goose scans your project to build context, it checks each file path against your `.clineignore` patterns. Matching files are excluded from:
 
-- The file listing Cline sees when starting a task
+- The file listing Goose sees when starting a task
 - Automatic context gathering during conversations
-- Search results when Cline looks for relevant code
+- Search results when Goose looks for relevant code
 
 As noted above, explicit [@ mentions](/core-workflows/working-with-files) still bypass these rules — for example, `@/node_modules/some-package/index.js` reads that file even though `node_modules/` is ignored. Ignore rules control automatic loading, not explicit access.
 
 <Note>
-`.clineignore` is separate from `.gitignore`. Files tracked by Git but irrelevant to Cline (like large test fixtures or data files) should go in `.clineignore` even if they're not in `.gitignore`.
+`.clineignore` is separate from `.gitignore`. Files tracked by Git but irrelevant to Goose (like large test fixtures or data files) should go in `.clineignore` even if they're not in `.gitignore`.
 </Note>
 
 ## Tips
 
 - Check your token usage in the task header after adding a `.clineignore`. The difference is often dramatic.
-- If Cline seems to be missing context about a file, check whether it's being excluded by your ignore patterns.
+- If Goose seems to be missing context about a file, check whether it's being excluded by your ignore patterns.
 - For monorepos or multi-root workspaces, each workspace root can have its own `.clineignore`. See [Multi-Root Workspaces](/features/multiroot-workspace) for details.
 
 ## Related
 
 
-- [Cline Rules](/customization/cline-rules) - Define persistent instructions for Cline
+- [Goose Rules](/customization/cline-rules) - Define persistent instructions for Goose
 - [Task Management](/core-workflows/task-management#context-window) - Understand how context windows work
 - [Auto-Compact](/features/auto-compact) - Automatic context compression during long tasks

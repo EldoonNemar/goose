@@ -4,7 +4,7 @@ sidebarTitle: "Agent Teams"
 description: "Coordinate multiple agents working together on complex tasks from the CLI."
 ---
 <Warning>
-  This feature currently only applies to Cline SDK, CLI, and Kanban. This feature is not applicable on VSCode and JetBrains Extension for now.
+  This feature currently only applies to Goose SDK, CLI, and Kanban. This feature is not applicable on VSCode and JetBrains Extension for now.
 </Warning>
 
 
@@ -18,7 +18,7 @@ Start your prompt with `/team`, in an interactive session or on the command line
 cline "/team Plan and implement user authentication with tests"
 ```
 
-The coordinator gets tools to add teammates, hand them tasks and collect their results. Without `/team`, Cline can still form a team when it decides a task needs one.
+The coordinator gets tools to add teammates, hand them tasks and collect their results. Without `/team`, Goose can still form a team when it decides a task needs one.
 
 ## Resuming Team Work
 
@@ -32,7 +32,7 @@ The session opens with its team, and you can tell the coordinator what to do nex
 
 ## Team State
 
-Each team has a task board, a mailbox for messages between agents, and a mission log. Cline keeps them in `~/.cline/data/db/teams.db`.
+Each team has a task board, a mailbox for messages between agents, and a mission log. Goose keeps them in `~/.cline/data/db/teams.db`.
 
 ## Turning Teams Off
 
