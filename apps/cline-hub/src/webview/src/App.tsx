@@ -433,8 +433,8 @@ function Shell({
 				>
 					<img
 						alt=""
-						className="size-6 shrink-0 dark:invert"
-						src="/cline-logo-filled.svg"
+						className="size-6 shrink-0"
+						src="/goose-logo-filled.svg"
 					/>
 					<span className="truncate">Goose Hub</span>
 				</button>

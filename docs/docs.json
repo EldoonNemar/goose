@@ -9,13 +9,13 @@
 		"dark": "#000000"
 	},
 	"logo": {
-		"light": "/assets/cline-wordmark-black.svg",
-		"dark": "/assets/cline-wordmark-white.svg",
+		"light": "/assets/goose-wordmark-black.svg",
+		"dark": "/assets/goose-wordmark-white.svg",
 		"href": "https://cline.bot/"
 	},
 	"favicon": {
-		"light": "/assets/cline-icon-dark.svg",
-		"dark": "/assets/cline-icon-white.svg"
+		"light": "/assets/goose-icon-dark.svg",
+		"dark": "/assets/goose-icon-white.svg"
 	},
 	"background": {
 		"color": {
