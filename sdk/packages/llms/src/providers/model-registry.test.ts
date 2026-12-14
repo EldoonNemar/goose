@@ -1,7 +1,9 @@
 import { afterEach, describe, expect, it } from "vitest";
 import {
+	getMergedModelsForProviderSync,
 	getModelOverridesForProvider,
 	getModelsForProvider,
+	MODEL_COLLECTIONS_BY_PROVIDER_ID,
 	registerModel,
 	registerProvider,
 	resetRegistry,
@@ -86,5 +88,40 @@ describe("getModelsForProvider", () => {
 				name: "Custom Claude",
 			},
 		});
+	});
+});
+
+describe("getMergedModelsForProviderSync", () => {
+	it("surfaces runtime-registered models for a built-in provider", () => {
+		registerModel("openai-compatible", "flashnext", {
+			id: "flashnext",
+			name: "flashnext",
+			contextWindow: 200000,
+		});
+
+		// The raw collection intentionally omits runtime overrides, so it is not
+		// a safe source for effective model metadata.
+		expect(
+			MODEL_COLLECTIONS_BY_PROVIDER_ID["openai-compatible"]?.models["flashnext"],
+		).toBeUndefined();
+		expect(
+			getMergedModelsForProviderSync("openai-compatible")?.["flashnext"],
+		).toMatchObject({ id: "flashnext", contextWindow: 200000 });
+	});
+
+	it("keeps bundled models and lets runtime overrides win", () => {
+		registerModel("openai-compatible", "gpt-4o", {
+			id: "gpt-4o",
+			name: "GPT-4o (custom)",
+			contextWindow: 32000,
+		});
+
+		expect(getMergedModelsForProviderSync("openai-compatible")?.["gpt-4o"]).toMatchObject(
+			{ name: "GPT-4o (custom)", contextWindow: 32000 },
+		);
+	});
+
+	it("returns undefined for an unknown provider", () => {
+		expect(getMergedModelsForProviderSync("unknown-provider")).toBeUndefined();
 	});
 });

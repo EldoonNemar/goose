@@ -22,6 +22,7 @@ export {
 	GENERATED_CLINE_RECOMMENDED_MODELS,
 	getAllProviders,
 	getGeneratedModelsForProvider,
+	getMergedModelsForProviderSync,
 	getModelOverridesForProvider,
 	getModelsForProvider,
 	getProvider,

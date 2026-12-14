@@ -1,8 +1,8 @@
 import {
 	createGateway,
 	createHandlerAsync,
+	getMergedModelsForProviderSync,
 	hasRegisteredHandler,
-	MODEL_COLLECTIONS_BY_PROVIDER_ID,
 	normalizeProviderId,
 	resolveGatewayProviderRegistrationSync,
 	toGatewayModelCapabilities,
@@ -104,10 +104,14 @@ export function resolveKnownModelsFromConfig(
 	config: AgentConfig,
 ): Record<string, ModelInfo> | undefined {
 	const pc = config.providerConfig as ProviderConfig | undefined;
+	// Read through the merged catalog rather than the raw collection so that
+	// per-model metadata declared in `models.json`—above all the context
+	// window—reaches the gateway. Without it the compaction budget stays
+	// unknown and proactive compaction silently disables itself for local models.
 	const knownModels = pc?.knownModels
 		? pc.knownModels
 		: (config.knownModels ??
-			MODEL_COLLECTIONS_BY_PROVIDER_ID[config.providerId]?.models ??
+			getMergedModelsForProviderSync(config.providerId) ??
 			undefined);
 	// Caller-configured limits are authoritative for the selected model —
 	// surface them to the gateway so the resolved model definition carries

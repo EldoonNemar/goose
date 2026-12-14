@@ -91,6 +91,29 @@ export async function getModelsForProvider(
 }
 
 /**
+ * Synchronous merged view of a provider's models: the bundled (or custom
+ * provider) collection plus any overrides registered at runtime through
+ * `registerModel` — for example the per-model metadata in `models.json`.
+ *
+ * `MODEL_COLLECTIONS_BY_PROVIDER_ID` deliberately exposes the untouched
+ * collection, so user-declared context windows are invisible through it.
+ * Callers that need the effective model metadata must merge here.
+ */
+export function getMergedModelsForProviderSync(
+	providerId: string,
+): Record<string, ModelInfo> | undefined {
+	const collection = getProviderFromCache(providerId);
+	const customModels = CUSTOM_MODELS.get(providerId);
+	if (!collection && !customModels) {
+		return undefined;
+	}
+	const builtInModels = collection?.models ?? {};
+	return customModels
+		? { ...builtInModels, ...Object.fromEntries(customModels) }
+		: builtInModels;
+}
+
+/**
  * Returns only models explicitly registered at runtime, excluding the bundled
  * provider collection. These overrides must remain highest-precedence when a
  * caller merges the registry with a freshly fetched catalog.

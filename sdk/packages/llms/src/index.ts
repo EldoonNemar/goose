@@ -28,6 +28,7 @@ export {
 	getAllProviders,
 	getGeneratedModelsForProvider,
 	getGeneratedProviderModels,
+	getMergedModelsForProviderSync,
 	getModelOverridesForProvider,
 	getModelsForProvider,
 	getProvider,

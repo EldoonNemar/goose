@@ -20,6 +20,9 @@ vi.mock("@cline/llms", async (importOriginal) => {
 	return {
 		createGateway: gatewayMock.createGateway,
 		MODEL_COLLECTIONS_BY_PROVIDER_ID: {},
+		// Model-metadata resolution is behaviour under test below, so use the
+		// real merged-catalog lookup rather than a stub.
+		getMergedModelsForProviderSync: original.getMergedModelsForProviderSync,
 		hasRegisteredHandler: gatewayMock.hasRegisteredHandler,
 		createHandlerAsync: gatewayMock.createHandlerAsync,
 		normalizeProviderId: (id: string) => id,
@@ -533,16 +536,16 @@ describe("createAgentModelFromConfig", () => {
 			undefined,
 		);
 
-		expect(gatewayMock.createGateway).toHaveBeenLastCalledWith(
-			expect.objectContaining({
-				providerConfigs: [
-					expect.objectContaining({
-						providerId: "ollama",
-						models: undefined,
-					}),
-				],
-			}),
-		);
+		const gatewayConfig = (
+			gatewayMock.createGateway.mock.calls as unknown as Array<
+				[{ providerConfigs: Array<{ models?: Array<Record<string, unknown>> }> }]
+			>
+		).at(-1)?.[0];
+		const models = gatewayConfig?.providerConfigs[0]?.models ?? [];
+
+		// The provider catalog still supplies model definitions, but none of them
+		// may inherit the limits from a modelInfo that names a different model.
+		expect(models.some((model) => model.contextWindow === 500000)).toBe(false);
 	});
 
 	it("forwards SAP AI Core settings as gateway provider options", async () => {
@@ -790,6 +793,50 @@ describe("createAgentModelFromConfig", () => {
 			expect(typeof registration.createProvider).toBe("function");
 		} finally {
 			llms.unregisterProvider("seloratest");
+		}
+	});
+
+	it("applies a models.json context window to a model registered under a builtin provider", async () => {
+		const { createAgentModelFromConfig } = await import("./handler-factory");
+		const llms =
+			await vi.importActual<typeof import("@cline/llms")>("@cline/llms");
+
+		// What models.json declares for a builtin provider id such as
+		// `openai-compatible`: a per-model entry only, no provider collection.
+		llms.registerModel("openai-compatible", "flashnext", {
+			id: "flashnext",
+			name: "flashnext",
+			contextWindow: 200000,
+		});
+
+		try {
+			createAgentModelFromConfig(
+				{
+					providerId: "openai-compatible",
+					modelId: "flashnext",
+					apiKey: "key",
+					baseUrl: "http://192.168.1.58:8000/v1",
+					systemPrompt: "",
+					tools: [],
+				},
+				undefined,
+			);
+
+			const gatewayConfig = (
+				gatewayMock.createGateway.mock.calls as unknown as Array<
+					[{ providerConfigs: Array<{ models?: Array<Record<string, unknown>> }> }]
+				>
+			).at(-1)?.[0];
+			const models = gatewayConfig?.providerConfigs[0]?.models ?? [];
+
+			// Without the declared window the compaction budget stays unknown and
+			// proactive compaction disables itself, so the run only stops when the
+			// server rejects an oversized prompt.
+			expect(models.find((model) => model.id === "flashnext")).toMatchObject({
+				contextWindow: 200000,
+			});
+		} finally {
+			llms.unregisterModel("openai-compatible", "flashnext");
 		}
 	});
 
