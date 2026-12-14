@@ -96,3 +96,6 @@ apps/examples/desktop-app/webview/.next
 # Next.js generated type shim (churns between dev and build)
 apps/examples/desktop-app/webview/next-env.d.ts
 apps/examples/desktop-app/.cursor/settings.json
+
+# Local Roblox Studio integration app; not shipped as a builtin, kept untracked.
+apps/roblox-studio/
