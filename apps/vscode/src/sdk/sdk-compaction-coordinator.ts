@@ -30,6 +30,7 @@ import type { ClineCompactionInfo, ClineMessage } from "@shared/ExtensionMessage
 import type { Mode } from "@shared/storage/types"
 import type { StateManager } from "@/core/storage/StateManager"
 import { Logger } from "@/shared/services/Logger"
+import { assertClineProviderAvailable, ClineProviderRemovedError } from "./cline-provider-gate"
 import { buildCompactionMessage, parseCompactionNoticeMetadata } from "./message-translator"
 import { compactSessionMessages } from "./sdk-compaction"
 import type { SdkMessageCoordinator } from "./sdk-message-coordinator"
@@ -137,7 +138,10 @@ export class SdkCompactionCoordinator {
 			await this.compactDisplayedTask(displayedTaskId)
 		} catch (error) {
 			Logger.error("[SdkController] compactTask failed:", error)
-			this.emitInfo(COMPACTION_FAILURE_MESSAGE, displayedTaskId)
+			this.emitInfo(
+				error instanceof ClineProviderRemovedError ? error.message : COMPACTION_FAILURE_MESSAGE,
+				displayedTaskId,
+			)
 			await this.options.postStateToWebview()
 		} finally {
 			this.compactInFlight = false
@@ -264,6 +268,8 @@ export class SdkCompactionCoordinator {
 			}
 
 			const resumeStart = await prepareTaskResumeStartInput(this.options, taskId)
+			// This path starts its own host, bypassing startNewSession.
+			assertClineProviderAvailable(resumeStart.config.providerId)
 			if (this.options.sessions.getActiveSession() || this.options.getDisplayedTaskId() !== taskId) {
 				Logger.log(`[SdkController] compactTask: Target changed before resuming ${taskId}; cancelling`)
 				return
