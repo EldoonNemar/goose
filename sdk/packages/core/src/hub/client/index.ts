@@ -1,6 +1,7 @@
 import {
 	createSessionId,
 	ensureLoopbackProxyBypass,
+	HUB_MAX_COMMAND_FRAME_BYTES,
 	type HubClientRegistration,
 	type HubCommandEnvelope,
 	type HubEventEnvelope,
@@ -253,7 +254,8 @@ export type HubTransportErrorCode =
 	| "hub_connect_timeout"
 	| "hub_connect_failed"
 	| "hub_connection_closed"
-	| "hub_connection_not_open";
+	| "hub_connection_not_open"
+	| "hub_payload_too_large";
 
 export class HubTransportError extends Error {
 	constructor(
@@ -269,7 +271,11 @@ export class HubTransportError extends Error {
 export function isHubReconnectableTransportError(
 	error: unknown,
 ): error is HubTransportError {
-	return error instanceof HubTransportError;
+	// A frame above the Hub's inbound limit fails identically on every attempt, so
+	// recovery must not recycle the daemon (and its running sessions) over it.
+	return (
+		error instanceof HubTransportError && error.code !== "hub_payload_too_large"
+	);
 }
 
 export class HubCommandError extends Error {
@@ -990,7 +996,18 @@ export class NodeHubClient {
 			}
 			throw this.lastCloseError;
 		}
-		this.socket.send(JSON.stringify(frame));
+		const text = JSON.stringify(frame);
+		const bytes = Buffer.byteLength(text, "utf8");
+		if (bytes > HUB_MAX_COMMAND_FRAME_BYTES) {
+			// Failing here is deterministic and keeps the socket alive; sending it
+			// would make the daemon drop the whole connection mid-command.
+			throw new HubTransportError(
+				"hub_payload_too_large",
+				`Hub command ${frame.kind === "command" ? frame.envelope.command : frame.kind} is ${bytes} bytes, above the ${HUB_MAX_COMMAND_FRAME_BYTES} byte frame limit. Split the payload with session.upload.*.`,
+				{ closeReason: "payload_too_large" },
+			);
+		}
+		this.socket.send(text);
 	}
 
 	private sendSubscriptionFrame(
