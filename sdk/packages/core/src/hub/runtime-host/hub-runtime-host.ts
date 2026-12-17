@@ -20,6 +20,7 @@ import {
 	HUB_COMPACTION_CAPABILITY,
 	HUB_CUSTOM_TOOL_CAPABILITY_PREFIX,
 	HUB_HOOK_CAPABILITY_PREFIX,
+	HUB_INITIAL_MESSAGES_UPLOAD_KEY,
 	HUB_MISTAKE_LIMIT_CAPABILITY,
 	HUB_TOOL_EXECUTOR_CAPABILITY_PREFIX,
 	HUB_USER_INSTRUCTIONS_SNAPSHOT_CAPABILITY,
@@ -90,6 +91,7 @@ import {
 	NodeHubClient,
 	restartLocalHubIfIdleAfterStartupTimeout,
 } from "../client";
+import { uploadInitialMessages } from "../client/initial-messages-upload";
 import { createHubPluginCommandsApi } from "../client/plugin-commands";
 
 function toJsonRecord(
@@ -876,8 +878,16 @@ export class HubRuntimeHost implements RuntimeHost {
 		);
 		const plannedSessionId =
 			input.config.sessionId?.trim() || createSessionId();
-		const sendCreateCommand = () =>
-			this.client.command("session.create", {
+		const sendCreateCommand = async () => {
+			// A resumed transcript can be far larger than the hub's inbound frame
+			// limit, in which case it travels through session.upload.* and this
+			// command carries only the upload id.
+			const transcriptUpload = await uploadInitialMessages(
+				this.client,
+				plannedSessionId,
+				input.initialMessages,
+			);
+			return this.client.command("session.create", {
 				workspaceRoot: input.config.workspaceRoot?.trim() || input.config.cwd,
 				cwd: input.config.cwd,
 				sessionConfig: toJsonRecord(
@@ -902,11 +912,14 @@ export class HubRuntimeHost implements RuntimeHost {
 							plugins: toJsonRecord(input.plugins as Record<string, unknown>),
 						}
 					: {}),
-				initialMessages: input.initialMessages,
+				...(transcriptUpload
+					? { [HUB_INITIAL_MESSAGES_UPLOAD_KEY]: transcriptUpload.uploadId }
+					: { initialMessages: input.initialMessages }),
 				...(input.initialCompactionState
 					? { initialCompactionState: input.initialCompactionState }
 					: {}),
 			});
+		};
 		this.registerPlannedSession(
 			plannedSessionId,
 			capabilities,

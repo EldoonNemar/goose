@@ -774,6 +774,9 @@ export type HubCommandName =
 	| "session.mcp_apps.call_tool"
 	| "session.compaction.get"
 	| "session.compaction.update"
+	| "session.upload.open"
+	| "session.upload.chunk"
+	| "session.upload.commit"
 	| "session.pending_prompts"
 	| "session.steer_first_pending_prompt"
 	| "session.update_pending_prompt"
@@ -843,6 +846,43 @@ export type HubCommandName =
 
 export const HUB_DEFAULT_COMMAND_TIMEOUT_MS = 30_000;
 export const HUB_COMMAND_SLOW_LOG_MS = 5_000;
+
+/**
+ * The packaged hub daemon is a Bun-compiled binary, and Bun 1.4.2 aborts any
+ * inbound WebSocket message above 16 MiB with `Received too big message` while
+ * ignoring the `ws` server's `maxPayload` option. Every frame must therefore
+ * stay comfortably below this ceiling; oversized payloads are split with the
+ * `session.upload.*` commands instead of being sent whole.
+ */
+export const HUB_INBOUND_MESSAGE_LIMIT_BYTES = 16 * 1024 * 1024;
+
+/**
+ * Largest serialized command frame a client may hand to the socket. The headroom
+ * below `HUB_INBOUND_MESSAGE_LIMIT_BYTES` covers the envelope and JSON escaping,
+ * and keeps the guard firing before the daemon drops the whole connection.
+ */
+export const HUB_MAX_COMMAND_FRAME_BYTES = 15 * 1024 * 1024;
+
+/**
+ * Raw JSON text carried by one `session.upload.chunk`. JSON escaping can roughly
+ * double this on transcript-heavy text, so the resulting frame stays far below
+ * `HUB_MAX_COMMAND_FRAME_BYTES`.
+ */
+export const HUB_UPLOAD_CHUNK_BYTES = 2 * 1024 * 1024;
+
+/**
+ * Serialized transcript size at which a client switches from a single
+ * `session.create` frame to the chunked upload path. It sits below
+ * `HUB_MAX_COMMAND_FRAME_BYTES` so the envelope and session config can ride along
+ * without ever reaching the guard.
+ */
+export const HUB_UPLOAD_TRIGGER_BYTES = 8 * 1024 * 1024;
+
+/** Largest transcript the Hub will buffer through the upload path. */
+export const HUB_UPLOAD_MAX_BYTES = 512 * 1024 * 1024;
+
+/** Payload key that replaces `initialMessages` once a transcript has been uploaded. */
+export const HUB_INITIAL_MESSAGES_UPLOAD_KEY = "initialMessagesUploadId";
 
 export function getDefaultHubCommandTimeoutMs(
 	command: HubCommandName,

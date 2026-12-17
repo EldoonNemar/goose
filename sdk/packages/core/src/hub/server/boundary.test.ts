@@ -2,6 +2,7 @@ import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { AgentToolContext, HubEventEnvelope } from "@cline/shared";
+import { HUB_INITIAL_MESSAGES_UPLOAD_KEY } from "@cline/shared";
 import { describe, expect, it, vi } from "vitest";
 import {
 	SessionNotFoundError,
@@ -180,6 +181,72 @@ describe("HubServerTransport boundaries", () => {
 				}),
 			);
 			expect(readSessionMessages).not.toHaveBeenCalled();
+		} finally {
+			await transport.stop();
+		}
+	});
+
+	it("creates a session from a transcript staged through session.upload.*", async () => {
+		const messages = [
+			{ role: "user", content: "héllo 🌍" },
+			{ role: "assistant", content: "ok" },
+		];
+		const transcript = JSON.stringify(messages);
+		const startSession = vi.fn().mockResolvedValue({ sessionId: "session-1" });
+		const transport = createTransport({
+			sessionHost: {
+				startSession,
+				readSessionMessages: vi.fn(),
+			},
+		});
+		const uploadCommand = (command: string, payload: Record<string, unknown>) =>
+			transport.handleCommand({
+				version: "v1",
+				command,
+				clientId: "upload-client",
+				sessionId: "session-1",
+				payload,
+			} as never);
+		try {
+			const opened = await uploadCommand("session.upload.open", {
+				sessionId: "session-1",
+				totalBytes: Buffer.byteLength(transcript, "utf8"),
+			});
+			expect(opened.ok).toBe(true);
+			const uploadId = opened.payload?.[HUB_INITIAL_MESSAGES_UPLOAD_KEY];
+			expect(typeof uploadId).toBe("string");
+
+			expect(
+				await uploadCommand("session.upload.chunk", {
+					[HUB_INITIAL_MESSAGES_UPLOAD_KEY]: uploadId,
+					seq: 0,
+					chunk: transcript,
+				}),
+			).toMatchObject({ ok: true });
+			expect(
+				await uploadCommand("session.upload.commit", {
+					[HUB_INITIAL_MESSAGES_UPLOAD_KEY]: uploadId,
+				}),
+			).toMatchObject({ ok: true });
+
+			const create = {
+				sessionConfig: { sessionId: "session-1" },
+				[HUB_INITIAL_MESSAGES_UPLOAD_KEY]: uploadId,
+			};
+			const reply = await uploadCommand("session.create", create);
+			expect(reply.ok).toBe(true);
+			// The reassembled transcript reaches the runtime exactly as if it had
+			// fitted inside the session.create frame.
+			expect(startSession).toHaveBeenCalledWith(
+				expect.objectContaining({ initialMessages: messages }),
+			);
+
+			// A staged transcript is consumed once, so a replayed create cannot
+			// resurrect the session from a stale upload id.
+			const replay = await uploadCommand("session.create", create);
+			expect(replay.ok).toBe(false);
+			expect(replay.error?.code).toBe("upload_not_found");
+			expect(startSession).toHaveBeenCalledTimes(1);
 		} finally {
 			await transport.stop();
 		}

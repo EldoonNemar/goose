@@ -1,3 +1,4 @@
+import { HUB_MAX_COMMAND_FRAME_BYTES } from "@cline/shared";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import corePackage from "../../../package.json";
 import {
@@ -93,6 +94,7 @@ class FakeWebSocket {
 	static instances: FakeWebSocket[] = [];
 
 	public readyState = 0;
+	readonly sent: string[] = [];
 	private readonly listeners = new Map<string, Set<GenericListener>>();
 
 	constructor(_url: string) {
@@ -106,6 +108,7 @@ class FakeWebSocket {
 	}
 
 	send(data: string): void {
+		this.sent.push(data);
 		const frame = JSON.parse(data) as {
 			kind?: string;
 			envelope?: { requestId?: string; command?: string };
@@ -444,6 +447,32 @@ describe("NodeHubClient", () => {
 			await expectation;
 		});
 
+		it("rejects a command frame above the hub inbound limit without dropping the socket", async () => {
+			const client = new NodeHubClient({ url: "ws://127.0.0.1:25463/hub" });
+			const connecting = client.connect();
+			const socket = FakeWebSocket.instances[0];
+			if (!socket) throw new Error("expected fake websocket instance");
+			socket.open();
+			await connecting;
+
+			await expect(
+				client.command("session.create", {
+					config: {},
+					initialMessages: ["x".repeat(HUB_MAX_COMMAND_FRAME_BYTES + 1)],
+				}),
+			).rejects.toMatchObject({
+				name: "HubTransportError",
+				code: "hub_payload_too_large",
+			});
+			// The oversized frame never reaches the wire, so the daemon cannot drop
+			// the connection (and every session on it) mid-command.
+			expect(
+				socket.sent.some((frame) => frame.includes("session.create")),
+			).toBe(false);
+			expect(socket.readyState).toBe(1);
+			client.close();
+		});
+
 		it("bounds an unanswered MCP catalog read while allowing queued mutations to wait", async () => {
 			const client = new NodeHubClient({ url: "ws://127.0.0.1:25463/hub" });
 			const connecting = client.connect();
@@ -610,6 +639,13 @@ describe("NodeHubClient", () => {
 			),
 		).toBe(true);
 		expect(isHubReconnectableTransportError(new Error("closed"))).toBe(false);
+		// An oversized frame fails identically on every retry, so recycling the
+		// hub daemon would only destroy the sessions running on it.
+		expect(
+			isHubReconnectableTransportError(
+				new HubTransportError("hub_payload_too_large", "too big"),
+			),
+		).toBe(false);
 	});
 
 	it.each([

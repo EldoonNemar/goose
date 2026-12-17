@@ -15,6 +15,7 @@ import {
 	captureSdkError,
 	createSessionId,
 	HUB_CLIENT_TOOL_APPROVAL_CAPABILITY,
+	HUB_INITIAL_MESSAGES_UPLOAD_KEY,
 } from "@cline/shared";
 import { isChatWorkspacePath } from "@cline/shared/storage";
 import { CronService } from "../../cron/service/cron-service";
@@ -113,10 +114,10 @@ import {
 	handleSessionDetach,
 	handleSessionGet,
 	handleSessionList,
+	handleSessionMergePendingPrompts,
 	handleSessionMessages,
 	handleSessionPendingPrompts,
 	handleSessionRemovePendingPrompt,
-	handleSessionMergePendingPrompts,
 	handleSessionRestore,
 	handleSessionResume,
 	handleSessionSearch,
@@ -131,6 +132,10 @@ import { eventNameForScheduleCommand } from "./hub-schedule-events";
 import { logHubBoundaryError, logHubMessage } from "./hub-server-logging";
 import type { HubWebSocketServerOptions } from "./hub-server-options";
 import type { HubSessionState } from "./hub-session-records";
+import {
+	InitialMessagesUploadError,
+	InitialMessagesUploadPool,
+} from "./initial-messages-transfer";
 import type { NativeHubTransport } from "./native-transport";
 import {
 	HubAgendaTaskCommandService,
@@ -831,6 +836,56 @@ export class HubServerTransport implements NativeHubTransport {
 		return owner;
 	}
 
+	/**
+	 * Transcripts staged by `session.upload.*`, keyed by the same per-connection
+	 * owner used for OAuth so an upload can only be consumed by the connection
+	 * that sent it.
+	 */
+	private readonly initialMessagesUploads = new InitialMessagesUploadPool();
+
+	private handleInitialMessagesUpload(
+		envelope: HubCommandEnvelope,
+		owner: string,
+	): HubReplyEnvelope {
+		try {
+			if (envelope.command === "session.upload.open") {
+				return this.initialMessagesUploads.open(owner, envelope);
+			}
+			if (envelope.command === "session.upload.chunk") {
+				return this.initialMessagesUploads.chunk(owner, envelope);
+			}
+			return this.initialMessagesUploads.commit(owner, envelope);
+		} catch (error) {
+			if (error instanceof InitialMessagesUploadError) {
+				return errorReply(envelope, error.code, error.message);
+			}
+			throw error;
+		}
+	}
+
+	private applyInitialMessagesUpload(
+		envelope: HubCommandEnvelope,
+		owner: string,
+	): { envelope: HubCommandEnvelope } | { reply: HubReplyEnvelope } {
+		const uploadId = envelope.payload?.[HUB_INITIAL_MESSAGES_UPLOAD_KEY];
+		if (uploadId === undefined) return { envelope };
+		try {
+			return {
+				envelope: {
+					...envelope,
+					payload: {
+						...envelope.payload,
+						initialMessages: this.initialMessagesUploads.take(owner, uploadId),
+						[HUB_INITIAL_MESSAGES_UPLOAD_KEY]: undefined,
+					},
+				},
+			};
+		} catch (error) {
+			if (!(error instanceof InitialMessagesUploadError)) throw error;
+			return { reply: errorReply(envelope, error.code, error.message) };
+		}
+	}
+
 	async handleCommand(
 		envelope: HubCommandEnvelope,
 		authority?: HubConnectionAuthority | null,
@@ -1024,6 +1079,7 @@ export class HubServerTransport implements NativeHubTransport {
 			}
 			case "client.unregister": {
 				this.mcpManagement.oauth.cancelOwner(oauthOwner);
+				this.initialMessagesUploads.close(oauthOwner);
 				const reply = handleClientUnregister(this.ctx, envelope, (clientId) => {
 					this.listeners.delete(clientId);
 					this.detachClientFromSessions(clientId);
@@ -1033,13 +1089,22 @@ export class HubServerTransport implements NativeHubTransport {
 			}
 			case "client.list":
 				return handleClientList(this.ctx, envelope);
-			case "session.create":
+			case "session.upload.open":
+			case "session.upload.chunk":
+			case "session.upload.commit":
+				return this.handleInitialMessagesUpload(envelope, oauthOwner);
+			case "session.create": {
+				// A transcript too large for one command frame arrives through
+				// session.upload.*; splice it back in before the create runs.
+				const prepared = this.applyInitialMessagesUpload(envelope, oauthOwner);
+				if ("reply" in prepared) return prepared.reply;
 				return await handleSessionCreate(
 					this.ctx,
-					envelope,
+					prepared.envelope,
 					(request: ToolApprovalRequest) =>
 						requestToolApprovalHandler(this.ctx, request),
 				);
+			}
 			case "session.resume":
 				return await handleSessionResume(
 					this.ctx,

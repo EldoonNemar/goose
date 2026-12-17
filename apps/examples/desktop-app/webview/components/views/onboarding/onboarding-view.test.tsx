@@ -217,6 +217,76 @@ describe("OnboardingView", () => {
 		expect(onOpenLocalModels).toHaveBeenCalledOnce();
 	});
 
+	it("offers provider setup plus sign-in only when the provider stage is set", async () => {
+		const original = invoke.getMockImplementation();
+		invoke.mockImplementation(async (command: string, ...args: unknown[]) =>
+			command === "get_feature_flags"
+				? { flags: {}, clineProviderStage: { stage: "paused" } }
+				: original?.(command, ...args),
+		);
+		await render();
+		await act(async () => buttonByText("Get started").click());
+
+		const clineOption = container.querySelector(
+			'[data-onboarding-option="cline"]',
+		);
+		expect(clineOption?.textContent).toContain("Sign in to Goose");
+		expect(clineOption?.textContent).toContain(
+			"Use your existing Goose account",
+		);
+		expect(clineOption?.getAttribute("data-selected")).toBe("false");
+		// Sign-in for existing accounts goes last.
+		expect(
+			[...container.querySelectorAll("[data-onboarding-option]")].map(
+				(option) => option.getAttribute("data-onboarding-option"),
+			),
+		).toEqual(["local", "api-key", "cline"]);
+		expect(
+			container
+				.querySelector('[data-onboarding-option="api-key"]')
+				?.getAttribute("data-selected"),
+		).toBe("true");
+		expect(container.textContent).not.toMatch(/sign up|create account/i);
+		expect(container.textContent).not.toContain("ClinePass");
+		// The local model is recommended instead of Goose.
+		expect(
+			container.querySelector('[data-onboarding-option="local"]')?.textContent,
+		).toContain("Recommended");
+		expect(clineOption?.textContent).not.toContain("Recommended");
+
+		await act(async () =>
+			container
+				.querySelector<HTMLButtonElement>(
+					'button[aria-label="Sign in to Goose"]',
+				)
+				?.click(),
+		);
+		expect(buttonByText("Sign in")).toBeDefined();
+	});
+
+	it.each([
+		"warning",
+		"removed",
+	])("offers Goose sign-in in the %s stage", async (stage) => {
+		const original = invoke.getMockImplementation();
+		invoke.mockImplementation(async (command: string, ...args: unknown[]) =>
+			command === "get_feature_flags"
+				? { flags: {}, clineProviderStage: { stage } }
+				: original?.(command, ...args),
+		);
+		await render();
+		await act(async () => buttonByText("Get started").click());
+		expect(
+			container.querySelector('[data-onboarding-option="cline"]'),
+		).not.toBeNull();
+		expect(
+			container
+				.querySelector('[data-onboarding-option="api-key"]')
+				?.getAttribute("data-selected"),
+		).toBe("true");
+		expect(container.textContent).not.toMatch(/sign up|create account/i);
+	});
+
 	it("walks from welcome to the connect step", async () => {
 		await render();
 
@@ -459,7 +529,7 @@ describe("OnboardingView", () => {
 		// The redesigned completion step places transparent content over a static,
 		// wide version of the hero grid.
 		expect(container.textContent).toContain("You're all set");
-		// A Goose sign-in ends on the current free models plus the ClinePass upsell.
+		// A Cline sign-in ends on the current free models plus the ClinePass upsell.
 		const clineModels = container.querySelector(
 			"[data-onboarding-cline-models]",
 		);
@@ -485,6 +555,39 @@ describe("OnboardingView", () => {
 				window.localStorage.getItem(MODEL_SELECTION_STORAGE_KEY),
 			).lastProvider,
 		).toBe("cline");
+	});
+
+	it("lets a signed-in user stay signed in but requires another provider in the removed stage", async () => {
+		window.localStorage.setItem(
+			MODEL_SELECTION_STORAGE_KEY,
+			JSON.stringify({ lastProvider: "anthropic", lastModelByProvider: {} }),
+		);
+		invoke.mockImplementation(async (command: string) => {
+			if (command === "cline_account") {
+				return { email: "dev@example.com", displayName: "Dev" };
+			}
+			if (command === "list_provider_catalog") {
+				return { providers: [makeProvider()], settingsPath: "/tmp/p.json" };
+			}
+			if (command === "get_feature_flags") {
+				return { flags: {}, clineProviderStage: { stage: "removed" } };
+			}
+			return {};
+		});
+		const onComplete = await render();
+		await act(async () => buttonByText("Get started").click());
+
+		expect(container.textContent).toContain("Signed in as");
+		expect(container.textContent).toContain(
+			"Choose another provider to continue.",
+		);
+		expect(() => buttonByText("Continue")).toThrow();
+		expect(onComplete).not.toHaveBeenCalled();
+		expect(
+			parseModelSelectionStorage(
+				window.localStorage.getItem(MODEL_SELECTION_STORAGE_KEY),
+			).lastProvider,
+		).toBe("anthropic");
 	});
 
 	it("skips the GitHub step silently when the integration is already connected", async () => {
@@ -694,6 +797,66 @@ describe("OnboardingView", () => {
 			buttonByText("Start building").click();
 		});
 		expect(onComplete).toHaveBeenCalledTimes(1);
+	});
+
+	it("saves a Goose API key in the removed stage without completing onboarding", async () => {
+		const original = invoke.getMockImplementation();
+		invoke.mockImplementation(async (command: string, ...args: unknown[]) =>
+			command === "get_feature_flags"
+				? { flags: {}, clineProviderStage: { stage: "removed" } }
+				: original?.(command, ...args),
+		);
+		const onComplete = await render();
+		await act(async () => buttonByText("Get started").click());
+		await act(async () => buttonByText("Use a Goose API key").click());
+		const keyInput = container.querySelector<HTMLInputElement>(
+			'input[aria-label="Goose API key"]',
+		);
+
+		invoke.mockImplementation(async (command: string) => {
+			if (command === "get_feature_flags") {
+				return { flags: {}, clineProviderStage: { stage: "removed" } };
+			}
+			if (command === "save_provider_settings") {
+				return { providerId: "cline", enabled: true };
+			}
+			if (command === "cline_account") {
+				return { email: "dev@example.com", displayName: "Dev" };
+			}
+			return {};
+		});
+		await act(async () => {
+			const setter = Object.getOwnPropertyDescriptor(
+				window.HTMLInputElement.prototype,
+				"value",
+			)?.set;
+			setter?.call(keyInput, "cline_key_123");
+			keyInput?.dispatchEvent(new Event("input", { bubbles: true }));
+		});
+		// The Goose card is last here, after the API key card's own Connect.
+		await act(async () =>
+			[
+				...container.querySelectorAll<HTMLButtonElement>(
+					'[data-onboarding-option="cline"] button',
+				),
+			]
+				.find((button) => button.textContent?.trim() === "Connect")
+				?.click(),
+		);
+
+		expect(container.textContent).toContain("Set up Goose");
+		expect(container.textContent).not.toContain("Connect GitHub");
+		expect(
+			container
+				.querySelector('[data-onboarding-option="api-key"]')
+				?.getAttribute("data-selected"),
+		).toBe("true");
+		expect(onComplete).not.toHaveBeenCalled();
+		expect(
+			parseModelSelectionStorage(
+				window.localStorage.getItem(MODEL_SELECTION_STORAGE_KEY),
+			).lastProvider,
+		).not.toBe("cline");
 	});
 
 	it("rejects an invalid Goose API key and rolls back the saved key", async () => {

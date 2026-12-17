@@ -116,6 +116,7 @@ export async function getStateToPostToWebview(controller: {
 		version,
 		extensionVariant: getExtensionVariant(),
 		apiConfiguration,
+		clineProviderStage: featureFlagsService.getClineProviderStage(),
 		currentTaskItem,
 		clineMessages,
 		checkpointRestoreInput,

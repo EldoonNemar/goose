@@ -4,11 +4,13 @@ import { useEffect, useState } from "react"
 import { ClineAuthStatus } from "@/components/account/ClineAuthStatus"
 import { useClineAuth, useClineSignIn } from "@/context/ClineAuthContext"
 import { useExtensionState } from "@/context/ExtensionStateContext"
+import { useClineProviderCapabilities } from "@/hooks/useClineProviderCapabilities"
 import { UiServiceClient } from "@/services/grpc-client"
 
 export const ClineAccountInfoCard = ({ usageLink }: { usageLink?: string }) => {
 	const { clineUser } = useClineAuth()
 	const { navigateToAccount } = useExtensionState()
+	const { canSignUp } = useClineProviderCapabilities()
 	const { isLoginLoading, authStatusMessage, handleSignIn } = useClineSignIn()
 	const [didStartLogin, setDidStartLogin] = useState(false)
 
@@ -44,7 +46,7 @@ export const ClineAccountInfoCard = ({ usageLink }: { usageLink?: string }) => {
 			) : (
 				<div className="flex flex-col gap-3">
 					<VSCodeButton className="mt-0" disabled={isLoginLoading} onClick={handleLogin}>
-						Sign Up with Goose
+						{canSignUp ? "Sign Up with Goose" : "Sign in to Goose"}
 						{isLoginLoading && (
 							<span className="ml-1 animate-spin">
 								<span className="codicon codicon-refresh" />
